@@ -1,0 +1,11 @@
+The clocks on GPS satellites are set wrong, on purpose 🛰️
+
+Your phone finds you by timing radio signals from satellites about 20,200 km up. Each signal says when it was sent; the delay (about 0.07 s) is a distance. Four of them pin down where you are and what time it really is. Be off by one millionth of a second and your dot lands 300 m away.
+
+Up there, time doesn't run like it does down here. Speed slows the satellites' clocks by about 7 microseconds a day; weaker gravity speeds them up by about 45. Together they gain about 38 µs a day, and light covers 11 km in that time. Left alone, your blue dot would be more than 11 km off by tomorrow. So the clocks are set to tick at 10.22999999543 MHz instead of 10.23.
+
+In June 1977 the GPS test satellite NTS-2 flew with that correction switched off, because some still doubted relativity was real. For about 20 days its clock ran fast, almost exactly as predicted. Then they switched the correction on.
+
+Sources: N. Ashby, "Relativity in the Global Positioning System", Living Reviews in Relativity (2003) · N. Ashby, "Relativity and the Global Positioning System", Physics Today (May 2002) · N. Ashby, Matters of Gravity no. 9 (1997) · R. Pogge, Ohio State, "Real-World Relativity: The GPS Navigation System" · GPS.gov, Space Segment and Accuracy · US Naval Research Laboratory (2013).
+
+#GPS #Einstein #relativity #physics #space

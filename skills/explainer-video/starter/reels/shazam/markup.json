@@ -1,0 +1,2044 @@
+{
+  "meta": {
+    "title": "How Shazam finds your song in a [noisy] bar",
+    "cover_at": "1.6"
+  },
+  "tokens": [
+    {
+      "text": "Shazam",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": true
+    },
+    {
+      "text": "can",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "name",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "a",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "song",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "in",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "a",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "loud",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "bar",
+      "key": true,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "from",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "five",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "seconds",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "of",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "sound.",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "And",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "to",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "do",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "it,",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "it",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "throws",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "away",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "almost",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "everything",
+      "key": true,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "it",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "hears.",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "So",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "what",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "does",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "it",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "keep?",
+      "key": true,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "Because",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": true
+    },
+    {
+      "text": "Shazam",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "doesn't",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "compare",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "sounds.",
+      "key": true,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "It",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "compares",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "star",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "maps.",
+      "key": true,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "Imagine",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": true
+    },
+    {
+      "text": "you're",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "in",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "a",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "loud",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "bar.",
+      "key": true,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "People",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "are",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "talking,",
+      "key": true,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "glasses",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "are",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "clinking,",
+      "key": true,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "and",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "your",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "phone",
+      "key": false,
+      "emoji": "📱",
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "records",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "five",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "seconds",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "of",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "that",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "mess.",
+      "key": true,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "First,",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": true
+    },
+    {
+      "text": "it",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "turns",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "the",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "sound",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "into",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "a",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "picture:",
+      "key": true,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "time",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "going",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "right,",
+      "key": true,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "pitch",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "going",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "up,",
+      "key": true,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "and",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "loud",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "sounds",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "glowing",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "bright.",
+      "key": true,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "Then,",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "in",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "every",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "small",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "patch,",
+      "key": true,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "it",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "keeps",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "only",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "the",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "brightest",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "point,",
+      "key": true,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "and",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "throws",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "the",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "rest",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "away.",
+      "key": true,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "What's",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "left",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "looks",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "like",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "stars",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "in",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "a",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "night",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "sky.",
+      "key": true,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "Talking",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": true
+    },
+    {
+      "text": "and",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "clinking",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "add",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "a",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "few",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "extra",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "stars,",
+      "key": true,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "but",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "most",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "of",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "the",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "song's",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "brightest",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "ones",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "stay",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "right",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "where",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "they",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "were.",
+      "key": true,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "Next,",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": true
+    },
+    {
+      "text": "it",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "links",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "each",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "star",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "to",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "a",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "few",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "stars",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "right",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "after",
+      "key": true,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "it.",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "Each",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "pair",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "becomes",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "one",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "number:",
+      "key": true,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "two",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "pitches,",
+      "key": true,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "and",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "the",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "time",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "between",
+      "key": true,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "them.",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "Every",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "star",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "makes",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "about",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "ten",
+      "key": true,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "of",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "these",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "numbers,",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "and",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "each",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "one",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "is",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "looked",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "up",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "in",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "a",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "database",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "built",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "from",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "millions",
+      "key": true,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "of",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "songs.",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "Some",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": true
+    },
+    {
+      "text": "numbers",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "hit",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "random",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "songs,",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "scattered",
+      "key": true,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "all",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "over.",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "But",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "for",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "the",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "right",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "song,",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "the",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "matches",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "line",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "up",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "in",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "time,",
+      "key": true,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "in",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "one",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "straight",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "diagonal",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "line.",
+      "key": true,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "Even",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "if",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "only",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "one",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "or",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "two",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "percent",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "of",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "the",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "numbers",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "survive",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "the",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "noise,",
+      "key": true,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "that",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "line",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "still",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "shows",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "up.",
+      "key": true,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "It's",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": true
+    },
+    {
+      "text": "been",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "doing",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "this",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "since",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "2002,",
+      "key": true,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "before",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "smartphones:",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "you",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "dialed",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "2580,",
+      "key": true,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "held",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "your",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "phone",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "up",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "to",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "the",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "music,",
+      "key": true,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "and",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "got",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "the",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "song",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "back",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "by",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "text.",
+      "key": true,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "And",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": true
+    },
+    {
+      "text": "it's",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "so",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "strict,",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "it",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "only",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "matches",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "the",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "exact",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "recording.",
+      "key": true,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "Its",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "inventor",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "wrote",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "that",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "it",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "still",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "recognized",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "some",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "artists",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "live",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "in",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "concert.",
+      "key": true,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "So",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "either",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "they",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "have",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "millisecond-perfect",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "timing,",
+      "key": true,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "or,",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "more",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "likely,",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "they",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "were",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "lip-syncing.",
+      "key": true,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "So",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": true
+    },
+    {
+      "text": "Shazam",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "never",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "needed",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "to",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "hear",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "your",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "song",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "clearly.",
+      "key": true,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "It",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "just",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "found",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "the",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "same",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "stars,",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "in",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "the",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "same",
+      "key": false,
+      "emoji": null,
+      "br": false,
+      "para": false
+    },
+    {
+      "text": "order.",
+      "key": true,
+      "emoji": null,
+      "br": false,
+      "para": false
+    }
+  ],
+  "say": [
+    [
+      "2580",
+      "two five eight oh"
+    ]
+  ]
+}

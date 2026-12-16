@@ -16,8 +16,15 @@ review PASS. ▶ [Watch it with sound](site/media/face-id.9x16.mp4). Everything 
 face, the TrueDepth parts on leader lines, infrared dots bending around a nose, a depth map that turns, the Secure
 Enclave, one-in-a-million odds drawn as a crowd. Illustrative values are labelled on screen.
 
-The example ships in the starter as a complete project: research, sources, script, voice, word timings and every
-scene as code. Render it, change a word, and render again.
+Two more ship beside it. **How Shazam finds your song in a noisy bar** (90 s, 17 facts from the 2003 paper and
+Apple, review PASS): the bar's sound becomes a spectrogram, the spectrogram a star map, pairs of stars become numbers,
+and the right song's matches line up on one diagonal. ▶ [Watch it](site/media/shazam.9x16.mp4). **Why GPS clocks are
+set wrong on purpose** (93 s, 14 facts from 8 sources, review PASS): a signal heard 0.07 s late becomes a distance,
+spheres around the satellites cross down to two points, speed slows the clocks and weaker gravity speeds them up,
+and the 1977 test satellite ran with its correction switched off for 20 days. ▶ [Watch it](site/media/gps-clocks.9x16.mp4).
+
+Each example ships in the starter as a complete project: research, sources, script, voice, word timings and every
+scene as code. Render one, change a word, and render again.
 
 ## The same method in 3D
 [![Eight 3D data Shorts: a phone's circuit board, thirteen years of desks, cables on a globe, 500,000 school buses, a shower of gold light, ranked podiums, a snowy town, the Earth wrapped in water mains](site/media/wall.jpg)](https://om-el.github.io/explainer-video-skill/#shorts)

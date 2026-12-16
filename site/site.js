@@ -372,7 +372,7 @@
 			]
 				.map(([v, k]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`)
 				.join('');
-			$('#reel-sub').textContent = `${reel.subject || plain(reel.title)}, the example in the starter: ${reel.facts} facts from ${reel.sources.length} sources, voiced, then drawn in ${num(reel.lines)} lines of code.${Object.keys(reel.files).length > 1 ? ' Change the frame while it plays: the voice keeps its place.' : ''}`;
+			$('#reel-sub').textContent = `${plain(reel.title)}: ${S.reels.length > 1 ? 'one of the examples' : 'the example'} in the starter, ${reel.facts} facts from ${reel.sources.length} sources, voiced, then drawn in ${num(reel.lines)} lines of code.${Object.keys(reel.files).length > 1 ? ' Change the frame while it plays: the voice keeps its place.' : ''}`;
 			const rv = reel.review || {};
 			$('#checks ul').innerHTML = (rv.lines || []).map(([level, check, msg]) => `<li class="${level === 'warn' ? 'warn' : ''}"><b>${esc(check)}</b> ${esc(msg)}</li>`).join('');
 			$('#checks summary').textContent = rv.verdict ? `What the review checked: ${verdict(rv.verdict)}` : 'What the review checked';

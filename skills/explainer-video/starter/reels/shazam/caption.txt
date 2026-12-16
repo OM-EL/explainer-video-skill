@@ -1,0 +1,11 @@
+Shazam names a song in a loud bar from five seconds of sound, by throwing away almost everything it hears 🎧
+
+It turns the sound into a picture and keeps only the brightest points, which look like stars. Pairs of stars become numbers, and each number is looked up in a database of millions of songs. For the right song, the matches line up in time on one straight line, even when only 1–2 % of them survive the noise.
+
+It's so strict it only matches the exact recording. Its inventor wrote that it still recognised some artists live in concert: either millisecond-perfect timing, or, more likely, lip-syncing.
+
+Which singer do you think it caught?
+
+Sources: Avery Li-Chun Wang, "An Industrial-Strength Audio Search Algorithm", ISMIR 2003 · Apple Newsroom, "Shazam turns 20" (2022). The song, its spectrogram, the numbers and the cover wall on screen are illustrative.
+
+#Shazam #howitworks #music #audio #algorithms

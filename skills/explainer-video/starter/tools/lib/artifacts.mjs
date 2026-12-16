@@ -46,15 +46,25 @@ export function question(md) {
 	return m ? m[1].trim() : null;
 }
 
-/** facts.md → every source linked from the fact table (title, publisher, domain) and the number of facts. */
+/**
+ * facts.md → every source linked from the fact table (title, publisher, domain) and the number of facts.
+ * The Source cell holds the link itself, or a key into a list above the table
+ * ("- **W**: Author, "Title", venue: https://…"), and the cell then reads "W" or "W, A".
+ */
 export function facts(md) {
 	const rows = md.split("\n").filter((l) => /^\|\s*F?\d+\s*\|/.test(l)); // "| F1 |" or "| 1 |"
+	const keyed = {};
+	for (const item of md.replace(/\n[ \t]+(?=\S)/g, ' ').split('\n')) {
+		const m = item.match(/^\s*[-*]\s+\*\*([A-Za-z]\w{0,3})\*\*\s*:\s*(.+)$/);
+		if (m && /https?:\/\//.test(m[2])) keyed[m[1]] = m[2].trim();
+	}
 	const sources = [];
 	const seen = new Set();
 	const clean = (s) => s.replace(/\*\*|⚠️?|`/g, '').replace(/\s+/g, ' ').trim();
 	for (const row of rows) {
 		const cells = row.split(/(?<!\\)\|/).map((c) => c.trim());
-		const [, id, claim, , src] = cells;
+		const [, id, claim, , cell] = cells;
+		const src = /https?:\/\//.test(cell ?? '') ? cell : (cell ?? '').split(/[\s,;&+·/]+/).map((k) => keyed[k.replace(/\W/g, '')]).filter(Boolean).join(' · ');
 		for (const seg of (src ?? '').split(' · ')) {
 			const url = seg.match(/https?:\/\/[^\s)]+/)?.[0]?.replace(/[.,;]+$/, '');
 			if (!url || seen.has(url)) continue;
