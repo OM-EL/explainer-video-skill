@@ -29,7 +29,7 @@ if (!markup) die(`Run "npm run script ${slug}" first (needs script.md).`);
 const tts = fs.readFileSync(path.join(dir, 'tts.txt'), 'utf8').trim();
 let provider = String(flags.provider ?? markup.meta.voice_provider ?? L.voice.provider ?? 'kokoro');
 if (provider === 'elevenlabs' && !env.ELEVENLABS_API_KEY && !flags.provider) {
-	warn('ELEVENLABS_API_KEY not found: falling back to the local voice (kokoro). Point ONWORD_ENV_FILE in the project .env at the file that holds the key.');
+	warn('ELEVENLABS_API_KEY not found: falling back to the local voice (kokoro). Point REEL_ENV_FILE in the project .env at the file that holds the key.');
 	provider = 'kokoro';
 }
 const speed = parseFloat(flags.speed ?? markup.meta.speed ?? L.voice.speed ?? 1.1);

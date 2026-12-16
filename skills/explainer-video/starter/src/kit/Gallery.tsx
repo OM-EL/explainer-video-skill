@@ -90,7 +90,7 @@ const ITEMS: {theme: 'dark' | 'light'; render: (f: number) => React.ReactNode}[]
 		theme: 'dark',
 		render: () => (
 			<div style={{position: 'absolute', left: 110, top: 360, display: 'flex', flexDirection: 'column', gap: 40}}>
-				<ProfileCard w={860} handle="onword.studio" name="onword" bio="How everyday things actually work" posts="128" followers="41.2K" following="210" avatar="🧠" followed={1} />
+				<ProfileCard w={860} handle="your.channel" name="your channel" bio="How everyday things actually work" posts="128" followers="41.2K" following="210" avatar="🧠" followed={1} />
 				<ShareSheet w={860} contacts={[{name: 'Sam', color: '#f59e0b'}, {name: 'Lea', color: '#10b981'}, {name: 'Max', color: '#6366f1'}, {name: 'Ivy', color: '#ec4899'}]} pick={1} picked={1} sent={0} />
 			</div>
 		),

@@ -1,0 +1,55 @@
+{
+  "_about": "Frame presets per aspect ratio, read by the engine (src/engine/aspect.ts) and the tools (tools/lib/aspects.mjs). Pixels are at the preset's own size. captionY / captionX = anchor of the first caption line (fractions of height / width; 16:9 puts the captions in a right-hand column beside the picture); captionZone = where the caption band is: top, bottom, left or right (scene content is masked out of it); layout.stageLeft / stageRight narrow the stage for a side column; safe = platform UI zones as [x, y, w, h] fractions (drawn with --safe, keep readable text out of them). coverCrop = the centre crop a profile grid shows of the cover (tools/cover.mjs saves a preview), null when the cover is shown whole. A look can fine-tune any preset under looks/*.json → \"aspects\": {\"16:9\": {...}}.",
+  "9:16": {
+    "label": "vertical: Shorts, Reels, TikTok, Stories",
+    "width": 1080,
+    "height": 1920,
+    "orientation": "portrait",
+    "captionY": 0.19,
+    "captionX": 0.5,
+    "captionScale": 1,
+    "captionZone": "top",
+    "layout": {"margin": 72, "stageTop": 470, "stageBottom": 1720, "stageBottomWithCharacter": 1490, "characterHeight": 430},
+    "safe": [[0, 0, 1, 0.11], [0, 0.8, 1, 0.2], [0.86, 0.45, 0.14, 0.35]],
+    "coverCrop": [3, 4]
+  },
+  "4:5": {
+    "label": "portrait feed: Facebook / LinkedIn posts, feed ads",
+    "width": 1080,
+    "height": 1350,
+    "orientation": "portrait",
+    "captionY": 0.125,
+    "captionX": 0.5,
+    "captionScale": 0.95,
+    "captionZone": "top",
+    "layout": {"margin": 64, "stageTop": 300, "stageBottom": 1300, "stageBottomWithCharacter": 1300, "characterHeight": 0},
+    "safe": [[0, 0.92, 1, 0.08]],
+    "coverCrop": [3, 4]
+  },
+  "1:1": {
+    "label": "square feed: LinkedIn, X, Facebook, carousels",
+    "width": 1080,
+    "height": 1080,
+    "orientation": "square",
+    "captionY": 0.115,
+    "captionX": 0.5,
+    "captionScale": 0.9,
+    "captionZone": "top",
+    "layout": {"margin": 56, "stageTop": 250, "stageBottom": 1040, "stageBottomWithCharacter": 1040, "characterHeight": 0},
+    "safe": [[0, 0.92, 1, 0.08]],
+    "coverCrop": [3, 4]
+  },
+  "16:9": {
+    "label": "landscape: YouTube long-form, websites, presentations, X / LinkedIn video",
+    "width": 1920,
+    "height": 1080,
+    "orientation": "landscape",
+    "captionY": 0.47,
+    "captionX": 0.79,
+    "captionScale": 1.1,
+    "captionZone": "right",
+    "layout": {"margin": 60, "stageTop": 40, "stageBottom": 1040, "stageBottomWithCharacter": 1040, "characterHeight": 0, "stageLeft": 40, "stageRight": 1180},
+    "safe": [[0, 0.9, 1, 0.1], [0.82, 0, 0.18, 0.1]],
+    "coverCrop": null
+  }
+}

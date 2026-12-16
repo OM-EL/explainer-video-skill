@@ -83,7 +83,8 @@ export const Caption: React.FC<CaptionProps> = ({lightness = 0, y, hidden}) => {
 	const frame = useCurrentFrame();
 	const {fps, width, height} = useVideoConfig();
 	const C = look.caption;
-	const size = C.size * (width / 1080);
+	// sizes are written for a 1080-px short side, so they hold at every aspect
+	const size = C.size * (Math.min(width, height) / 1080);
 	const ready = useFontReady(fonts.caption, [C.weight, C.pastWeight], size);
 	const ls = -0.01 * size;
 	const [widths, setWidths] = useState<Map<string, number> | null>(null);
@@ -157,7 +158,7 @@ export const Caption: React.FC<CaptionProps> = ({lightness = 0, y, hidden}) => {
 		if (visible.length === 0) return;
 		const grow = (p: (typeof parts)[number]) => Math.min(1, p.appear * 1.35);
 		const total = visible.reduce((s, p, i) => s + p.width * grow(p) + (i > 0 ? space * grow(p) : 0), 0);
-		let x = width / 2 - total / 2;
+		let x = (C.x ?? 0.5) * width - total / 2;
 		const baseY = anchorY + li * lineH;
 		visible.forEach((p, i) => {
 			if (i > 0) x += space * grow(p);

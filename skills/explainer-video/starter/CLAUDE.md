@@ -70,9 +70,11 @@ npm run heard -- <slug>        transcribe the take and list every word that diff
 npm run align -- <slug>        word times + caption lines → words.json
 npm run still -- <slug> --pages 3 --sheet     stills of the video as it stands
 npm run render -- <slug> --draft              30 fps half-size check
-npm run review -- <slug> --video draft.mp4    the automated check + contact sheets
+npm run review -- <slug> --video draft.mp4    the automated check + contact sheets (--draft --aspect 16:9 for that cut)
 npm run render -- <slug>       final: 1080×1920, 60 fps, H.264 (--platform youtube for the YouTube cut)
-npm run cover -- <slug>        cover.jpg
+npm run render -- <slug> --aspect 16:9        other frames: 4:5, 1:1, 16:9, a list or all → <slug>.16x9.mp4
+npm run still -- <slug> --aspect all --every 3 --sheet   check how the scenes fit each aspect first
+npm run cover -- <slug>        cover.jpg (--aspect 16:9 → cover.16x9.jpg, a YouTube thumbnail)
 npm run make -- <slug>         script → voice → align → render → review in one go
 npm run studio                 Remotion Studio (scrub the timeline, toggle safe zones)
 npm run typecheck              must pass before any render

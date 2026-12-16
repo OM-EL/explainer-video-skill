@@ -3,6 +3,7 @@ export * from './cues';
 export * from './motion';
 export * from './look';
 export * from './timeline';
+export * from './aspect';
 export {defineReel, useStage} from './Reel';
-export type {ReelDef, SceneDef, Transition, Sfx} from './Reel';
+export type {ReelDef, SceneDef, Transition, Sfx, Stage} from './Reel';
 export * from '../kit';

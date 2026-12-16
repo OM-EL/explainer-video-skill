@@ -33,12 +33,25 @@ Sources: US FDA, "Microwave Oven Radiation" · USDA FSIS, "Microwave Ovens and F
 - Description: the hook line; blank line; the numbers; blank line; "Sources: …"; an optional disclaimer; 3–5
   topical hashtags + #shorts.
 
+## Which aspect for which place
+| Where | Aspect | Render | Notes |
+|---|---|---|---|
+| YouTube Shorts, Instagram Reels, TikTok, Stories | 9:16 | `npm run render -- <slug>` | a Short must be vertical or square and ≤ 3 min |
+| Facebook and LinkedIn feed posts, feed ads | 4:5 | `--aspect 4:5` | fills more of a phone than 1:1; on Instagram every video is a reel, so post 9:16 there |
+| LinkedIn, X, Facebook feeds, carousels | 1:1 | `--aspect 1:1` | safe everywhere, smallest on a phone |
+| YouTube long-form, websites, slides, X / LinkedIn landscape | 16:9 | `--aspect 16:9` | needs a 16:9 thumbnail: `npm run cover -- <slug> --aspect 16:9` |
+
+- Upload each aspect as its own file (`<slug>.4x5.mp4` …) and set the composer's crop to **Original** so the
+  platform doesn't crop it again.
+- A 16:9 video uploaded to YouTube is a regular video, not a Short, whatever its length.
+
 ## Covers
 - In the feeds, frame 0 is the thumbnail (see hooks.md). Covers matter where people choose: YouTube search, the
   channel's Shorts tab and home shelf, and the Instagram profile grid (a 3:4 crop) for visitors deciding to follow.
 - Recipe: the hook's clash visible; 3–6 words with one boxed key word; a series or topic badge ("PART 2",
   "MYTH", "THIS WEEK") inside the 3:4 crop. `npm run cover -- <slug>` renders it from `cover_at` in script.md and
-  `cover: {badge, badgeColor, titleY, titleH}` in reel.tsx.
+  `cover: {badge, badgeColor, titleY, titleH}` in reel.tsx. `--aspect 16:9` (or `4:5`, `1:1`) writes
+  `cover.16x9.jpg`: in 16:9 the title goes in the right-hand column beside the picture (a YouTube thumbnail, 1920×1080).
 - Custom YouTube Shorts thumbnails (and related-video links to long-form) need a verified channel: an owner-only
   action. On Instagram, upload the cover in the composer.
 

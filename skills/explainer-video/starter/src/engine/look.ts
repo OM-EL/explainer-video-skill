@@ -34,6 +34,10 @@ export type Look = {
 	caption: {
 		size: number;
 		y: number;
+		/** centre of the caption lines, fraction of the width (default 0.5) */
+		x?: number;
+		/** where the caption band is: scene content is faded out of it (default 'top') */
+		zone?: 'top' | 'bottom' | 'left' | 'right';
 		lineHeight: number;
 		maxLineChars: number;
 		weight: number;
@@ -56,12 +60,17 @@ export type Look = {
 		stageBottom: number;
 		stageBottomWithCharacter: number;
 		characterHeight: number;
+		/** left / right edge of the stage in px (default: the full width); a side caption column sits outside it */
+		stageLeft?: number;
+		stageRight?: number;
 	};
 	dark: Palette;
 	light: Palette;
 	voice: {provider: string; voice: string; speed: number; model?: string};
 	character: string | null;
 	motion: {lead: number; enter: number; exit: number; drift: number};
+	/** per-aspect fine-tuning on top of the presets in aspects.json, e.g. {"16:9": {caption: {y: 0.8}}} */
+	aspects?: Record<string, Partial<Look>>;
 };
 
 export const DEFAULT_LOOK = defaultLook as Look;

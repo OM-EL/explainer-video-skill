@@ -208,7 +208,7 @@ async function main() {
 	const mp3 = path.join(dir, 'voice.mp3');
 	if (!fs.existsSync(mp3)) die(`No voice.mp3 — run "npm run voice ${slug}" first.`);
 	const duration = ffprobeDuration(mp3);
-	const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'onword-align-'));
+	const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'reel-align-'));
 	let t0;
 	let t1;
 	let source;

@@ -16,7 +16,7 @@ if (!fs.existsSync(voice)) die('No voice.mp3 yet: npm run voice -- <slug>');
 const model = whisperModel();
 if (!model || !has('whisper-cli')) die('whisper.cpp is missing. Run: npm run doctor -- --fix');
 
-const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'onword-heard-'));
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'reel-heard-'));
 const wav = path.join(tmp, 'v.wav');
 run('ffmpeg', ['-v', 'error', '-y', '-i', voice, '-ac', '1', '-ar', '16000', wav]);
 const dur = ffprobeDuration(wav);

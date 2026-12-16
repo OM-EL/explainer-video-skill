@@ -19,7 +19,7 @@ const L = look(flags.look ?? 'talking-head');
 const GAP = parseFloat(flags.gap ?? '0.35');
 const PAD = parseFloat(flags.pad ?? '0.07');
 const total = ffprobeDuration(take);
-const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'onword-cut-'));
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'reel-cut-'));
 const wav = path.join(tmp, 'a.wav');
 run('ffmpeg', ['-v', 'error', '-y', '-i', take, '-ar', '16000', '-ac', '1', wav]);
 let words = whisper(wav, '', path.join(tmp, 'w'));

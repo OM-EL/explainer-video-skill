@@ -1,12 +1,13 @@
 ---
 name: explainer-video
-description: Make short narrated explainer videos (YouTube Shorts, Instagram Reels, TikTok; 25–120 s, 9:16) that hold attention, from subject to posted video to performance analysis. Covers choosing a subject and angle, fact-checked research, hooks and the first 8 seconds, scripts written to be said, an acted voice with word timings, a motion-design system where every picture lands on the word that names it, animating scenes as code (Remotion + React, starter project included), automated review, publishing rules, and the metrics loop that turns each video into an experiment. Use for "make a reel/short/TikTok about X", "explain X in a video", "write hooks/a script for a short", "animate this explanation", "why did this short flop / how is it performing", or to set up a faceless explainer channel.
+description: Make short narrated explainer videos (YouTube Shorts, Instagram Reels, TikTok; 25–120 s, 9:16, also rendered at 4:5, 1:1 or 16:9 for feeds, YouTube long-form and the web) that hold attention, from subject to posted video to performance analysis. Covers choosing a subject and angle, fact-checked research, hooks and the first 8 seconds, scripts written to be said, an acted voice with word timings, a motion-design system where every picture lands on the word that names it, animating scenes as code (Remotion + React, starter project included), automated review, publishing rules, and the metrics loop that turns each video into an experiment. Use for "make a reel/short/TikTok about X", "explain X in a video", "write hooks/a script for a short", "animate this explanation", "why did this short flop / how is it performing", or to set up a faceless explainer channel.
 ---
 
 # Explainer videos: subject in, finished short out, numbers back in
 
 The format: a full-screen vertical explainer. No face (optional), an acted voice, a word-by-word caption, and
-real things redrawn in code, moving **on the word that names them**. One surprising question about something
+real things redrawn in code, moving **on the word that names them**. The same reel renders at 4:5, 1:1 and 16:9
+(`--aspect`); see "Other aspect ratios" in `references/animation-engine.md`. One surprising question about something
 the viewer already owns or believes, answered on screen. Everything is code you keep: change a word, render again.
 
 This skill packages a method that was built and measured on real channels (≈ 60 Shorts across two channels,
@@ -57,7 +58,8 @@ Nov–Dec 2026), plus a starter project. The numbers behind every rule are in `r
    `npm run typecheck`.
 7. **Review** (review.md). Stills sheet → fix → draft → `npm run review` → open every sheet. *Gate: PASS (or
    justified warnings), frame-0 luma ≥ 60, quality score ≥ 8/10.*
-8. **Final.** `npm run render -- <slug>` (+ `--platform youtube`), `npm run cover`, `caption.txt`, then publish per
+8. **Final.** `npm run render -- <slug>` (+ `--platform youtube`; `--aspect 4:5|1:1|16:9|all` for other places,
+   publishing.md has which aspect goes where), `npm run cover`, `caption.txt`, then publish per
    the user's standing instruction (publishing.md) and log it in `perf/reels.json`.
 9. **Read the numbers** at ~5 h, 24 h, 30 h (Instagram), 48 h (curves) and update LEARNINGS.md with a brief for
    the next videos (feedback-loop.md).

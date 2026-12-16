@@ -38,7 +38,7 @@ function chrome() {
 	die('No Chrome found: install Google Chrome, set CHROME_PATH, or run "npx remotion browser ensure"');
 }
 const {bin, flags: cflags} = chrome();
-const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'onword-chrome-'));
+const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'reel-chrome-'));
 const base = [...cflags, '--disable-gpu', '--no-first-run', '--no-default-browser-check', `--user-data-dir=${profile}`, '--hide-scrollbars'];
 const chromeRun = (a) => spawnSync(bin, [...base, ...a], {timeout: 60000, killSignal: 'SIGKILL', encoding: 'utf8', maxBuffer: 1 << 27});
 const shot = (u, out, w, h, scale) => chromeRun([`--window-size=${w},${h}`, `--force-device-scale-factor=${scale}`, '--virtual-time-budget=5000', `--screenshot=${out}`, u]);

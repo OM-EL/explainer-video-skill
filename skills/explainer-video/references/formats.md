@@ -24,7 +24,15 @@ Answer at 75–85 %, bonus facts before it as new questions, a story middle.
 - On YouTube, only long-form watch time counts toward the hours route of monetisation; Shorts views count only as
   engaged views without loops. A weekly deep dive on a topic a Short already proved, linked from the Shorts
   ("Related video", needs a verified channel), turns the Shorts into trailers.
-- Same engine with a 1920×1080 look; chapters instead of a single question; a thumbnail matters again.
+- Same engine at 16:9: `aspect: '16:9'` in reel.tsx (scenes drawn for 1920×1080, picture left, words in a
+  right-hand column), chapters instead of a single question, and a thumbnail matters again
+  (`npm run cover -- <slug> --aspect 16:9`: the picture on the left, the title on the right).
+- Cutting Shorts from it: render the same reel with `--aspect 9:16`. Its scenes are fitted into the vertical
+  stage, or use per-aspect `variants`. A Short still needs its own hook in the first 2 s, so cut a section that
+  opens on a question, not the middle of a chapter.
+- Going the other way (a Short that worked → a feed post or a landscape version): `--aspect 4:5` or `1:1` for
+  feed posts (LinkedIn, X, Facebook), `--aspect 16:9` for a website or a deck. Look at the stills first
+  (`npm run still -- <slug> --aspect 16:9 --every 3 --sheet`) and give scenes a `box` where the picture is small.
 
 ## Lit-3D Shorts
 Physical scale stories (coins, stacks, fields, buildings) as true-scale lit 3D: see the variant in

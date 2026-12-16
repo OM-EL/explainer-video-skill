@@ -34,7 +34,7 @@ const [w, h, rate] = run('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-
 run('ffmpeg', ['-v', 'error', '-y', '-t', '10', '-i', video, '-vf', 'fps=2,scale=240:-2,tile=5x4:padding=4:color=0x202020', '-fps_mode', 'passthrough', '-frames:v', '1', '-update', '1', path.join(dir, 'hook.png')]);
 // whole video, one frame every N s, 24 per sheet
 const every = parseFloat(flags.every ?? (dur > 90 ? '3' : '2'));
-const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'onword-watch-'));
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'reel-watch-'));
 run('ffmpeg', ['-v', 'error', '-y', '-i', video, '-vf', `fps=1/${every},scale=200:-2`, path.join(tmp, 'f%04d.png')]);
 const frames = fs.readdirSync(tmp).filter((f) => f.endsWith('.png')).sort();
 for (let s = 0; s * 24 < frames.length; s++) {

@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 // The check before a reel is called done. Works on the rendered MP4 (draft or final).
 //
-//   node tools/review.mjs <slug> [--video draft.mp4] [--every-page]
+//   node tools/review.mjs <slug> [--video draft.mp4] [--every-page] [--aspect 16:9]
+//   --aspect picks <slug>.16x9.mp4 (or draft.16x9.mp4 with --draft); any aspect is measured on its own stage band,
+//   and a video that is not at the look's own aspect writes its report to review/<16x9>/
 //
 // Writes reels/<slug>/review/report.md + sheet-*.png and prints PASS / WARN / FAIL lines.
 // The agent MUST open the sheets and the report, and fix what they show, before saying done.
@@ -15,16 +17,22 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {args, die, ffprobeDuration, look, readJSON, reelDir, run} from './lib/common.mjs';
+import {aspectOfSize, layoutFor, parseAspects, suffix, tagOf} from './lib/aspects.mjs';
 import {changeStats, countEvents, emptyStretches, heldStretches, motionSeries} from './lib/motion.mjs';
 
 const {pos, flags} = args();
 const slug = pos[0];
 const dir = reelDir(slug);
 const L = look(flags.look ?? 'default');
-const video = path.join(dir, flags.video ?? (fs.existsSync(path.join(dir, `${slug}.mp4`)) ? `${slug}.mp4` : 'draft.mp4'));
-if (!fs.existsSync(video)) die(`No video to review. Render first: npm run render -- ${slug} --draft`);
+const [want] = parseAspects(flags.aspect);
+if (flags.aspect && String(flags.aspect).includes(',')) die('review takes one aspect at a time');
+const sx = suffix(want);
+const video = path.join(dir, flags.video ?? (!flags.draft && fs.existsSync(path.join(dir, `${slug}${sx}.mp4`)) ? `${slug}${sx}.mp4` : `draft${sx}.mp4`));
+if (!fs.existsSync(video)) die(`No video to review. Render first: npm run render -- ${slug} --draft${want ? ` --aspect ${want}` : ''}`);
 const tl = readJSON(path.join(dir, 'words.json'));
-const out = path.join(dir, 'review');
+const vdims = run('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', video], {capture: true}).stdout.trim().split(',').map(Number);
+const vasp = aspectOfSize(vdims[0], vdims[1]);
+const out = vasp === aspectOfSize(L.width, L.height) ? path.join(dir, 'review') : path.join(dir, 'review', tagOf(vasp));
 fs.mkdirSync(out, {recursive: true});
 const results = [];
 const add = (level, check, msg) => results.push({level, check, msg});
@@ -48,7 +56,14 @@ if (dur > 180) add('warn', 'length', 'over 3 min: not recommended to new audienc
 
 // ---------------------------------------------------------------- motion (held pictures)
 // only the stage counts as "the picture" (not the caption band, not the character band)
-const ms = motionSeries(video, {top: L.layout.stageTop / 1920, bottom: L.layout.stageBottomWithCharacter / 1920});
+// the stage band of whichever aspect this video is (review works on 9:16, 4:5, 1:1 and 16:9 renders)
+const asp = aspectOfSize(+vw, +vh);
+const AL = layoutFor(L, asp);
+const ratio = +vw / +vh;
+const sL = AL.layout.stageLeft ?? 0;
+const sR = AL.layout.stageRight ?? AL.width;
+add('info', 'aspect', `${asp}: stage x ${sL}–${sR}, y ${AL.layout.stageTop}–${AL.layout.stageBottomWithCharacter} of ${AL.width}x${AL.height} (captions outside it are not counted as motion)`);
+const ms = motionSeries(video, {top: AL.layout.stageTop / AL.height, bottom: AL.layout.stageBottomWithCharacter / AL.height, left: sL / AL.width, right: sR / AL.width, aspect: ratio});
 const diff = ms.diff;
 const FPS = ms.fps;
 const held = heldStretches(diff, FPS, {threshold: parseFloat(flags.held ?? '0.35')}).filter(([t0]) => t0 < tl.duration);
@@ -67,7 +82,7 @@ add(cs.p90 >= 12 ? 'pass' : 'info', 'size', `change median ${cs.median.toFixed(1
 
 // ---------------------------------------------------------------- frame 0
 {
-	const f0 = motionSeries(video, {fps: 2, top: 0, bottom: 1}).first;
+	const f0 = motionSeries(video, {fps: 2, top: 0, bottom: 1, aspect: ratio}).first;
 	let mean = 0;
 	for (let i = 0; i < f0.length; i++) mean += f0[i];
 	mean /= f0.length;
@@ -144,7 +159,7 @@ if (hasAudio) {
 	const tmp = path.join(out, 'frames');
 	fs.rmSync(tmp, {recursive: true, force: true});
 	fs.mkdirSync(tmp, {recursive: true});
-	picks.forEach((pk, i) => run('ffmpeg', ['-v', 'error', '-y', '-ss', pk.t.toFixed(3), '-i', video, '-frames:v', '1', '-vf', 'scale=270:-2', path.join(tmp, `t${String(i).padStart(3, '0')}.png`)]));
+	picks.forEach((pk, i) => run('ffmpeg', ['-v', 'error', '-y', '-ss', pk.t.toFixed(3), '-i', video, '-frames:v', '1', '-vf', vdims[0] > vdims[1] ? 'scale=480:-2' : 'scale=270:-2', path.join(tmp, `t${String(i).padStart(3, '0')}.png`)]));
 	const per = 18;
 	const sheets = [];
 	for (let s = 0; s * per < picks.length; s++) {
@@ -152,14 +167,14 @@ if (hasAudio) {
 		const files = picks.slice(s * per, (s + 1) * per).map((_, i) => path.join(tmp, `t${String(s * per + i).padStart(3, '0')}.png`));
 		fs.writeFileSync(list, files.map((f) => `file '${f}'`).join('\n'));
 		const sheet = path.join(out, `sheet-${s + 1}.png`);
-		run('ffmpeg', ['-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', list, '-vf', 'tile=6x3:padding=4:color=0x202020', '-fps_mode', 'passthrough', '-frames:v', '1', '-update', '1', sheet]);
+		run('ffmpeg', ['-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', list, '-vf', vdims[0] > vdims[1] ? 'tile=3x6:padding=4:color=0x202020' : 'tile=6x3:padding=4:color=0x202020', '-fps_mode', 'passthrough', '-frames:v', '1', '-update', '1', sheet]);
 		sheets.push({sheet, from: s * per, picks: picks.slice(s * per, (s + 1) * per)});
 	}
 	const md = sheets
 		.map((sh, k) => [`### sheet-${k + 1}.png`, ...sh.picks.map((pk, i) => `${String(sh.from + i + 1).padStart(2)}. ${pk.t.toFixed(2)} s — "${pk.text}"`)].join('\n'))
 		.join('\n\n');
 	fs.writeFileSync(path.join(out, 'sheets.md'), md + '\n');
-	add('info', 'sheets', `${sheets.length} contact sheet(s): ${sheets.map((s) => path.relative(dir, s.sheet)).join(', ')} (index: review/sheets.md)`);
+	add('info', 'sheets', `${sheets.length} contact sheet(s): ${sheets.map((s) => path.relative(dir, s.sheet)).join(', ')} (index: ${path.relative(dir, path.join(out, 'sheets.md'))})`);
 }
 
 // ---------------------------------------------------------------- report

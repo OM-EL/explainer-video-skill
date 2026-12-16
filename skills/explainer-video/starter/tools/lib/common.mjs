@@ -1,4 +1,4 @@
-// Shared helpers for the onword tools. Node >= 20, no dependencies beyond Remotion.
+// Shared helpers for the tools. Node >= 20, no dependencies beyond Remotion.
 import {spawnSync} from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -58,7 +58,7 @@ export function writeJSON(p, v) {
 }
 
 /** .env in the pack root, then the environment. Never printed.
- *  ONWORD_ENV_FILE=/path/to/another/.env lets keys stay in the one file they already live in. */
+ *  REEL_ENV_FILE=/path/to/another/.env lets keys stay in the one file they already live in. */
 export function loadEnv() {
 	const read = (p) => {
 		if (!p || !fs.existsSync(p)) return;
@@ -68,7 +68,7 @@ export function loadEnv() {
 		}
 	};
 	read(path.join(ROOT, '.env'));
-	read(process.env.ONWORD_ENV_FILE);
+	read(process.env.REEL_ENV_FILE);
 	return process.env;
 }
 
@@ -103,9 +103,9 @@ export function ffprobeDuration(file) {
 
 export function whisperModel() {
 	const candidates = [
-		process.env.ONWORD_WHISPER_MODEL,
+		process.env.REEL_WHISPER_MODEL,
 		path.join(ROOT, 'tools', 'whisper', 'ggml-small.en.bin'),
-		path.join(process.env.HOME ?? '', '.cache', 'onword', 'ggml-small.en.bin'),
+		path.join(process.env.HOME ?? '', '.cache', 'explainer-video', 'ggml-small.en.bin'),
 	].filter(Boolean);
 	return candidates.find((p) => fs.existsSync(p));
 }

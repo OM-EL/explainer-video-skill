@@ -105,7 +105,7 @@ export const CutOpen: React.FC = () => {
 };
 ```
 Patterns worth copying:
-- **Draw in one 1080×1920 SVG coordinate space** inside `<Camera>`; put chips, cards and notes in HTML on top, at
+- **Draw in one SVG coordinate space the size of the design canvas** (1080×1920 for 9:16) inside `<Camera>`; put chips, cards and notes in HTML on top, at
   frame coordinates, so they stay crisp and don't zoom with the camera.
 - **One progress variable per word**, named after the word. Anything that should happen "on X" reads `c.p('X')`.
 - **A global clock** for continuous motion that must survive scene changes (a turntable, steam):
@@ -150,12 +150,57 @@ Preview every component: `node tools/still.mjs --kit --at 0.5,1.5,2.5 --sheet`.
 - `looks/default.json` holds caption, layout, palettes, fonts, voice and motion defaults; a reel overrides with
   `look: {...}`. Keep frame 0 bright: a light chapter or a lit interior for the hook.
 
+## Other aspect ratios (9:16 · 4:5 · 1:1 · 16:9)
+A reel is **designed** at one aspect (9:16 unless `aspect` in reel.tsx or the look's size says otherwise) and
+**renders** at any preset in `src/engine/aspects.json`:
+
+| Aspect | Size | Layout | For |
+|---|---|---|---|
+| 9:16 | 1080×1920 | caption on top, stage y 470–1720 | Shorts, Reels, TikTok, Stories |
+| 4:5 | 1080×1350 | caption on top, stage y 300–1300 | Instagram / Facebook / LinkedIn feed posts |
+| 1:1 | 1080×1080 | caption on top, stage y 250–1040 | LinkedIn, X, Facebook feeds |
+| 16:9 | 1920×1080 | picture left (x 40–1180), caption column right | YouTube long-form, websites, slides |
+
+```
+npm run still  -- <slug> --aspect all --every 3 --sheet   review/sheet.16x9.png … one sheet per aspect
+npm run render -- <slug> --aspect 16:9                    <slug>.16x9.mp4  (also 16:9,1:1 or all; --draft → draft.16x9.mp4)
+npm run review -- <slug> --draft --aspect 16:9            review/16x9/report.md, motion measured on that aspect's stage
+npm run cover  -- <slug> --aspect 16:9                    cover.16x9.jpg: picture left, title right (a thumbnail)
+npm run make   -- <slug> --aspect 9:16,16:9               render + review (+ cover) for each
+```
+How a scene drawn for one aspect lands in another:
+- **Fit (automatic).** The scene is drawn on its design canvas, then scaled so its `box` (default: the design
+  stage band) fits inside the target's stage band, centred, with feathered edges (`fit: 'contain'`, the default).
+  `fit: 'cover'` fills the band instead and crops. `<Camera>` moves keep working: they centre on the design canvas.
+- **`box` makes fitted pictures bigger.** Most scenes use only part of the band. Name the part that must stay
+  visible, in design px (`box: {x: 140, y: 560, w: 800, h: 820}`), per scene or once for the reel (`reel.box`), and
+  the picture grows to fill the new frame. Check it with `npm run still -- <slug> --aspect 16:9 --words <word>`.
+- **Bleed scenes** (`bleed: true`) get a blurred, dimmed copy of themselves behind the fitted picture (`fill:
+  'blur'`), so a full-bleed interior never shows bars. `fill: 'backdrop'` uses the plain ground.
+- **`variants`** change a scene for one aspect or orientation only (never at the design aspect):
+  `variants: {'16:9': {component: SceneWide, fit: 'none'}, square: {box: {x: 90, y: 600, w: 900, h: 800}}}`.
+  Caption `y` overrides written for the design aspect are dropped in other aspects.
+- **Native layout:** `fit: 'none'` draws the component straight onto the target frame. Lay it out with
+  `useStage()` (top, bottom, left, right, cx, cy, w, h of that frame's stage) and `useAspect()` (`{id, design,
+  orientation, width, height, native}`): side by side in 16:9, stacked in 9:16. `useCanvas()` says which canvas a
+  component is drawn on.
+- **Long-form first:** set `aspect: '16:9'` in reel.tsx and draw the scenes for a 1920×1080 canvas (the 16:9
+  stage from `useStage()`); the vertical cut is then the fitted one.
+- **Tune a look per aspect** in `looks/*.json` → `"aspects"`. For example, bottom subtitles instead of the side
+  column in 16:9:
+  `"aspects": {"16:9": {"layout": {"stageLeft": 0, "stageRight": 1920, "stageTop": 60, "stageBottom": 770,
+  "stageBottomWithCharacter": 770}, "caption": {"x": 0.5, "y": 0.79, "zone": "bottom"}}}`.
+- The caption pages are the same in every aspect (they come from words.json); the type scales with the short
+  side. At the design aspect nothing changes: the 9:16 render is pixel-identical with or without this system.
+- `npm run studio` lists every reel at its design aspect. To preview another, set the `aspect` prop in the
+  composition's props panel.
+
 ## Rendering
 - `npm run still -- <slug> --at 0,2.4,5.5 --sheet` (or `--words grid,rows`, `--every 2`, `--pages 3`) renders
   stills in seconds, no full render. Look at the sheet before every render.
-- `npm run render -- <slug> --draft`: 540×960, 30 fps, about 10–20 s for a 30-s video. Final: 1080×1920,
-  60 fps, H.264, CRF 16, `--gl=angle`.
-- Parallel builds of several videos: `ONWORD_ONLY=<slug> node tools/render.mjs <slug>` bundles only that reel, so
+- `npm run render -- <slug> --draft`: half size (540×960 for 9:16), 30 fps, about 10–20 s for a 30-s video.
+  Final: full size (1080×1920 for 9:16), 60 fps, H.264, CRF 16, `--gl=angle`. Add `--aspect` for other frames (above).
+- Parallel builds of several videos: `REEL_ONLY=<slug> node tools/render.mjs <slug>` bundles only that reel, so
   three videos can render at once without fighting over the shared registry.
 - Disk: Remotion's webpack cache writes ~250–300 MB per bundle into `node_modules/.cache`; clear it or disable
   caching when space is tight, and move old renders off the main disk.

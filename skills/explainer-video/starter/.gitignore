@@ -16,3 +16,4 @@ reels/*/voice.source.mp3
 reels/*/capture/page-*.html
 context/refs/
 src/reels.only-*.generated.ts
+reels/*/cover*.jpg

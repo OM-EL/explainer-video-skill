@@ -14,7 +14,7 @@ Open this folder in Claude Code (or Codex / Cursor) and say:
    voice. For ElevenLabs (recommended), OpenAI or Fish, the user pastes their key into `.env` in this
    folder themselves (`ELEVENLABS_API_KEY=…`, optional `ELEVENLABS_VOICE_ID=…`); never ask for it in chat,
    never print it. If the key already lives in another project's env file, `.env` can hold
-   `ONWORD_ENV_FILE=/path/to/that/.env` instead.
+   `REEL_ENV_FILE=/path/to/that/.env` instead.
 4. Smoke test: `npm run typecheck`, `npm run render -- microwave-inside --draft`, then
    `npm run review -- microwave-inside --video draft.mp4`. Report size, frame rate and the verdict
    (it should PASS: the example ships with its voice and word timings).

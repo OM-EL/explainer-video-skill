@@ -1,6 +1,7 @@
 import {noise2D} from '@remotion/noise';
 import React from 'react';
 import {useVideoConfig} from 'remotion';
+import {useCanvas} from './aspect';
 import {useCue} from './cues';
 import {E, prog} from './motion';
 import {WordRef} from './timeline';
@@ -12,7 +13,7 @@ import {WordRef} from './timeline';
  *
  *   <Camera keys={[{at: 'grid', x: 540, y: 900, zoom: 1.8}, {at: 'crosses', x: 610, y: 980, zoom: 4}]}>
  *
- * x/y are in scene pixels (1080x1920 space). Without keys the camera holds the whole
+ * x/y are in scene pixels (the design canvas: 1080x1920 for a 9:16 reel). Without keys the camera holds the whole
  * scene and adds a slow push-in so nothing is ever perfectly still.
  */
 export type CamKey = {at: WordRef; x?: number; y?: number; zoom?: number; rotate?: number; dur?: number; ease?: (t: number) => number};
@@ -26,7 +27,10 @@ export const Camera: React.FC<{
 	style?: React.CSSProperties;
 }> = ({keys = [], initial, drift = 0.035, float = 6, children, style}) => {
 	const c = useCue();
-	const {width, height} = useVideoConfig();
+	const vc = useVideoConfig();
+	const cv = useCanvas();
+	const width = cv ? cv.w : vc.width;
+	const height = cv ? cv.h : vc.height;
 	const cx = width / 2;
 	const cy = height / 2;
 	let st = {x: initial?.x ?? cx, y: initial?.y ?? cy, zoom: initial?.zoom ?? 1, rotate: initial?.rotate ?? 0};

@@ -2,32 +2,35 @@
 import {spawnSync} from 'node:child_process';
 
 /** Mean absolute frame difference (0–255) between consecutive frames, sampled at `fps`,
- *  measured inside a vertical band [top, bottom] given as fractions of the height. */
-export function motionSeries(video, {fps = 6, top = 0.245, bottom = 0.776} = {}) {
-	const SW = 90;
-	const SH = 160;
+ *  measured inside the stage: rows [top, bottom] (fractions of the height) and columns [left, right] (of the width). The frame is sampled at about
+ *  14,400 pixels in its own aspect (90×160 for 9:16, 160×90 for 16:9), so numbers compare across aspects. */
+export function motionSeries(video, {fps = 6, top = 0.245, bottom = 0.776, left = 0, right = 1, aspect = 9 / 16} = {}) {
+	const SW = Math.max(16, Math.round(Math.sqrt(14400 * aspect) / 2) * 2);
+	const SH = Math.max(16, Math.round(14400 / SW / 2) * 2);
 	const raw = spawnSync('ffmpeg', ['-v', 'error', '-i', video, '-vf', `fps=${fps},scale=${SW}:${SH},format=gray`, '-f', 'rawvideo', '-'], {maxBuffer: 1 << 30});
 	const buf = raw.stdout;
 	const fsz = SW * SH;
 	const nf = Math.floor(buf.length / fsz);
 	const y0 = Math.floor(top * SH);
 	const y1 = Math.floor(bottom * SH);
+	const x0 = Math.floor(left * SW);
+	const x1 = Math.max(x0 + 1, Math.floor(right * SW));
 	const diff = [];
 	for (let i = 1; i < nf; i++) {
 		let s = 0;
 		const a = (i - 1) * fsz;
 		const b = i * fsz;
-		for (let y = y0; y < y1; y++) for (let x = 0; x < SW; x++) s += Math.abs(buf[b + y * SW + x] - buf[a + y * SW + x]);
-		diff.push(s / ((y1 - y0) * SW));
+		for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) s += Math.abs(buf[b + y * SW + x] - buf[a + y * SW + x]);
+		diff.push(s / ((y1 - y0) * (x1 - x0)));
 	}
 	// contrast of the stage band per frame (an empty stage is just the ground: low contrast)
 	const contrast = [];
 	for (let i = 0; i < nf; i++) {
 		let sum = 0;
 		let sq = 0;
-		const n = (y1 - y0) * SW;
+		const n = (y1 - y0) * (x1 - x0);
 		for (let y = y0; y < y1; y++)
-			for (let x = 0; x < SW; x++) {
+			for (let x = x0; x < x1; x++) {
 				const v = buf[i * fsz + y * SW + x];
 				sum += v;
 				sq += v * v;

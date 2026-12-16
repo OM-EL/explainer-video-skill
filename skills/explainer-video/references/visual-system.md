@@ -4,7 +4,7 @@ A video that holds attention is not a style, it is a **rhythm**: the picture fol
 These numbers were measured frame by frame on posted explainers (78–150 s, 10M+ views) and on our own reviews,
 then made into engine defaults. Read this before writing any plan.md or scene.
 
-## 1. The frame (1080 × 1920, 60 fps)
+## 1. The frame (1080 × 1920, 60 fps; other aspects below)
 ```
 y    0 ┌──────────────────────────────┐
        │  platform UI (keep empty)     │  0–210
@@ -21,6 +21,20 @@ y    0 ┌───────────────────────�
   buttons: never put text a viewer must read there. Key text inside x 60–1020 and above y ~1580.
 - The engine masks scene content out of the caption zone; `bleed: true` on a scene opts out (full-bleed photos,
   a lit interior).
+
+**Other aspects** (presets in `starter/src/engine/aspects.json`; how scenes are fitted: animation-engine.md):
+| Aspect | Frame | Caption | Stage | UI to keep clear |
+|---|---|---|---|---|
+| 4:5 | 1080×1350 | top, first line at 12.5 % | y 300–1300 | bottom ~8 % |
+| 1:1 | 1080×1080 | top, first line at 11.5 % | y 250–1040 | bottom ~8 % |
+| 16:9 | 1920×1080 | right-hand column centred at x 79 %, y 47 % | x 40–1180, y 40–1040 | player bar (bottom 10 %), top-right corner |
+
+- Design for the aspect most viewers will see. 9:16 first for Shorts and Reels; 16:9 first for a long-form video
+  (`aspect: '16:9'`), with its Shorts cut fitted, or with scenes that lay out natively per aspect.
+- The same rules hold in every frame: one idea on the stage, the picture on its word, text at least 22 px on the
+  short side's 1080 px, nothing a viewer must read in a UI zone (`npm run studio` → `safe` toggles them).
+- 16:9 puts the words beside the picture, not under it. The stage stays almost full height (1000 px), so a picture
+  fitted from 9:16 keeps ~80 % of its size. Bottom subtitles would shrink the stage to ~710 px.
 
 ## 2. The caption (built from words.json, never typed by hand)
 | Property | Value |

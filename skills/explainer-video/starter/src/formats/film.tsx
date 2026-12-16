@@ -3,7 +3,7 @@ import {E, clamp01, mix, prog} from '../engine/motion';
 import {useKit} from '../kit/ui';
 
 /* Product-film pieces. They take the brand from the look (palette + fonts), so a film
-   made from brand.json looks like the product, not like onword. */
+   made from brand.json looks like the product, not like the house look. */
 
 /** Two-tone headline: line 1 in ink, line 2 in the brand accent; words rise in, staggered. */
 export const Headline: React.FC<{lines: [string, string?]; p: number; size?: number; align?: 'left' | 'center'; color?: string; accent?: string; style?: React.CSSProperties}> = ({

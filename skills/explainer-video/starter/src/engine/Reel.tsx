@@ -1,5 +1,6 @@
 import React, {createContext, useContext, useMemo} from 'react';
 import {AbsoluteFill, Audio, Sequence, interpolate, useCurrentFrame, useVideoConfig} from 'remotion';
+import {ASPECTS, AspectId, AspectInfo, AspectProvider, Box, CanvasProvider, Orientation, aspectOfSize, lookForAspect, stageBand} from './aspect';
 import {Backdrop} from './Backdrop';
 import {useFonts} from './fonts';
 import {Caption} from './Caption';
@@ -22,6 +23,20 @@ export type SceneDef = {
 	bleed?: boolean;
 	/** a short note on what the scene shows — mirrors plan.md, shown in review */
 	note?: string;
+	/**
+	 * Rendering at an aspect other than the reel's design aspect: how this scene's design canvas goes into the new
+	 * stage. 'contain' (default) scales `box` to fit inside the stage band; 'cover' fills the band (crops); 'none' draws
+	 * the component in frame space as is (it lays itself out with useStage()/useAspect()).
+	 */
+	fit?: 'contain' | 'cover' | 'none';
+	/** the part of the design canvas that must stay visible when fitted (design px); default: the design stage band */
+	box?: Box;
+	/** what fills the frame around a fitted canvas: 'backdrop' (the ground, edges feathered) or 'blur' (a blurred,
+	 *  dimmed copy of the scene: default for bleed scenes) */
+	fill?: 'backdrop' | 'blur';
+	/** overrides per target aspect or orientation (used only away from the design aspect):
+	 *  {'16:9': {component: HookWide, fit: 'none'}, square: {box: {...}}} */
+	variants?: Partial<Record<AspectId | Orientation, Partial<Omit<SceneDef, 'from' | 'variants'>>>>;
 };
 
 export type Sfx = {at: WordRef; src: string; volume?: number; offset?: number};
@@ -42,6 +57,10 @@ export type ReelDef = {
 	scenes: SceneDef[];
 	/** reserve the bottom band (look.layout.stageBottomWithCharacter) for a presenter or overlay you add yourself */
 	reserveBottom?: boolean;
+	/** the aspect the scenes are drawn for (default: the look's size, i.e. 9:16). Render others with --aspect. */
+	aspect?: AspectId;
+	/** default fit box for every scene (design px), see SceneDef.box */
+	box?: Box;
 	music?: {src: string; volume?: number};
 	sfx?: Sfx[];
 	/** cover.jpg extras: a series badge ("PART 2") drawn inside the 3:4 grid crop, above the title */
@@ -153,16 +172,63 @@ function transitionStyle(p: Placed, frame: number, nextT: Transition | null): Re
 	return st;
 }
 
-const SceneShell: React.FC<{p: Placed; nextT: Transition | null; stageTop: number}> = ({p, nextT, stageTop}) => {
+type FitSpec = {canvas: {w: number; h: number}; box: Box; band: Box; mode: 'contain' | 'cover'; fill: 'backdrop' | 'blur'; stage: Stage};
+
+/** Places a scene drawn on its design canvas into another aspect's stage band (see SceneDef.fit). */
+const Fitted: React.FC<{spec: FitSpec; children: React.ReactNode}> = ({spec, children}) => {
+	const {width, height} = useVideoConfig();
+	const {canvas: cv, box, band, mode, fill} = spec;
+	const sx = band.w / box.w;
+	const sy = band.h / box.h;
+	const s = mode === 'cover' ? Math.max(sx, sy) : Math.min(sx, sy);
+	const tx = band.x + band.w / 2 - (box.x + box.w / 2) * s;
+	const ty = band.y + band.h / 2 - (box.y + box.h / 2) * s;
+	// feather the canvas edges that end inside the frame, so it melts into the ground instead of a hard pillarbox
+	const F = 110;
+	const fl = tx > 0.5;
+	const fr = tx + cv.w * s < width - 0.5;
+	const ft = ty > 0.5;
+	const fb = ty + cv.h * s < height - 0.5;
+	const grads: string[] = [];
+	if (fl || fr) grads.push(`linear-gradient(to right, ${fl ? 'transparent 0px, ' : ''}black ${fl ? F : 0}px, black ${fr ? cv.w - F : cv.w}px${fr ? `, transparent ${cv.w}px` : ''})`);
+	if (ft || fb) grads.push(`linear-gradient(to bottom, ${ft ? 'transparent 0px, ' : ''}black ${ft ? F : 0}px, black ${fb ? cv.h - F : cv.h}px${fb ? `, transparent ${cv.h}px` : ''})`);
+	const mask: React.CSSProperties = grads.length
+		? {maskImage: grads.join(', '), WebkitMaskImage: grads.join(', '), maskComposite: 'intersect', WebkitMaskComposite: 'source-in'}
+		: {};
+	const layer = (t: string, extra?: React.CSSProperties) => (
+		<div style={{position: 'absolute', left: 0, top: 0, width: cv.w, height: cv.h, transformOrigin: '0 0', transform: t, ...extra}}>
+			<CanvasProvider w={cv.w} h={cv.h}>
+				<StageContext.Provider value={spec.stage}>{children}</StageContext.Provider>
+			</CanvasProvider>
+		</div>
+	);
+	const pillar = grads.length > 0;
+	// blur fill: the same scene scaled to cover the frame, blurred and dimmed, behind the sharp copy
+	const s2 = Math.max(width / cv.w, height / cv.h);
+	const bx = width / 2 - (box.x + box.w / 2) * s2;
+	const by = height / 2 - (box.y + box.h / 2) * s2;
+	return (
+		<AbsoluteFill style={{overflow: 'hidden'}}>
+			{pillar && fill === 'blur' && layer(`translate(${bx}px, ${by}px) scale(${s2})`, {filter: 'blur(26px) brightness(0.62) saturate(1.15)'})}
+			{layer(`translate(${tx}px, ${ty}px) scale(${s})`, mask)}
+		</AbsoluteFill>
+	);
+};
+
+type Zone = 'top' | 'bottom' | 'left' | 'right';
+const SceneShell: React.FC<{p: Placed; nextT: Transition | null; band: Box; zone: Zone; width: number; height: number; fit: FitSpec | null}> = ({p, nextT, band, zone, width, height, fit}) => {
 	const frame = useCurrentFrame();
 	const C = p.def.component;
-	// keep the caption zone clean: scene content fades out above the stage
-	const mask = p.def.bleed || stageTop <= 0 ? undefined : `linear-gradient(to bottom, transparent 0px, transparent ${stageTop - 95}px, black ${stageTop - 15}px)`;
+	// keep the caption zone clean: scene content fades out of the caption band
+	const edge = {top: band.y, bottom: height - (band.y + band.h), left: band.x, right: width - (band.x + band.w)}[zone];
+	const dir = {top: 'to bottom', bottom: 'to top', left: 'to right', right: 'to left'}[zone];
+	const mask = p.def.bleed || edge <= 0 ? undefined : `linear-gradient(${dir}, transparent 0px, transparent ${edge - 95}px, black ${edge - 15}px)`;
+	const body = <C {...(p.def.props ?? {})} />;
 	return (
 		<SceneProvider scene={p}>
 			<ThemeProvider theme={p.theme}>
 				<AbsoluteFill style={{...transitionStyle(p, frame, nextT), transformOrigin: '50% 45%', maskImage: mask, WebkitMaskImage: mask}}>
-					<C {...(p.def.props ?? {})} />
+					{fit ? <Fitted spec={fit}>{body}</Fitted> : body}
 				</AbsoluteFill>
 			</ThemeProvider>
 		</SceneProvider>
@@ -170,22 +236,48 @@ const SceneShell: React.FC<{p: Placed; nextT: Transition | null; stageTop: numbe
 };
 
 /* ---------------------------------------------------------------- the reel */
-export const Reel: React.FC<{reel: ReelDef; showSafe?: boolean}> = ({reel, showSafe}) => {
-	const look = mergeLook(DEFAULT_LOOK, reel.look ?? {});
+export const Reel: React.FC<{reel: ReelDef; showSafe?: boolean; aspect?: AspectId}> = ({reel, showSafe, aspect}) => {
+	const base = mergeLook(DEFAULT_LOOK, reel.look ?? {});
+	const design = reel.aspect ?? aspectOfSize(base.width, base.height);
+	const target = aspect ?? design;
+	const look = lookForAspect(base, target);
+	const designLook = lookForAspect(base, design);
+	const info: AspectInfo = {id: target, design, orientation: ASPECTS[target].orientation, preset: ASPECTS[target], width: look.width, height: look.height, native: target === design};
 	return (
 		<LookProvider look={look}>
-			<TimelineProvider timeline={reel.timeline}>
-				<ReelInner reel={reel} look={look} showSafe={showSafe} />
-			</TimelineProvider>
+			<AspectProvider value={info}>
+				<TimelineProvider timeline={reel.timeline}>
+					<ReelInner reel={reel} look={look} designLook={designLook} info={info} showSafe={showSafe} />
+				</TimelineProvider>
+			</AspectProvider>
 		</LookProvider>
 	);
 };
 
-const ReelInner: React.FC<{reel: ReelDef; look: Look; showSafe?: boolean}> = ({reel, look, showSafe}) => {
+/** A scene as it applies at this aspect: variants merged in, portrait-only caption positions dropped. */
+function sceneFor(s: SceneDef, info: AspectInfo): SceneDef {
+	if (info.native) return s;
+	const v = s.variants?.[info.id] ?? s.variants?.[info.orientation];
+	const out: SceneDef = {...s, caption: s.caption ? {hidden: s.caption.hidden} : undefined};
+	return v ? {...out, ...v} : out;
+}
+
+function stageOf(look: Look, isFilm: boolean, hasCharacter: boolean): Stage {
+	const L = look.layout;
+	const {width, height} = look;
+	if (isFilm) return {top: L.margin, bottom: height - L.margin, left: L.margin, right: width - L.margin, cx: width / 2, cy: height / 2, w: width - L.margin * 2, h: height - L.margin * 2, hasCharacter: false};
+	const bottom = hasCharacter ? L.stageBottomWithCharacter : L.stageBottom;
+	const left = (L.stageLeft ?? 0) + L.margin;
+	const right = (L.stageRight ?? width) - L.margin;
+	return {top: L.stageTop, bottom, left, right, cx: (left + right) / 2, cy: (L.stageTop + bottom) / 2, w: right - left, h: bottom - L.stageTop, hasCharacter};
+}
+
+const ReelInner: React.FC<{reel: ReelDef; look: Look; designLook: Look; info: AspectInfo; showSafe?: boolean}> = ({reel, look, designLook, info, showSafe}) => {
 	const frame = useCurrentFrame();
 	const {fps, durationInFrames, width, height} = useVideoConfig();
 	const tl = reel.timeline;
-	const placed = useMemo(() => placeScenes(tl, reel.scenes, fps, durationInFrames, look), [tl, reel.scenes, fps, durationInFrames, look]);
+	const scenes = useMemo(() => reel.scenes.map((s) => sceneFor(s, info)), [reel.scenes, info]);
+	const placed = useMemo(() => placeScenes(tl, scenes, fps, durationInFrames, look), [tl, scenes, fps, durationInFrames, look]);
 
 	// theme ramp (0 = dark, 1 = light), cross-faded around each scene change
 	const ramp = Math.round(0.16 * fps);
@@ -205,20 +297,14 @@ const ReelInner: React.FC<{reel: ReelDef; look: Look; showSafe?: boolean}> = ({r
 	const isFilm = reel.format === 'film';
 	const hasCharacter = !!reel.reserveBottom && !isFilm;
 	const showCaption = reel.caption ?? !isFilm;
-	const L = look.layout;
-	const stage: Stage = isFilm
-		? {top: L.margin, bottom: height - L.margin, left: L.margin, right: width - L.margin, cx: width / 2, cy: height / 2, w: width - L.margin * 2, h: height - L.margin * 2, hasCharacter: false}
-		: {
-		top: L.stageTop,
-		bottom: hasCharacter ? L.stageBottomWithCharacter : L.stageBottom,
-		left: L.margin,
-		right: width - L.margin,
-		cx: width / 2,
-		cy: (L.stageTop + (hasCharacter ? L.stageBottomWithCharacter : L.stageBottom)) / 2,
-		w: width - L.margin * 2,
-		h: (hasCharacter ? L.stageBottomWithCharacter : L.stageBottom) - L.stageTop,
-		hasCharacter,
-	};
+	const stage = stageOf(look, isFilm, hasCharacter);
+	const designStage = stageOf(designLook, isFilm, hasCharacter);
+	const band: Box = isFilm || reel.format === 'talking-head' ? {x: 0, y: 0, w: width, h: height} : stageBand(look, hasCharacter);
+	const designBand: Box = isFilm || reel.format === 'talking-head' ? {x: 0, y: 0, w: designLook.width, h: designLook.height} : stageBand(designLook, hasCharacter);
+	const fitFor = (def: SceneDef): FitSpec | null =>
+		info.native || def.fit === 'none'
+			? null
+			: {canvas: {w: designLook.width, h: designLook.height}, box: def.box ?? reel.box ?? designBand, band, mode: def.fit === 'cover' ? 'cover' : 'contain', fill: def.fill ?? (def.bleed ? 'blur' : 'backdrop'), stage: designStage};
 	const Base = reel.base;
 	// sound cues resolve in order (like acts), so "camera" after "projector" is the next "camera"
 	const sfxFrames = useMemo(() => {
@@ -241,7 +327,7 @@ const ReelInner: React.FC<{reel: ReelDef; look: Look; showSafe?: boolean}> = ({r
 					const dur = Math.max(1, p.end + p.exitF + 2 - p.seqStart);
 					return (
 						<Sequence key={i} from={p.seqStart} durationInFrames={dur} layout="none" name={`scene ${i}: ${p.def.note ?? ''}`}>
-							<SceneShell p={p} nextT={nextT} stageTop={isFilm || reel.format === 'talking-head' ? 0 : look.layout.stageTop} />
+							<SceneShell p={p} nextT={nextT} band={isFilm || reel.format === 'talking-head' ? {x: 0, y: 0, w: width, h: height} : band} zone={look.caption.zone ?? 'top'} width={width} height={height} fit={fitFor(p.def)} />
 						</Sequence>
 					);
 				})}
@@ -255,17 +341,17 @@ const ReelInner: React.FC<{reel: ReelDef; look: Look; showSafe?: boolean}> = ({r
 						</Sequence>
 					);
 				})}
-				{showSafe && <SafeZones width={width} height={height} />}
+				{showSafe && <SafeZones width={width} height={height} zones={info.preset.safe} />}
 			</AbsoluteFill>
 		</StageContext.Provider>
 	);
 };
 
-/** Instagram/TikTok UI overlays: keep text out of these bands. Toggle in Studio. */
-export const SafeZones: React.FC<{width: number; height: number}> = ({width, height}) => (
+/** Platform UI overlays for the aspect being rendered: keep readable text out of these. Toggle in Studio (safe). */
+export const SafeZones: React.FC<{width: number; height: number; zones?: [number, number, number, number][]}> = ({width, height, zones = ASPECTS['9:16'].safe}) => (
 	<AbsoluteFill style={{pointerEvents: 'none'}}>
-		<div style={{position: 'absolute', left: 0, top: 0, width, height: height * 0.11, background: 'rgba(255,0,80,0.18)'}} />
-		<div style={{position: 'absolute', left: 0, bottom: 0, width, height: height * 0.2, background: 'rgba(255,0,80,0.18)'}} />
-		<div style={{position: 'absolute', right: 0, top: height * 0.45, width: width * 0.14, height: height * 0.35, background: 'rgba(255,0,80,0.18)'}} />
+		{zones.map(([x, y, w, h], i) => (
+			<div key={i} style={{position: 'absolute', left: x * width, top: y * height, width: w * width, height: h * height, background: 'rgba(255,0,80,0.18)'}} />
+		))}
 	</AbsoluteFill>
 );
