@@ -1,0 +1,7 @@
+{
+  "name": "film",
+  "width": 1920,
+  "height": 1080,
+  "theme": "light",
+  "layout": {"margin": 120, "stageTop": 120, "stageBottom": 960, "stageBottomWithCharacter": 960, "characterHeight": 0}
+}

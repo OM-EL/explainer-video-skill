@@ -1,0 +1,175 @@
+#!/usr/bin/env node
+// The check before a reel is called done. Works on the rendered MP4 (draft or final).
+//
+//   node tools/review.mjs <slug> [--video draft.mp4] [--every-page]
+//
+// Writes reels/<slug>/review/report.md + sheet-*.png and prints PASS / WARN / FAIL lines.
+// The agent MUST open the sheets and the report, and fix what they show, before saying done.
+//   held      a picture that barely changes for >1.2 s while the voice talks ("a slideshow")
+//   black     black / empty frames
+//   frame 0   the first frame must already be full (no title card, no empty background)
+//   loudness  -14 LUFS integrated (±1.5), true peak under -1 dBTP
+//   length    the video ends when the voice ends (+ ≤1 s)
+//   captions  lines that stay >3 s, lines too long, more than one boxed word per line
+//   splices   every cut made to shorten a pause sits in silence (no word is chopped)
+import fs from 'node:fs';
+import path from 'node:path';
+import {args, die, ffprobeDuration, look, readJSON, reelDir, run} from './lib/common.mjs';
+import {changeStats, countEvents, emptyStretches, heldStretches, motionSeries} from './lib/motion.mjs';
+
+const {pos, flags} = args();
+const slug = pos[0];
+const dir = reelDir(slug);
+const L = look(flags.look ?? 'default');
+const video = path.join(dir, flags.video ?? (fs.existsSync(path.join(dir, `${slug}.mp4`)) ? `${slug}.mp4` : 'draft.mp4'));
+if (!fs.existsSync(video)) die(`No video to review. Render first: npm run render -- ${slug} --draft`);
+const tl = readJSON(path.join(dir, 'words.json'));
+const out = path.join(dir, 'review');
+fs.mkdirSync(out, {recursive: true});
+const results = [];
+const add = (level, check, msg) => results.push({level, check, msg});
+const wordsBetween = (a, b) =>
+	tl.words
+		.filter((w) => w.t0 < b && w.t1 > a)
+		.map((w) => w.text)
+		.join(' ');
+
+// ---------------------------------------------------------------- probe
+const dur = ffprobeDuration(video);
+const vinfo = run('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height,r_frame_rate', '-of', 'csv=p=0', video], {capture: true}).stdout.trim();
+const hasAudio = run('ffprobe', ['-v', 'error', '-select_streams', 'a', '-show_entries', 'stream=codec_name', '-of', 'csv=p=0', video], {capture: true}).stdout.trim();
+const [vw, vh, rate] = vinfo.split(',');
+add('info', 'video', `${vw}x${vh} @ ${rate} fps, ${dur.toFixed(2)} s, audio: ${hasAudio || 'NONE'}`);
+if (!hasAudio) add('fail', 'audio', 'no audio stream');
+if (dur > tl.duration + 1.2) add('warn', 'length', `video runs ${(dur - tl.duration).toFixed(1)} s past the voice`);
+else if (dur < tl.duration - 0.05) add('fail', 'length', `video (${dur.toFixed(2)} s) is shorter than the voice (${tl.duration.toFixed(2)} s)`);
+else add('pass', 'length', `ends with the voice (+${(dur - tl.duration).toFixed(2)} s)`);
+if (dur > 180) add('warn', 'length', 'over 3 min: not recommended to new audiences on Instagram');
+
+// ---------------------------------------------------------------- motion (held pictures)
+// only the stage counts as "the picture" (not the caption band, not the character band)
+const ms = motionSeries(video, {top: L.layout.stageTop / 1920, bottom: L.layout.stageBottomWithCharacter / 1920});
+const diff = ms.diff;
+const FPS = ms.fps;
+const held = heldStretches(diff, FPS, {threshold: parseFloat(flags.held ?? '0.35')}).filter(([t0]) => t0 < tl.duration);
+if (held.length === 0) add('pass', 'held', 'no picture holds for more than 1.2 s while the voice talks');
+for (const [a, b] of held) add('warn', 'held', `${a.toFixed(1)}–${b.toFixed(1)} s the stage barely moves while the voice says: "${wordsBetween(a, b).slice(0, 90)}"`);
+const empties = emptyStretches(ms.contrast, FPS).filter(([t0]) => t0 < tl.duration);
+if (empties.length === 0) add('pass', 'empty', 'the stage is never empty');
+for (const [a, b] of empties) add('warn', 'empty', `${a.toFixed(1)}–${b.toFixed(1)} s the stage is empty (only the ground) — the scene's main object must arrive on its FIRST word: "${wordsBetween(a, b).slice(0, 80)}"`);
+const peaks = countEvents(diff);
+const every = tl.duration / Math.max(1, peaks);
+const cs = changeStats(diff);
+// reference: four posted 145K–13.5M-view explainers measured with this same code (tools/watch.mjs):
+// one visual event every 0.9–2.2 s (the two biggest: 0.9 and 1.1 s), change p90 7.6–27.6.
+add(every <= 1.8 ? 'pass' : every <= 2.5 ? 'info' : 'warn', 'cadence', `${peaks} visual events in ${tl.duration.toFixed(0)} s — one every ${every.toFixed(1)} s (posted reels: 0.9–2.2 s; the biggest 0.9–1.1 s)`);
+add(cs.p90 >= 12 ? 'pass' : 'info', 'size', `change median ${cs.median.toFixed(1)}, p90 ${cs.p90.toFixed(1)} (posted reels: p90 7.6–27.6 — arrivals should be big, not thin outlines)`);
+
+// ---------------------------------------------------------------- frame 0
+{
+	const f0 = motionSeries(video, {fps: 2, top: 0, bottom: 1}).first;
+	let mean = 0;
+	for (let i = 0; i < f0.length; i++) mean += f0[i];
+	mean /= f0.length;
+	let v = 0;
+	for (let i = 0; i < f0.length; i++) v += (f0[i] - mean) ** 2;
+	const sd = Math.sqrt(v / f0.length);
+	if (sd < 18) add('fail', 'frame 0', `the first frame looks empty (contrast ${sd.toFixed(0)}) — the subject must be on screen before the first word`);
+	else add('pass', 'frame 0', `the first frame is full (contrast ${sd.toFixed(0)})`);
+}
+
+// ---------------------------------------------------------------- black frames
+{
+	const r = run('ffmpeg', ['-v', 'info', '-i', video, '-vf', 'blackdetect=d=0.08:pix_th=0.04', '-an', '-f', 'null', '-'], {capture: true, allowFail: true});
+	const hits = [...(r.stderr ?? '').matchAll(/black_start:([\d.]+) black_end:([\d.]+)/g)].map((m) => [parseFloat(m[1]), parseFloat(m[2])]);
+	if (hits.length) hits.forEach(([a, b]) => add('fail', 'black', `black frames ${a.toFixed(2)}–${b.toFixed(2)} s`));
+	else add('pass', 'black', 'no black frames');
+}
+
+// ---------------------------------------------------------------- splices in the voice
+// Pauses are shortened by cutting the take; a cut must sit in silence, never inside a word
+// (a chopped word start is audible and was caught by the user once). Measured on voice.mp3.
+{
+	const cutsFile = path.join(dir, 'voice.cuts.json');
+	if (fs.existsSync(cutsFile)) {
+		const cuts = readJSON(cutsFile, []);
+		// the voice alone (sound effects under it are not speech)
+		const pcm = run('ffmpeg', ['-v', 'error', '-i', path.join(dir, 'voice.mp3'), '-ac', '1', '-ar', '16000', '-f', 's16le', '-'], {capture: true, encoding: 'buffer'});
+		const smp = new Int16Array(pcm.stdout.buffer, pcm.stdout.byteOffset, Math.floor(pcm.stdout.length / 2));
+		const level = (t0, t1) => {
+			const a = Math.max(0, Math.floor(t0 * 16000));
+			const b = Math.min(smp.length, Math.floor(t1 * 16000));
+			let e = 0;
+			for (let i = a; i < b; i++) e += (smp[i] / 32768) ** 2;
+			return 10 * Math.log10(Math.max(1e-12, e / Math.max(1, b - a)));
+		};
+		const bad = cuts.filter((c) => level(c.at - 0.04, c.at + 0.04) > -40);
+		if (bad.length) add('fail', 'splices', `${bad.length} of ${cuts.length} voice cuts land on speech at ${bad.map((c) => `${c.at.toFixed(2)} s`).join(', ')} — re-cut: npm run voice -- ${slug} --recut`);
+		else add('pass', 'splices', `${cuts.length} voice cuts, every one in silence (no word is cut)`);
+	}
+}
+
+// ---------------------------------------------------------------- loudness
+if (hasAudio) {
+	const r = run('ffmpeg', ['-v', 'info', '-i', video, '-af', 'ebur128=peak=true', '-vn', '-f', 'null', '-'], {capture: true, allowFail: true});
+	const txt = r.stderr ?? '';
+	const I = parseFloat((txt.match(/I:\s+(-?[\d.]+) LUFS/g) ?? []).pop()?.match(/-?[\d.]+/)?.[0] ?? 'NaN');
+	const TP = parseFloat((txt.match(/Peak:\s+(-?[\d.]+) dBFS/g) ?? []).pop()?.match(/-?[\d.]+/)?.[0] ?? 'NaN');
+	if (Number.isNaN(I)) add('warn', 'loudness', 'could not measure');
+	else if (Math.abs(I + 14) > 1.5) add('warn', 'loudness', `${I} LUFS (target -14 ±1.5)`);
+	else add('pass', 'loudness', `${I} LUFS, true peak ${TP} dBTP`);
+	if (TP > -1) add('warn', 'loudness', `true peak ${TP} dBTP is above -1`);
+}
+
+// ---------------------------------------------------------------- captions
+{
+	const maxLine = (L.caption.maxLineChars ?? 17) + 3;
+	let issues = 0;
+	for (const p of tl.pages) {
+		const words = tl.words.slice(p.w0, p.w1 + 1);
+		const keys = words.filter((w) => w.key).length;
+		const lines = p.lines.map(([a, b]) => tl.words.slice(a, b + 1).map((w) => w.text).join(' '));
+		if (keys > 1) (issues++, add('fail', 'captions', `two boxed words on "${lines.join(' / ')}"`));
+		if (p.t1 - p.t0 > 3) (issues++, add('warn', 'captions', `"${lines.join(' / ')}" stays ${(p.t1 - p.t0).toFixed(1)} s`));
+		for (const l of lines) if (l.length > maxLine) (issues++, add('warn', 'captions', `long line (${l.length} chars): "${l}"`));
+	}
+	const keyed = tl.pages.filter((p) => tl.words.slice(p.w0, p.w1 + 1).some((w) => w.key)).length;
+	if (!issues) add('pass', 'captions', `${tl.pages.length} lines, ${keyed} with a boxed word, none too long or too slow`);
+}
+
+// ---------------------------------------------------------------- contact sheets from the video itself
+{
+	const step = flags['every-page'] ? 1 : Math.max(1, Math.round(tl.pages.length / 36));
+	const picks = tl.pages.filter((_, i) => i % step === 0).map((p) => ({t: Math.min(dur - 0.05, p.t0 + 0.22), text: tl.words.slice(p.w0, p.w1 + 1).map((w) => w.text).join(' ')}));
+	const tmp = path.join(out, 'frames');
+	fs.rmSync(tmp, {recursive: true, force: true});
+	fs.mkdirSync(tmp, {recursive: true});
+	picks.forEach((pk, i) => run('ffmpeg', ['-v', 'error', '-y', '-ss', pk.t.toFixed(3), '-i', video, '-frames:v', '1', '-vf', 'scale=270:-2', path.join(tmp, `t${String(i).padStart(3, '0')}.png`)]));
+	const per = 18;
+	const sheets = [];
+	for (let s = 0; s * per < picks.length; s++) {
+		const list = path.join(tmp, `list${s}.txt`);
+		const files = picks.slice(s * per, (s + 1) * per).map((_, i) => path.join(tmp, `t${String(s * per + i).padStart(3, '0')}.png`));
+		fs.writeFileSync(list, files.map((f) => `file '${f}'`).join('\n'));
+		const sheet = path.join(out, `sheet-${s + 1}.png`);
+		run('ffmpeg', ['-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', list, '-vf', 'tile=6x3:padding=4:color=0x202020', '-fps_mode', 'passthrough', '-frames:v', '1', '-update', '1', sheet]);
+		sheets.push({sheet, from: s * per, picks: picks.slice(s * per, (s + 1) * per)});
+	}
+	const md = sheets
+		.map((sh, k) => [`### sheet-${k + 1}.png`, ...sh.picks.map((pk, i) => `${String(sh.from + i + 1).padStart(2)}. ${pk.t.toFixed(2)} s — "${pk.text}"`)].join('\n'))
+		.join('\n\n');
+	fs.writeFileSync(path.join(out, 'sheets.md'), md + '\n');
+	add('info', 'sheets', `${sheets.length} contact sheet(s): ${sheets.map((s) => path.relative(dir, s.sheet)).join(', ')} (index: review/sheets.md)`);
+}
+
+// ---------------------------------------------------------------- report
+const icon = {pass: '✔', warn: '!', fail: '✖', info: '•'};
+const lines = results.map((r) => `${icon[r.level]} ${r.check.padEnd(9)} ${r.msg}`);
+const fails = results.filter((r) => r.level === 'fail').length;
+const warns = results.filter((r) => r.level === 'warn').length;
+const verdict = fails ? `FAIL — ${fails} problem(s) to fix` : warns ? `PASS with ${warns} warning(s) — look at each` : 'PASS';
+const report = [`# Review — ${slug}`, '', `\`${path.relative(dir, video)}\` · ${new Date().toISOString().slice(0, 16)}`, '', '```', ...lines, '```', '', `**${verdict}**`, '', 'Now open the sheets and check, frame by frame: is the picture on the word it names? one idea per picture? anything unreadable, overlapping, cut off or off-brand?', ''].join('\n');
+fs.writeFileSync(path.join(out, 'report.md'), report);
+console.log(lines.join('\n'));
+console.log(`\n${verdict}\nreport: ${path.join(out, 'report.md')}`);
+fs.writeFileSync(path.join(out, 'motion.json'), JSON.stringify({fps: FPS, diff: diff.map((d) => +d.toFixed(2))}));

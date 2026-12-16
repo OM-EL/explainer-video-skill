@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "explainer-video-skill",
+  "owner": {
+    "name": "OM-EL",
+    "url": "https://github.com/OM-EL"
+  },
+  "description": "Install the explainer-video skill as a Claude Code plugin.",
+  "plugins": [
+    {
+      "name": "explainer-video",
+      "source": "./",
+      "description": "Make short narrated explainer videos (Shorts/Reels): subjects, hooks, scripts, voice, word-timed animation as code, review, publishing, metrics.",
+      "keywords": ["video", "shorts", "reels", "explainer", "remotion", "animation"]
+    }
+  ]
+}

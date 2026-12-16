@@ -1,0 +1,4 @@
+{
+  "name": "talking-head",
+  "caption": {"size": 80, "y": 0.66, "maxLineChars": 11, "uppercase": true, "weight": 800, "pastWeight": 800, "past": "rgba(255,255,255,0.92)", "current": "#FFE14D", "blur": 6}
+}

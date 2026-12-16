@@ -1,0 +1,91 @@
+{
+  "name": "default",
+  "width": 1080,
+  "height": 1920,
+  "fps": 60,
+  "theme": "dark",
+  "fonts": {
+    "caption": "Plus Jakarta Sans",
+    "ui": "Inter",
+    "mono": "JetBrains Mono",
+    "hand": "Caveat",
+    "serif": "Instrument Serif"
+  },
+  "caption": {
+    "size": 64,
+    "y": 0.19,
+    "lineHeight": 1.16,
+    "maxLineChars": 19,
+    "weight": 800,
+    "pastWeight": 500,
+    "current": "#ffffff",
+    "past": "rgba(255,255,255,0.44)",
+    "pastLight": "rgba(17,17,20,0.40)",
+    "currentLight": "#0b0b0d",
+    "keyStroke": "#3B82F6",
+    "keyFill": "rgba(37,99,235,0.24)",
+    "keyFillLight": "rgba(59,130,246,0.13)",
+    "handles": true,
+    "emoji": true,
+    "blur": 9,
+    "uppercase": false
+  },
+  "layout": {
+    "margin": 72,
+    "stageTop": 470,
+    "stageBottom": 1720,
+    "stageBottomWithCharacter": 1490,
+    "characterHeight": 430
+  },
+  "dark": {
+    "bg": "#0b0c0f",
+    "bg2": "#15171d",
+    "grid": "rgba(255,255,255,0.032)",
+    "ink": "#f4f5f7",
+    "muted": "#9aa0aa",
+    "faint": "#5d626c",
+    "panel": "#16181e",
+    "panelEdge": "rgba(255,255,255,0.09)",
+    "accent": "#3B82F6",
+    "accentSoft": "rgba(59,130,246,0.18)",
+    "warm": "#F5B53D",
+    "hot": "#FF6A3D",
+    "ok": "#34D399",
+    "danger": "#F05252",
+    "glow": "rgba(245,181,61,0.55)"
+  },
+  "light": {
+    "bg": "#f4f4f6",
+    "bg2": "#ffffff",
+    "grid": "rgba(10,12,20,0.045)",
+    "ink": "#0c0d10",
+    "muted": "#5f6470",
+    "faint": "#a4a8b1",
+    "panel": "#ffffff",
+    "panelEdge": "rgba(10,12,20,0.10)",
+    "accent": "#2563EB",
+    "accentSoft": "rgba(37,99,235,0.12)",
+    "warm": "#E89B12",
+    "hot": "#F05A28",
+    "ok": "#10B981",
+    "danger": "#E11D48",
+    "glow": "rgba(232,155,18,0.45)"
+  },
+  "voice": {
+    "provider": "elevenlabs",
+    "voice_id": "bIHbv24MWmeRgasZH58o",
+    "voice_name": "Will",
+    "model": "eleven_v4",
+    "direction": "Fast-paced, confident, curious explainer",
+    "stability": 0.5,
+    "voice": "am_michael",
+    "speed": 1.12
+  },
+  "character": null,
+  "motion": {
+    "lead": 0.05,
+    "enter": 0.22,
+    "exit": 0.12,
+    "drift": 0.035
+  }
+}

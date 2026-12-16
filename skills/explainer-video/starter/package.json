@@ -1,0 +1,40 @@
+{
+  "name": "explainer-video-starter",
+  "private": true,
+  "version": "0.1.0",
+  "description": "A Claude Code / Codex pack that turns a subject into a finished vertical explainer reel: voice, word-by-word caption, and real interfaces moving on every word.",
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "doctor": "node tools/doctor.mjs",
+    "new": "node tools/new-reel.mjs",
+    "script": "node tools/script.mjs",
+    "voice": "node tools/voice.mjs",
+    "heard": "node tools/heard.mjs",
+    "align": "node tools/align.mjs",
+    "registry": "node tools/registry.mjs",
+    "render": "node tools/render.mjs",
+    "review": "node tools/review.mjs",
+    "cover": "node tools/cover.mjs",
+    "still": "node tools/still.mjs",
+    "make": "node tools/make.mjs",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.547",
+    "@remotion/google-fonts": "4.0.547",
+    "@remotion/layout-utils": "4.0.547",
+    "@remotion/media-utils": "4.0.547",
+    "@remotion/noise": "4.0.547",
+    "@remotion/paths": "4.0.547",
+    "qrcode": "1.5.4",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "remotion": "4.0.547"
+  },
+  "devDependencies": {
+    "@types/qrcode": "1.5.5",
+    "@types/react": "19.1.8",
+    "typescript": "5.8.3"
+  }
+}

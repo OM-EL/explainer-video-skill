@@ -1,0 +1,176 @@
+# The animation engine: building scenes as code
+
+The starter (`starter/`) is a Remotion 4 + React project. Its one idea: **every animated value is a function of
+"how far past word X are we"**, so pictures land on words and re-time themselves when the voice changes.
+
+## Architecture
+```
+script.md ──npm run script──▶ tts.txt, markup.json ([key], {emoji}, |, > say:)
+tts.txt   ──npm run voice───▶ voice.mp3 (+ provider timestamps, cut list)
+voice     ──npm run align───▶ words.json  {words[i]: text, norm, t0, t1, s, p, key, emoji, br}, sentences, pages
+reel.tsx  defineReel({timeline: words, voice, scenes: [{from: 'word', component}], sfx, cover})
+             │
+src/engine/Reel.tsx   places each scene from its first word, runs transitions + theme cross-fades,
+             │         draws Backdrop, Caption (from words.json), Audio, sound cues, safe zones
+             ▼
+scenes/*.tsx  useCue() → c.at('grid'), c.p('grid'), c.enter('grid'), c.between('a','b'), c.count(…)
+```
+Engine files: `cues.tsx` (useCue), `timeline.ts` (word refs), `motion.ts` (easing, enter/exit presets, css merge,
+rand, fmt), `Camera.tsx` (Camera, Dim, Float), `Caption.tsx`, `Backdrop.tsx`, `look.ts` (look + theme + palette,
+`useKit()` for fonts/palette), `Reel.tsx` (scene placement, `useStage()`).
+Kit: `src/kit/` (ui, devices, ios, cards, charts, qr, globe, face, faceid), `src/fx/` (FieldLines, Glow,
+PointCloud, Burst, ScanLine), `src/formats/` (Cover, film kit, TakeTrack for talking heads).
+
+## reel.tsx
+```tsx
+import {defineReel} from '../../src/engine';
+import type {Sfx, Timeline} from '../../src/engine';
+import whoosh from '../../assets/sfx/whoosh.wav';
+import voice from './voice.mp3';
+import words from './words.json';
+import {Hook, CutOpen, Choice} from './scenes/a';
+
+const sfx: Sfx[] = [                       // resolved in order: 'middle' after 'cold' is the next 'middle'
+  {at: 'Cut', src: whoosh, volume: 0.2},
+];
+
+export default defineReel({
+  slug: 'microwave-inside',
+  title: "Your microwave cooks from the inside out. It [doesn't]",
+  timeline: words as unknown as Timeline,
+  voice,
+  sfx,
+  cover: {badge: 'MYTH', badgeColor: '#FF6A3D', titleY: 0.625, titleH: 0.235},
+  scenes: [
+    {from: 0,      component: Hook,    theme: 'light', bleed: true, note: 'frame 0: lit microwave, bowl turning'},
+    {from: 'Cut',  component: CutOpen, theme: 'light', bleed: true, transition: 'zoom', note: 'cross-section'},
+    {from: 'Stir', component: Choice,  theme: 'light', bleed: true, transition: 'zoom', note: 'A-or-B → frame 0'},
+  ],
+});
+```
+SceneDef: `from` (the word the picture changes on), `component`, `props`, `theme` ('dark'|'light'),
+`transition` ('blur'|'zoom'|'rise'|'fade'|'cut'|'hold'), `bleed` (draw behind the caption), `caption`
+({y, hidden}), `note` (mirrors plan.md; shown in Studio's timeline). ReelDef also takes `look` (partial override),
+`format` ('explainer'|'film'|'talking-head'), `caption: false`, `base` (a component under every scene, e.g. a
+talking-head take), `music` (don't), `reserveBottom` (keep the bottom band free for an overlay you add).
+
+## Word refs
+`'grid'` first "grid" at/after the scene's first word · `'grid#2'` the 2nd one · `'pinch to zoom'` a phrase ·
+`'grid@end'` the END of the word · `12` a global word index. Matching ignores case and punctuation. A ref that
+doesn't exist throws with the words nearby, so a script edit that removes a word tells you which scene to fix.
+
+## useCue(): the one hook every scene uses
+```ts
+const c = useCue();
+c.at('grid')               // frame (scene-relative) where "grid" starts
+c.end('grid')              // frame where it ends
+c.p('grid', dur?, ease?)   // 0→1 as the word is said (starts `lead` = 0.05 s early, lasts 0.22 s by default)
+c.enter('grid', 'pop')     // a style object: fade rise drop left right pop grow zoom blur none
+c.exit('later')            // blur-out style from that word
+c.between('a', 'b')        // 0→1 between two words (ease-in-out)
+c.on('charge')             // boolean: switched on at that word
+c.sp('grid')               // a spring from that word
+c.step(['one','two','three'])  // index of the last of these words already spoken (-1 before)
+c.count('in', '1994@end', 2026, 1994)   // a number rolling between two words
+c.sec(0.3)                 // seconds → frames
+c.frame, c.t, c.fps, c.len, c.scene     // raw clock, scene info
+```
+Compose progress values with `mix(a, b, t)`, `clamp01()`, `css(...styles)` (merges transforms and filters instead
+of overwriting), easing `E.out / E.back / E.inOut / E.in / E.outSoft`, deterministic `rand(seed)`, `fmt(n)` for
+numbers ("2,450,000,000").
+
+## A scene, end to end (from the example)
+```tsx
+export const CutOpen: React.FC = () => {
+  const c = useCue();
+  const knife = c.p('Cut', c.sec(0.32), E.out, c.sec(0.06));   // the knife comes down on "Cut"
+  const open  = c.p('open', c.sec(0.45), E.inOut);             // the section turns to face us on "open"
+  const hot   = c.p('hot', c.sec(0.32), E.back);               // chips pop on their words
+  const cold  = c.p('cold', c.sec(0.32), E.back);
+  return (
+    <AbsoluteFill>
+      <Camera initial={{x: 540, y: 1075, zoom: 1.5}} keys={[{at: 'leftovers', x: 540, y: 1040, zoom: 1.9, dur: 0.5}]}>
+        <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{position: 'absolute', overflow: 'visible'}}>
+          <Interior />
+          {open > 0 && <BowlSection heat={1} ice={cold} />}          {/* reel-specific drawings: scenes/props.tsx */}
+          <g opacity={1 - open}><BowlFront /></g>
+        </svg>
+      </Camera>
+      {/* Pop: a 6-line local helper in the scene file (scale 0.55→1 + fade, centred on x/y) */}
+      <Pop p={hot} x={250} y={650}><Chip variant="solid" color={RED}>82 °C</Chip></Pop>
+      <Pop p={cold} x={540} y={1330}><Chip variant="solid" color="#2F7FC1">−2 °C</Chip></Pop>
+      <Note x={72} y={1432}>Values illustrative</Note>
+    </AbsoluteFill>
+  );
+};
+```
+Patterns worth copying:
+- **Draw in one 1080×1920 SVG coordinate space** inside `<Camera>`; put chips, cards and notes in HTML on top, at
+  frame coordinates, so they stay crisp and don't zoom with the camera.
+- **One progress variable per word**, named after the word. Anything that should happen "on X" reads `c.p('X')`.
+- **A global clock** for continuous motion that must survive scene changes (a turntable, steam):
+  `g = (c.frame + c.scene.seqStart) / fps`. The last scene can use the same clock to land on frame 0's exact phase
+  so the loop is seamless.
+- **Everything is a pure function of the frame.** Never accumulate state across frames (Remotion renders frames
+  in parallel and out of order); randomness comes from `rand(seed)` or `noise2D`.
+- **Computed values on screen**: the counter shows `fmt(Math.round(c.count('about', 'second', 0, 2.45e9)))`.
+- **Reel-specific objects live in `scenes/props.tsx`** (a bowl, a meal box, a heat map). Promote a prop into
+  `src/kit/` when a second video needs it.
+- **Small shake / overshoot on impact words** (a stamp, an ✕): `Math.sin(c.t * 70) * 9 * (1 - hit)` while `hit` < 1.
+
+## Camera, Dim, Float
+```tsx
+<Camera initial={{x: 540, y: 975, zoom: 1}} drift={0.035} float={6}
+        keys={[{at: 'glass', x: 540, y: 900, zoom: 1.8}, {at: 'crosses', x: 610, y: 980, zoom: 4, dur: 0.5},
+               {at: 'whole', zoom: 1}]}>
+  …scene in 1080×1920 coordinates…
+</Camera>
+<Dim p={c.between('grid', 'charge')}>…everything that isn't the named thing…</Dim>
+<Float seed={3} amp={8}>…an idle object…</Float>
+```
+Keys can also `rotate`. Without keys the camera holds the whole scene with a slow push-in, so nothing is ever still.
+
+## Kit (import from `../../src/engine`)
+Primitives: `Card`, `Label` (dot + leader line), `Chip`, `Counter`, `Note` (honesty label), `Ring`, `Arrow`,
+`Steps`, `Typewriter`, `Mark` (highlight quoted words).
+Devices: `Phone` (+`phoneSize`), `Browser`, `Terminal`, `Code`, `Cursor`, `Finger`, `TapRipple`.
+iOS: `Keyboard` (+`keyboardLayout` for real key rects), `Messages`, `Notification`, `LockScreen`.
+Sources & social: `ChatCard`, `ArticleCard`, `PaperCard`, `RepoCard`, `ProfileCard`/`ChannelCard` (from
+`src/account.ts`), `ShareSheet`, `Calendar`, `StatCard`.
+Charts: `Bars`, `Gauge`, `NumberGrid`, `Meter`. Maps: `Globe`, `GlobeView`, `globeProject`.
+FX: `FieldLines`, `Glow`, `PointCloud`, `Burst`, `ScanLine`.
+Codes: `QR` (a real encoder: finders/timing/data highlight, tear, repair), `CodewordGrid`, `Codewords`.
+Faces: `FaceCloud` (a real 3D face surface on canvas: dots | depth | ir), `faceToScreen`, `DotBeam`, plus the
+biometric set in `faceid.tsx`. Film kit: `Headline`, `SearchField`, `Toggle`, `DataTable`, `EndCard`.
+Preview every component: `node tools/still.mjs --kit --at 0.5,1.5,2.5 --sheet`.
+
+## Theme and look
+- `theme` per scene switches the ground and caption colours (cross-fade 0.16 s); use it per chapter.
+- `useKit()` → `{look, pal, fonts}` inside a scene (`pal` = the active theme's palette); `useTheme()` for 'dark'/'light'.
+- `looks/default.json` holds caption, layout, palettes, fonts, voice and motion defaults; a reel overrides with
+  `look: {...}`. Keep frame 0 bright: a light chapter or a lit interior for the hook.
+
+## Rendering
+- `npm run still -- <slug> --at 0,2.4,5.5 --sheet` (or `--words grid,rows`, `--every 2`, `--pages 3`) renders
+  stills in seconds, no full render. Look at the sheet before every render.
+- `npm run render -- <slug> --draft`: 540×960, 30 fps, about 10–20 s for a 30-s video. Final: 1080×1920,
+  60 fps, H.264, CRF 16, `--gl=angle`.
+- Parallel builds of several videos: `ONWORD_ONLY=<slug> node tools/render.mjs <slug>` bundles only that reel, so
+  three videos can render at once without fighting over the shared registry.
+- Disk: Remotion's webpack cache writes ~250–300 MB per bundle into `node_modules/.cache`; clear it or disable
+  caching when space is tight, and move old renders off the main disk.
+- Upload limits: browser upload pages cap around 50 MB; re-encode above ~48 MB (`libx264 -crf 20 -preset slow
+  -pix_fmt yuv420p -movflags +faststart`, audio copied).
+
+## A lit-3D variant (when the subject is physical scale)
+Another channel built every video as a lit 3D scene (React Three Fiber via `@remotion/three`): true-scale props,
+warm key light + cool rim + low fill, bloom and depth of field, a constant camera creep, instancing for
+thousands of objects, 2D readouts pinned to 3D points with a `project()` helper, and cues looked up by word prefix
+(`at(words, 'prefix', nth)`). Same rules: the voice is the clock, values are computed, one readout at a time,
+frame 0 bright. WebGL renders need `--gl=angle` and lower concurrency (2–3) when they fail.
+
+## Without this engine
+The method transfers to any renderer (After Effects, Motion Canvas, Manim, a game engine) if you keep three
+pieces: (1) word-level timings for the final voice; (2) a lookup from "word ref" to time; (3) every animated
+property written as a function of time since its word. Everything else here (cadence, archetypes, camera drops,
+checks) is renderer-independent.

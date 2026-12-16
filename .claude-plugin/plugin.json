@@ -1,0 +1,13 @@
+{
+  "name": "explainer-video",
+  "description": "Make short narrated explainer videos (Shorts/Reels) that hold attention: subjects, research, hooks, scripts, voice, a word-timed motion-design system, scenes as code (Remotion starter included), review, publishing and the metrics loop.",
+  "version": "1.0.0",
+  "author": {
+    "name": "OM-EL",
+    "url": "https://github.com/OM-EL"
+  },
+  "homepage": "https://github.com/OM-EL/explainer-video-skill",
+  "repository": "https://github.com/OM-EL/explainer-video-skill",
+  "keywords": ["video", "shorts", "reels", "explainer", "remotion", "animation", "scriptwriting"],
+  "skills": ["./skills/explainer-video"]
+}

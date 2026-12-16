@@ -1,0 +1,18 @@
+node_modules/
+out/
+.cache/
+tools/tts/.venv/
+tools/tts/models/
+tools/whisper/*.bin
+*.aiff
+.env
+.DS_Store
+# rendered reels are large; keep sources, re-render on demand
+reels/*/*.mp4
+reels/*/review/
+reels/*/upload/
+reels/*/voice.raw.wav
+reels/*/voice.source.mp3
+reels/*/capture/page-*.html
+context/refs/
+src/reels.only-*.generated.ts

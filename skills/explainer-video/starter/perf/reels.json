@@ -1,0 +1,17 @@
+{
+  "_about": "One entry per posted reel: static attributes the feedback loop compares (hook, shape, frame 0, ending, answer line, which hypotheses it tests) plus platform IDs and post times. Add an entry the moment a reel goes live. Example entry below; delete it when you add your first.",
+  "reels": [
+    {
+      "slug": "microwave-inside",
+      "hook": "Your microwave cooks food from the inside out. It doesn't.",
+      "hook_type": "overturn",
+      "answer_s": 8.7,
+      "duration": 27.6,
+      "tests": ["belief-then-overturn grammar", "no CTA outro", "practical value"],
+      "frame0": "lit microwave interior, bowl turning, steam (mean luma 181)",
+      "cta": "one-word own-status question, no follow/send line",
+      "ig": {"shortcode": "", "media_id": "", "posted": ""},
+      "yt": {"id": "", "posted": ""}
+    }
+  ]
+}
