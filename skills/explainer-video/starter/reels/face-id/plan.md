@@ -20,4 +20,3 @@
 | 16 | The odds of a mix-up are higher for twins, siblings… kids under 13. | Twins · light | **The** face · **higher** risk meter · **twins** twin arrives, ≈ · **siblings** sibling (drop) · **like** "sibling ≈ you" · **kids/13** child, "under 13" |
 | 17 | And it keeps learning your face, so growing a beard won't lock you out. | Learning · dark | **And** face · **learning** glyph scans (drop) · **growing→beard** beard grows (drop on chin) · **out** unlock ✓ |
 | 18 | So in the dark, Face ID never saw your face. It measured it. | Callback · dark | **dark** face fades (push) · **face** dots return · **measured** depth map turns (swell) |
-| 19 | Follow me, and send this to the friend with a twin. | CTA · dark | **Follow** profile · **me** Following ✓ · **send** share sheet · **friend** pick + typing · **twin** sent |

@@ -6,7 +6,6 @@ import {
 	CloudBlocked,
 	Counter,
 	CrowdGrid,
-	Dim,
 	E,
 	EnclaveChip,
 	EnrollRing,
@@ -18,9 +17,7 @@ import {
 	NumberGrid,
 	Padlock,
 	Polaroid,
-	ProfileCard,
 	SettingsList,
-	ShareSheet,
 	TouchIDButton,
 	clamp01,
 	mix,
@@ -30,7 +27,6 @@ import {
 	usePalette,
 	useKit,
 } from '../../../src/engine';
-import {ACCOUNT} from '../../../src/account';
 
 const IR = '#ff4f7a';
 
@@ -400,29 +396,6 @@ export const Callback: React.FC = () => {
 			<div style={{position: 'absolute', left: 200, top: 500, opacity: dots}}>
 				<FaceCloud w={680} h={860} mode={meas > 0 ? 'depth' : 'dots'} from="dots" blend={meas} landed={dots} yaw={yaw} />
 			</div>
-		</Camera>
-	);
-};
-
-/** "Follow me, and send this to the friend with a twin." */
-export const CTA: React.FC = () => {
-	const c = useCue();
-	const followed = c.p('me', c.sec(0.35));
-	const sheet = c.p('send', c.sec(0.4));
-	const picked = c.p('friend', c.sec(0.3));
-	const sent = c.p('twin', c.sec(0.35));
-	return (
-		<Camera drift={0.03}>
-			<div style={{position: 'absolute', left: 110, top: 490, ...c.enter('Follow', 'rise')}}>
-				<Dim p={sheet * 0.8}>
-					<ProfileCard w={860} handle={ACCOUNT.handle} name={ACCOUNT.name} bio={ACCOUNT.bio} posts={String(ACCOUNT.postsBefore + 1)} followers={ACCOUNT.followers} following={ACCOUNT.following} avatar={ACCOUNT.avatar ? <img src={ACCOUNT.avatar} style={{width: '100%', height: '100%', objectFit: 'cover'}} /> : ACCOUNT.name.charAt(0)} followed={followed} />
-				</Dim>
-			</div>
-			{sheet > 0 && (
-				<div style={{position: 'absolute', left: 110, top: 840, opacity: clamp01(sheet * 2), transform: `translateY(${(1 - prog(sheet, 0, 1, E.out)) * 220}px)`}}>
-					<ShareSheet w={860} contacts={[{name: 'Sam', color: '#f59e0b'}, {name: 'Lea', color: '#10b981'}, {name: 'Max', color: '#6366f1'}, {name: 'Ivy', color: '#ec4899'}]} pick={1} picked={picked} sent={sent} message="you and your twin, watch this" typed={c.between('friend', 'twin@end', E.linear)} />
-				</div>
-			)}
 		</Camera>
 	);
 };

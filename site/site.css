@@ -1,0 +1,731 @@
+/* explainer-video: the repo's page. The ground is the reels' own ground (#0a0c0e as encoded), so the
+   videos sit on the page with no frame; the one accent is the caption's selection box, and it always
+   means "this one, now". Type is the captions' face, Plus Jakarta Sans. */
+
+@font-face {
+	font-family: 'Jakarta';
+	src: url('fonts/jakarta.woff2') format('woff2');
+	font-weight: 400 800;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'JetBrains Mono';
+	src: url('fonts/jetbrains-mono.woff2') format('woff2');
+	font-weight: 400 600;
+	font-display: swap;
+}
+
+:root {
+	--ground: #0a0c0e;
+	--raised: #111418;
+	--line: #1d2127;
+	--ink: #f3f4f6;
+	--said: #8d929b;
+	--ahead: #3d424a;
+	--sel: #3b82f6;
+	--sel-fill: rgba(37, 99, 235, 0.24);
+	--sans: 'Jakarta', system-ui, -apple-system, 'Segoe UI', sans-serif;
+	--mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+	--page: min(1240px, 100% - 48px);
+	--ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	background: var(--ground);
+	color: var(--ink);
+	font: 500 17px/1.55 var(--sans);
+	-webkit-font-smoothing: antialiased;
+	text-rendering: optimizeLegibility;
+	scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+}
+body {
+	margin: 0;
+}
+a {
+	color: inherit;
+}
+img,
+video {
+	display: block;
+	max-width: 100%;
+}
+button {
+	font: inherit;
+	color: inherit;
+}
+:focus-visible {
+	outline: 2px solid var(--sel);
+	outline-offset: 3px;
+	border-radius: 4px;
+}
+.skip {
+	position: absolute;
+	left: -999px;
+}
+.skip:focus {
+	left: 16px;
+	top: 16px;
+	z-index: 10;
+	background: var(--raised);
+	padding: 8px 12px;
+}
+
+/* ---------------------------------------------------------------- the caption's selection box */
+.key {
+	position: relative;
+	padding: 0 0.16em;
+	margin: 0 -0.04em;
+	border-radius: 2px;
+	box-shadow: inset 0 0 0 2px var(--sel);
+	background: var(--sel-fill);
+}
+.key::before,
+.key::after {
+	content: '';
+	position: absolute;
+	width: max(4px, 0.26em);
+	height: max(4px, 0.26em);
+	background: #fff;
+	box-shadow: 0 0 0 1.5px var(--sel);
+}
+.key::before {
+	left: min(-2px, -0.11em);
+	top: min(-2px, -0.11em);
+}
+.key::after {
+	right: min(-2px, -0.11em);
+	bottom: min(-2px, -0.11em);
+}
+
+/* ---------------------------------------------------------------- top bar */
+.top {
+	width: var(--page);
+	margin: 0 auto;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 22px 0;
+}
+.mark {
+	font-weight: 800;
+	font-size: 17px;
+	letter-spacing: -0.01em;
+	text-decoration: none;
+}
+.top nav {
+	display: flex;
+	gap: 26px;
+	font-size: 15px;
+	color: var(--said);
+}
+.top nav a {
+	text-decoration: none;
+}
+.top nav a:hover {
+	color: var(--ink);
+}
+
+/* ---------------------------------------------------------------- hero: a reel and its words */
+.hero {
+	width: var(--page);
+	margin: 0 auto;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	gap: clamp(32px, 6vw, 96px);
+	align-items: center;
+	padding: clamp(16px, 4vh, 48px) 0 clamp(56px, 10vh, 120px);
+}
+.hero h1 {
+	font-size: clamp(44px, 5.6vw, 84px);
+	line-height: 1.02;
+	letter-spacing: -0.035em;
+	font-weight: 800;
+	margin: 0 0 24px;
+	max-width: 12ch;
+}
+.lede {
+	font-size: clamp(17px, 1.5vw, 20px);
+	line-height: 1.5;
+	color: var(--said);
+	max-width: 34em;
+	margin: 0 0 28px;
+}
+.lede strong {
+	color: var(--ink);
+	font-weight: 600;
+}
+.actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	margin-bottom: clamp(28px, 5vh, 52px);
+}
+.btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	height: 46px;
+	padding: 0 20px;
+	border-radius: 23px;
+	border: 1px solid var(--line);
+	background: var(--raised);
+	font-size: 15px;
+	font-weight: 700;
+	text-decoration: none;
+	cursor: pointer;
+	transition: border-color 0.2s, background 0.2s;
+}
+.btn:hover {
+	border-color: #343a43;
+}
+.btn--main {
+	background: var(--ink);
+	color: var(--ground);
+	border-color: var(--ink);
+}
+.btn--main:hover {
+	background: #fff;
+	border-color: #fff;
+}
+.btn svg {
+	width: 16px;
+	height: 16px;
+}
+
+.reel {
+	margin: 0;
+	position: relative;
+}
+.reel video {
+	height: min(84vh, 820px);
+	aspect-ratio: 9 / 16;
+	width: auto;
+	border-radius: 14px;
+	background: var(--ground);
+	cursor: pointer;
+}
+.reel figcaption {
+	margin-top: 12px;
+	font-size: 13px;
+	color: var(--said);
+	display: flex;
+	justify-content: space-between;
+	gap: 16px;
+}
+
+/* the script as the caption reads it: one caption line per row, its start time in the margin */
+.script {
+	position: relative;
+	height: calc(7 * 1.42em);
+	overflow: hidden;
+	font-size: clamp(20px, 1.9vw, 26px);
+	line-height: 1.42;
+	font-weight: 700;
+	letter-spacing: -0.01em;
+	mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 70%, transparent 100%);
+	-webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 70%, transparent 100%);
+}
+.script ol {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	transition: transform 0.45s var(--ease);
+}
+.script li {
+	display: grid;
+	grid-template-columns: 72px 1fr;
+	align-items: baseline;
+	color: var(--ahead);
+	transition: color 0.25s;
+}
+.script li.done {
+	color: var(--said);
+}
+.script li.live {
+	color: var(--said);
+}
+.script time {
+	font: 500 13px/1 var(--mono);
+	color: var(--ahead);
+	font-variant-numeric: tabular-nums;
+}
+.script li.live time {
+	color: var(--said);
+}
+.script .w {
+	cursor: pointer;
+	border-radius: 2px;
+}
+.script .w:hover {
+	color: var(--ink);
+}
+.script li.live .w.said,
+.script li.live .w.now {
+	color: var(--ink);
+}
+.script .w.key {
+	box-shadow: none;
+	background: none;
+}
+.script .w.key::before,
+.script .w.key::after {
+	display: none;
+}
+.script li.live .w.key.said,
+.script li.live .w.key.now {
+	box-shadow: inset 0 0 0 2px var(--sel);
+	background: var(--sel-fill);
+}
+.script li.live .w.key.said::before,
+.script li.live .w.key.said::after,
+.script li.live .w.key.now::before,
+.script li.live .w.key.now::after {
+	display: block;
+}
+.script-meta {
+	margin: 14px 0 0 72px;
+	font-size: 13px;
+	color: var(--said);
+	font-variant-numeric: tabular-nums;
+	min-height: 1.5em;
+}
+.script-meta code {
+	font: 500 12px var(--mono);
+	color: var(--ink);
+}
+
+/* ---------------------------------------------------------------- sections */
+.section {
+	width: var(--page);
+	margin: 0 auto;
+	padding: clamp(64px, 10vh, 120px) 0;
+	border-top: 1px solid var(--line);
+}
+.section > h2 {
+	font-size: clamp(32px, 3.6vw, 52px);
+	line-height: 1.06;
+	letter-spacing: -0.03em;
+	font-weight: 800;
+	margin: 0 0 16px;
+	max-width: 18ch;
+}
+.section > .intro {
+	color: var(--said);
+	font-size: clamp(17px, 1.4vw, 19px);
+	max-width: 36em;
+	margin: 0 0 clamp(36px, 6vh, 64px);
+}
+
+/* ---------------------------------------------------------------- examples: one reel at a time, any frame */
+.viewer {
+	display: grid;
+	grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
+	gap: clamp(28px, 4vw, 64px);
+	align-items: start;
+}
+.picks {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: grid;
+	gap: 4px;
+}
+.pick {
+	width: 100%;
+	text-align: left;
+	background: none;
+	border: 0;
+	border-left: 2px solid var(--line);
+	padding: 14px 0 14px 20px;
+	cursor: pointer;
+	color: var(--said);
+	transition: color 0.2s, border-color 0.2s;
+}
+.pick:hover {
+	color: var(--ink);
+}
+.pick[aria-selected='true'] {
+	color: var(--ink);
+	border-left-color: var(--sel);
+}
+.pick b {
+	display: block;
+	font-size: 21px;
+	font-weight: 800;
+	letter-spacing: -0.015em;
+	line-height: 1.2;
+}
+.pick .sub {
+	display: block;
+	font-size: 14px;
+	margin-top: 4px;
+	line-height: 1.45;
+}
+.pick .key {
+	box-shadow: none;
+	background: none;
+	padding: 0;
+	margin: 0;
+}
+.pick .key::before,
+.pick .key::after {
+	display: none;
+}
+.pick[aria-selected='true'] .key {
+	box-shadow: inset 0 0 0 1.5px var(--sel);
+	background: var(--sel-fill);
+	padding: 0 0.14em;
+}
+
+.stage {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 250px;
+	gap: 32px;
+	align-items: start;
+}
+.screen {
+	display: flex;
+	justify-content: center;
+	align-items: flex-start;
+	min-height: 0;
+}
+.frame {
+	position: relative;
+	overflow: hidden;
+	border-radius: 12px;
+	background: var(--ground);
+	box-shadow: 0 0 0 1px var(--line);
+	transition: width 0.5s var(--ease), height 0.5s var(--ease);
+}
+.frame video {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+.side {
+	display: grid;
+	gap: 28px;
+}
+.shapes {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 6px;
+}
+.shape {
+	display: grid;
+	justify-items: center;
+	gap: 8px;
+	padding: 12px 0 10px;
+	border: 1px solid var(--line);
+	border-radius: 8px;
+	background: none;
+	cursor: pointer;
+	font-size: 12px;
+	font-weight: 700;
+	color: var(--said);
+	font-variant-numeric: tabular-nums;
+}
+.shape i {
+	display: block;
+	border: 1.5px solid currentColor;
+	border-radius: 2px;
+}
+.shape[aria-pressed='true'] {
+	color: var(--ink);
+	border-color: var(--sel);
+	background: var(--sel-fill);
+}
+.shape:disabled {
+	opacity: 0.3;
+	cursor: not-allowed;
+}
+.shapes-note {
+	font-size: 13px;
+	color: var(--said);
+	margin: 8px 0 0;
+	line-height: 1.45;
+}
+.stats {
+	display: grid;
+	grid-template-columns: auto 1fr;
+	gap: 8px 16px;
+	margin: 0;
+	font-size: 14px;
+}
+.stats dt {
+	color: var(--said);
+}
+.stats dd {
+	margin: 0;
+	text-align: right;
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+}
+.checks summary {
+	cursor: pointer;
+	font-size: 14px;
+	font-weight: 700;
+}
+.checks ul {
+	list-style: none;
+	margin: 12px 0 0;
+	padding: 0;
+	display: grid;
+	gap: 8px;
+	font-size: 13px;
+	color: var(--said);
+	line-height: 1.4;
+}
+.checks li {
+	display: grid;
+	grid-template-columns: 16px 1fr;
+	gap: 6px;
+}
+.checks li::before {
+	content: '✓';
+	color: var(--ink);
+}
+.checks li.warn::before {
+	content: '!';
+	color: #f5b544;
+	font-weight: 800;
+}
+.checks b {
+	color: var(--ink);
+	font-weight: 600;
+}
+
+/* ---------------------------------------------------------------- the film */
+.film video {
+	width: 100%;
+	aspect-ratio: 16 / 9;
+	border-radius: 14px;
+	background: var(--ground);
+	box-shadow: 0 0 0 1px var(--line);
+}
+
+/* ---------------------------------------------------------------- the steps, with the real file each one writes */
+.steps {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	counter-reset: step;
+	display: grid;
+	gap: 0;
+}
+.step {
+	counter-increment: step;
+	display: grid;
+	grid-template-columns: 56px minmax(0, 1fr) minmax(0, 1.25fr);
+	gap: 0 clamp(20px, 3vw, 48px);
+	padding: 28px 0;
+	border-top: 1px solid var(--line);
+}
+.step::before {
+	content: counter(step);
+	font-weight: 800;
+	font-size: 15px;
+	color: var(--said);
+	font-variant-numeric: tabular-nums;
+	padding-top: 4px;
+}
+.step h3 {
+	margin: 0 0 6px;
+	font-size: 21px;
+	font-weight: 800;
+	letter-spacing: -0.015em;
+}
+.step p {
+	margin: 0;
+	color: var(--said);
+	font-size: 16px;
+	max-width: 30em;
+}
+.file {
+	margin: 0;
+	background: var(--raised);
+	border: 1px solid var(--line);
+	border-radius: 10px;
+	padding: 14px 16px;
+	overflow-x: auto;
+	font: 400 13px/1.6 var(--mono);
+	color: #c9ccd2;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+.file b {
+	color: var(--ink);
+	font-weight: 600;
+}
+.file .name {
+	display: block;
+	color: var(--said);
+	margin-bottom: 6px;
+}
+
+/* ---------------------------------------------------------------- building blocks */
+.blocks {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+	gap: clamp(28px, 3vw, 40px) clamp(20px, 2.4vw, 32px);
+}
+.block {
+	margin: 0;
+}
+.block video {
+	width: 100%;
+	aspect-ratio: 1;
+	object-fit: cover;
+	border-radius: 10px;
+	background: var(--ground);
+}
+.block figcaption {
+	margin-top: 14px;
+}
+.block b {
+	display: block;
+	font-size: 17px;
+	font-weight: 800;
+	letter-spacing: -0.01em;
+}
+.block span {
+	display: block;
+	font-size: 14px;
+	color: var(--said);
+	margin-top: 4px;
+	line-height: 1.5;
+}
+.block code {
+	display: block;
+	margin-top: 8px;
+	font: 400 12px var(--mono);
+	color: #646a74;
+	overflow-wrap: anywhere;
+}
+
+/* ---------------------------------------------------------------- install */
+.install {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	gap: clamp(24px, 4vw, 56px);
+	align-items: start;
+}
+.install h3 {
+	margin: 0 0 10px;
+	font-size: 17px;
+	font-weight: 800;
+}
+.install p {
+	color: var(--said);
+	margin: 12px 0 0;
+	font-size: 15px;
+}
+.cmd {
+	position: relative;
+}
+.cmd .file {
+	padding-right: 84px;
+}
+.copy {
+	position: absolute;
+	right: 10px;
+	top: 10px;
+	height: 30px;
+	padding: 0 12px;
+	border-radius: 15px;
+	border: 1px solid var(--line);
+	background: var(--ground);
+	font-size: 12px;
+	font-weight: 700;
+	cursor: pointer;
+}
+.needs {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+	display: grid;
+	gap: 10px;
+	font-size: 15px;
+	color: var(--said);
+}
+.needs b {
+	color: var(--ink);
+	font-weight: 600;
+}
+
+.foot {
+	width: var(--page);
+	margin: 0 auto;
+	padding: 40px 0 56px;
+	border-top: 1px solid var(--line);
+	display: flex;
+	justify-content: space-between;
+	gap: 24px;
+	flex-wrap: wrap;
+	font-size: 14px;
+	color: var(--said);
+}
+
+/* ---------------------------------------------------------------- narrow screens */
+@media (max-width: 1080px) {
+	.stage {
+		grid-template-columns: 1fr;
+	}
+	.side {
+		grid-template-columns: 1fr 1fr;
+		align-items: start;
+	}
+}
+@media (max-width: 880px) {
+	.hero {
+		grid-template-columns: 1fr;
+	}
+	.reel {
+		order: -1;
+		justify-self: center;
+	}
+	.reel video {
+		height: min(72vh, 640px);
+	}
+	.viewer {
+		grid-template-columns: 1fr;
+	}
+	.picks {
+		grid-template-columns: repeat(2, 1fr);
+	}
+	.step {
+		grid-template-columns: 36px 1fr;
+	}
+	.step .file {
+		grid-column: 2;
+		margin-top: 16px;
+	}
+	.install {
+		grid-template-columns: 1fr;
+	}
+	.top nav a:not(:last-child) {
+		display: none;
+	}
+}
+@media (max-width: 560px) {
+	:root {
+		--page: calc(100% - 32px);
+	}
+	.side {
+		grid-template-columns: 1fr;
+	}
+	.picks {
+		grid-template-columns: 1fr;
+	}
+}

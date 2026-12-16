@@ -303,17 +303,5 @@ So in the dark,
 Face ID never saw your face.
 
 77
-00:01:23,716 --> 00:01:24,570
+00:01:23,716 --> 00:01:24,840
 It measured it.
-
-78
-00:01:24,570 --> 00:01:25,909
-Follow me, and send
-
-79
-00:01:25,909 --> 00:01:26,509
-this to the friend
-
-80
-00:01:26,509 --> 00:01:27,669
-with a twin.

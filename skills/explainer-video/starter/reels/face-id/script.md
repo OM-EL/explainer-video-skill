@@ -22,5 +22,3 @@ The chance that a random stranger unlocks your iPhone is less than 1 in [1,000,0
 The odds of a mix-up are higher for [twins], for siblings who look like you, and for kids under [13]. And it keeps [learning] your face, so growing a beard won't lock you out.
 
 So in the dark, Face ID never saw your face. It [measured] it.
-
-Follow me, and send this to the friend with a [twin].

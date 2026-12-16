@@ -20,7 +20,8 @@
     "make": "node tools/make.mjs",
     "typecheck": "tsc --noEmit -p .",
     "hours": "node tools/hours.mjs",
-    "film": "node tools/film.mjs"
+    "film": "node tools/film.mjs",
+    "site": "node tools/site.mjs"
   },
   "dependencies": {
     "@remotion/cli": "4.0.547",

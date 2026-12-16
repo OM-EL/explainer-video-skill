@@ -5,38 +5,23 @@ writes the script to be said, voices it, then draws every scene as code on the w
 own frames, and renders for Shorts, Reels and TikTok (9:16) or for feeds, YouTube and the web (4:5, 1:1, 16:9).
 Nothing is filmed. It ships with a working Remotion starter, so the whole studio can be rebuilt in any workspace.
 
-[![The product film: a subject becomes a researched, voiced, word-timed reel at four aspect ratios](docs/film.gif)](docs/film.mp4)
+**[See it on the project page](https://om-el.github.io/explainer-video-skill/)**: the examples playing with
+their timed scripts, the building blocks and the install line.
 
-**▶ [Watch the 53-second film with sound](docs/film.mp4).** It is a composition in the starter, built at render
-time from the example's own sources, script, voice, word timings, scenes and review (`npm run film`).
+[![How Face ID knows it's you in the dark: a point-cloud face, infrared dots, a depth map](docs/example-face-id.gif)](https://om-el.github.io/explainer-video-skill/)
 
-## Two finished examples
-Both ship in the starter as complete projects: research, sources, script, voice, word timings and every scene as
-code. Render them, change a word, and render again.
+**How Face ID knows it's you in the dark**: 85 s, 99 new pictures (one every 0.9 s), 13 facts from 8 sources,
+review PASS. ▶ [Watch it with sound](site/media/face-id.9x16.mp4). Everything in it is drawn in code: a 3D point-cloud
+face, the TrueDepth parts on leader lines, infrared dots bending around a nose, a depth map that turns, the Secure
+Enclave, one-in-a-million odds drawn as a crowd. Illustrative values are labelled on screen.
 
-| [![Your microwave doesn't cook from the inside out](docs/example-microwave.gif)](docs/microwave-inside.mp4) | [![How Face ID knows it's you in the dark](docs/example-face-id.gif)](docs/face-id.mp4) |
-|:---:|:---:|
-| **Your microwave doesn't cook from the inside out** | **How Face ID knows it's you in the dark** |
-| 27.6 s · 33 new pictures, one every 0.8 s | 87.7 s · 106 new pictures, one every 0.8 s |
-| 22 facts from 21 sources · review PASS | 13 facts from 8 sources · review PASS |
-| ▶ [watch with sound](docs/microwave-inside.mp4) | ▶ [watch with sound](docs/face-id.mp4) |
-
-What they show is drawn in code, never pulled from stock: a microwave cavity lit from inside, a thermal camera on
-the cut bowl, water molecules twisting 2,450,000,000 times a second, a 3D point-cloud face, the TrueDepth parts and
-their infrared dots. Illustrative values are labelled on screen.
-
-## A new picture on every word
-![One sentence, six words, six pictures](docs/word-strip.jpg)
-*One sentence, "Cut your leftovers open: hot edges, cold middle.", at the moment each word is said. The knife goes
-in on "Cut", the front falls away on "open", the thermal camera wipes on with "hot", the edge reads 83 °C on
-"edges", the middle reads −1.8 °C on "cold", and the cold core is outlined on "middle". Every cue is a word, never a
-frame number, so a new voice take moves the pictures with it.*
+The example ships in the starter as a complete project: research, sources, script, voice, word timings and every
+scene as code. Render it, change a word, and render again.
 
 ## Every aspect from the same code
-![The same moment at 9:16, 4:5, 1:1 and 16:9](docs/aspects.gif)
 ```
-npm run render -- microwave-inside --aspect 16:9     # or 4:5, 1:1, a list (9:16,16:9) or all
-npm run still  -- microwave-inside --aspect all --every 3 --sheet
+npm run render -- face-id --aspect 16:9     # or 4:5, 1:1, a list (9:16,16:9) or all
+npm run still  -- face-id --aspect all --every 3 --sheet
 ```
 | 9:16 | 4:5 | 1:1 | 16:9 |
 |---|---|---|---|
@@ -46,8 +31,6 @@ A video is designed at one aspect (9:16 by default) and renders at all four. Sce
 fitted into another automatically, with a blurred fill behind full-bleed scenes. In 16:9 the picture sits on the
 left and the words in a column on the right. A scene can name the region to keep (`box`), or switch to its own
 layout for one aspect (`variants`, `useAspect()`).
-
-![The example at 16:9](docs/example-16x9.jpg)
 
 ## How it is made
 1. **Subject.** A question people have already felt. Hooks that name two clashing things the viewer has lived.
@@ -102,10 +85,11 @@ skills/explainer-video/
 By hand:
 ```
 npm install && npm run doctor -- --fix
-npm run render -- microwave-inside --draft && npm run review -- microwave-inside --video draft.mp4
+npm run render -- face-id --draft && npm run review -- face-id --video draft.mp4
 npm run new -- my-topic "Working title"      # then research → hooks → script → voice → align → scenes → review
 npm run studio                               # scrub any video in Remotion Studio
-npm run film -- --reels microwave-inside,face-id    # the product film, from your own reels
+npm run film -- --reels face-id              # the product film, from your own reels
+npm run site -- --reels face-id --out ../site # a web page of your reels (GitHub Pages)
 ```
 
 ## Requirements and licences

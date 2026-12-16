@@ -8,7 +8,7 @@ import tick from '../../assets/sfx/tick.wav';
 import unlock from '../../assets/sfx/unlock.wav';
 import whoosh from '../../assets/sfx/whoosh.wav';
 import {BedroomScene, Bends, DarkCamera, Hook, NotPhoto, OwnLight, Parts, SpectrumScene, Wall} from './scenes/a';
-import {Attention, CTA, Callback, Enclave, Learning, Numbers, Odds, Photo, Twins} from './scenes/b';
+import {Attention, Callback, Enclave, Learning, Numbers, Odds, Photo, Twins} from './scenes/b';
 import voice from './voice.mp3';
 import words from './words.json';
 
@@ -34,7 +34,6 @@ const sfx: Sfx[] = [
 	{at: 'beard', src: shimmer, volume: 0.16},
 	{at: 'out', src: unlock, volume: 0.26},
 	{at: 'measured', src: swell, volume: 0.3},
-	{at: 'twin', src: pop, volume: 0.25},
 ];
 
 export default defineReel({
@@ -62,6 +61,5 @@ export default defineReel({
 		{from: 'The odds of', component: Twins, theme: 'light', note: 'twins, sibling, under 13'},
 		{from: 'And it keeps', component: Learning, theme: 'dark', note: 'a beard grows, it still unlocks'},
 		{from: 'So in the dark', component: Callback, theme: 'dark', note: 'the face goes dark; it was measured'},
-		{from: 'Follow', component: CTA, theme: 'dark', note: 'follow + send to the friend with a twin'},
 	],
 });

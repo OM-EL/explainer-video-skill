@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>explainer-video: narrated explainer videos from one sentence, a Claude Code skill</title>
+	<meta name="description" content="A Claude Code skill that researches a subject, writes and voices the script, and draws every scene in code so the picture changes on the word that names it. Renders 9:16, 4:5, 1:1 and 16:9.">
+	<meta property="og:title" content="explainer-video">
+	<meta property="og:description" content="One sentence in, a finished explainer out. A Claude Code skill.">
+	<meta property="og:image" content="https://om-el.github.io/explainer-video-skill/site/media/film.jpg">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="theme-color" content="#0a0c0e">
+	<link rel="icon" href="site/favicon.svg" type="image/svg+xml">
+	<link rel="preload" href="site/fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>
+	<link rel="stylesheet" href="site/site.css">
+</head>
+<body>
+	<a class="skip" href="#examples">Skip to the examples</a>
+	<header class="top">
+		<a class="mark" href="#">explainer-video</a>
+		<nav aria-label="Sections">
+			<a href="#examples">Examples</a>
+			<a href="#film">The film</a>
+			<a href="#how">How it works</a>
+			<a href="#blocks">Building blocks</a>
+			<a href="#install">Install</a>
+			<a href="https://github.com/OM-EL/explainer-video-skill">GitHub</a>
+		</nav>
+	</header>
+
+	<main>
+		<section class="hero" aria-labelledby="hero-title">
+			<div>
+				<h1 id="hero-title">One sentence in, a finished explainer out.</h1>
+				<p class="lede">A skill for <strong>Claude Code</strong>. It researches the subject, checks every fact, writes and voices the script, then draws each scene in code so the picture changes on the word that names it.</p>
+				<div class="actions">
+					<button class="btn btn--main" id="hero-sound" type="button">
+						<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2.5v11l10-5.5z" fill="currentColor"/></svg>
+						<span>Play with sound</span>
+					</button>
+					<a class="btn" href="#install">Install the skill</a>
+				</div>
+				<div class="script" id="hero-script" aria-label="The script, timed to the voice. Select a line to jump there."></div>
+				<p class="script-meta" id="hero-meta" aria-live="off"></p>
+			</div>
+			<figure class="reel">
+				<video id="hero-video" muted playsinline loop preload="auto" aria-label="Example reel"></video>
+				<figcaption id="hero-caption"></figcaption>
+			</figure>
+		</section>
+
+		<section class="section" id="examples" aria-labelledby="examples-title">
+			<h2 id="examples-title">Made with it</h2>
+			<p class="intro" id="examples-intro">Every video here was made with this skill: researched, voiced, drawn in code and passed by the review. Change the frame while one plays. The same scenes render at 9:16, 4:5, 1:1 and 16:9, and the voice keeps its place.</p>
+			<div class="viewer">
+				<ol class="picks" id="picks" role="tablist" aria-label="Examples"></ol>
+				<div class="stage">
+					<div class="screen" id="screen">
+						<div class="frame" id="frame"><video id="ex-video" controls playsinline preload="metadata"></video></div>
+					</div>
+					<div class="side">
+						<div>
+							<div class="shapes" id="shapes" role="group" aria-label="Frame shape"></div>
+							<p class="shapes-note" id="shapes-note"></p>
+						</div>
+						<dl class="stats" id="stats"></dl>
+						<details class="checks" id="checks"><summary>What the review checked</summary><ul></ul></details>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="section film" id="film" aria-labelledby="film-title">
+			<h2 id="film-title">How one is made</h2>
+			<p class="intro" id="film-intro">The film follows one reel through its own files: the sources, the script, the voice and its word times, the scene code and the review. None of it is typed in. It is read from the reel's folder, and the reel plays live inside it.</p>
+			<video id="film-video" controls playsinline preload="none"></video>
+		</section>
+
+		<section class="section" id="how" aria-labelledby="how-title">
+			<h2 id="how-title">From a sentence to a video</h2>
+			<p class="intro">Seven steps, each one leaving a file you can open and change. Change a word in the script, voice it again, and every picture moves with it.</p>
+			<ol class="steps" id="steps"></ol>
+		</section>
+
+		<section class="section" id="blocks" aria-labelledby="blocks-title">
+			<h2 id="blocks-title">Building blocks</h2>
+			<p class="intro">Cut straight from the examples. Each one is a React component in the starter project, keyed to the words of the voice, and yours to reuse in the next video.</p>
+			<div class="blocks" id="block-grid"></div>
+		</section>
+
+		<section class="section" id="install" aria-labelledby="install-title">
+			<h2 id="install-title">Install</h2>
+			<p class="intro">Add it to Claude Code, then ask for a video in plain words: "make a reel about how noise-cancelling headphones work".</p>
+			<div class="install">
+				<div>
+					<h3>As a Claude Code plugin</h3>
+					<div class="cmd">
+						<pre class="file" id="install-cmd">/plugin marketplace add OM-EL/explainer-video-skill
+/plugin install explainer-video@explainer-video-skill</pre>
+						<button class="copy" type="button" data-copy="install-cmd">Copy</button>
+					</div>
+					<p>Or copy <code>skills/explainer-video/</code> into a project's <code>.claude/skills/</code> folder.</p>
+					<h3 style="margin-top:28px">Start a video workspace</h3>
+					<div class="cmd">
+						<pre class="file" id="start-cmd">cp -r skills/explainer-video/starter my-videos
+cd my-videos &amp;&amp; npm install &amp;&amp; npm run doctor -- --fix</pre>
+						<button class="copy" type="button" data-copy="start-cmd">Copy</button>
+					</div>
+				</div>
+				<div>
+					<h3>What it needs</h3>
+					<ul class="needs">
+						<li><b>Node 18+ and ffmpeg.</b> <code>npm run doctor -- --fix</code> checks the machine and installs what is missing, including the render browser.</li>
+						<li><b>whisper.cpp</b> times every word of the voice. The doctor sets it up.</li>
+						<li><b>A voice.</b> The bundled local voice (Kokoro) is for drafts. An acted voice needs an ElevenLabs, OpenAI or Fish key, or use your own recording.</li>
+						<li><b>Remotion</b> draws and renders the scenes. It is free for individuals and companies of up to three people; larger teams need its company licence.</li>
+					</ul>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<footer class="foot">
+		<span>Every video and number on this page comes from the examples' own files.</span>
+		<a href="https://github.com/OM-EL/explainer-video-skill">Source on GitHub</a>
+	</footer>
+
+	<script src="site/data.js"></script>
+	<script src="site/site.js"></script>
+</body>
+</html>
