@@ -7,14 +7,18 @@ computed, nothing sits still, frame 0 is full.
 | Format | What it is | What it did |
 |---|---|---|
 | **Myth overturned / hidden mechanism** | "Your <thing> <belief>. It isn't." then the picture-first truth | the breakout grammar |
-| **Hidden bill (told as a gift)** | an open cost paid *for* the viewer every day; relief at the payoff | 3 of 3 above 69 % stayed, median ~9.9k views |
+| **Hidden bill (told as a gift)** | an open cost paid *for* the viewer every day; relief at the payoff | 3 of 3 above 69 % stayed, median ~9.9k views, all in the teen/school world with a named belief; outside it 56.7–60 %, and without a named belief 1.1–1.9k. The well runs dry after 3–4 in one world |
 | **Live test on the viewer** | the viewer does something while it plays (find your blind spot) | the most saves + sends per 1k (8.6) |
-| **Price / claim check** | a live two-camp claim checked with official numbers, a point for each side | the only share engine |
-| **Ranked countdown** | 5 → 1 | the only format that replayed past 100 % viewed |
+| **Price / claim check** | a live two-camp claim checked with official numbers, a point for each side | 3.79 shares per 1k against ≤ 0.31 for every other family, from n = 2; a third got 1 comment on 2.6k |
+| **Ranked countdown** | 5 → 1 | the only video past 100 % viewed (290 %), but that was one 45-s pilot with 103 views and 20.8 % stayed: untested |
 | **What's inside** | the hidden value inside something the viewer owns, told as a chain | best completion (~90 %) |
-| **Your own time** | the viewer's time made concrete + a self-disclosure question | the best subscriber rate |
+| **Your own time** | the viewer's time made concrete + a self-disclosure question | the best subscriber rate (0.47 per 1k, on about 3 subscribers); its one fair test was an own-habit bill and got 865 views |
 | **News explainer** | a famous name + a new result, within 24 h | best stayed %, search and saves |
 | **Series part N** | stands alone, badge on the cover, the next part named in the caption | no evidence either way; keep each part self-contained |
+| **Money in hours** | a price turned into work time, as the payoff | as the hook it was the worst family (median 48.1 %, 393 views); as the reveal 55–59 %. See `money-in-hours.md` |
+
+Rotation: each day's videos from different formats, and at most one from the same audience world (school, a
+hobby, a job), so they don't compete for the same test pool.
 
 ## Deep explainer (45–120 s)
 The 8-beat structure in script.md. Best for news with search demand and for subjects a Short already proved.
@@ -24,6 +28,11 @@ Answer at 75–85 %, bonus facts before it as new questions, a story middle.
 - On YouTube, only long-form watch time counts toward the hours route of monetisation; Shorts views count only as
   engaged views without loops. A weekly deep dive on a topic a Short already proved, linked from the Shorts
   ("Related video", needs a verified channel), turns the Shorts into trailers.
+- **It's the subscriber lever.** Every dataset that splits formats finds long-form converts more subscribers per
+  view than Shorts (1.3× to ~10×), and Shorts-feed watch time never counts toward the hours route (from 1 Feb 2027,
+  8,000 hours in 365 days or 20 M Shorts views in 90 days, plus 1,000 subscribers). Shorts that hold back part of
+  the answer and link to the long video moved 6–9 % of its views; Shorts that resolved everything, under 1 %
+  (evidence.md Part 3).
 - Same engine at 16:9: `aspect: '16:9'` in reel.tsx (scenes drawn for 1920×1080, picture left, words in a
   right-hand column), chapters instead of a single question, and a thumbnail matters again
   (`npm run cover -- <slug> --aspect 16:9`: the picture on the left, the title on the right).

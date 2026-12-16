@@ -91,6 +91,30 @@ add(cs.p90 >= 12 ? 'pass' : 'info', 'size', `change median ${cs.median.toFixed(1
 	const sd = Math.sqrt(v / f0.length);
 	if (sd < 18) add('fail', 'frame 0', `the first frame looks empty (contrast ${sd.toFixed(0)}) — the subject must be on screen before the first word`);
 	else add('pass', 'frame 0', `the first frame is full (contrast ${sd.toFixed(0)})`);
+	// a dark first frame loses the swipe: breakouts had mean luma ≥ 60 (target ≥ 75); < 60 never passed 57 % stayed
+	if (mean < 60) add('warn', 'frame 0', `the first frame is dark (mean luma ${mean.toFixed(0)}; aim for ≥ 75): light the hero, or open on a light scene`);
+	else add('pass', 'brightness', `frame 0 mean luma ${mean.toFixed(0)} (≥ 60; target ≥ 75)`);
+}
+
+// ---------------------------------------------------------------- dark stretches + the hook strip
+{
+	const r = run('ffmpeg', ['-v', 'error', '-i', video, '-vf', 'fps=2,scale=96:-2,signalstats,metadata=print:key=lavfi.signalstats.YAVG:file=-', '-an', '-f', 'null', '-'], {capture: true, allowFail: true});
+	const ys = [...(r.stdout ?? '').matchAll(/YAVG=([\d.]+)/g)].map((m) => parseFloat(m[1]));
+	const dark = [];
+	for (let i = 0, a = -1; i <= ys.length; i++) {
+		const d = i < ys.length && ys[i] < 30;
+		if (d && a < 0) a = i;
+		if (!d && a >= 0) {
+			if (i - a >= 4) dark.push([a / 2, i / 2]);
+			a = -1;
+		}
+	}
+	// dark scenes can be a choice (a night chapter); in a bright house style they are usually an unlit set
+	for (const [a, b] of dark) add('info', 'dark', `${a.toFixed(1)}–${b.toFixed(1)} s the frame is very dark (luma < 30): intended? "${wordsBetween(a, b).slice(0, 70)}"`);
+	const strip = path.join(out, 'hook-strip.png');
+	const land = vdims[0] > vdims[1];
+	run('ffmpeg', ['-v', 'error', '-y', '-t', '3', '-i', video, '-vf', `fps=4,scale=${land ? 480 : 270}:-2,tile=${land ? '4x3' : '6x2'}:padding=4:color=0x202020`, '-frames:v', '1', '-update', '1', strip]);
+	add('info', 'hook', `the first 3 s at 4 fps: ${path.relative(dir, strip)} (is the hero big, bright and moving from frame 0? no number before ~3.5 s?)`);
 }
 
 // ---------------------------------------------------------------- black frames

@@ -1,4 +1,5 @@
 export * from './ui';
+export * from './tag';
 export * from './devices';
 export * from './ios';
 export * from './cards';

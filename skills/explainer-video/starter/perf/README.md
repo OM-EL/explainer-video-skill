@@ -12,6 +12,7 @@ The method is in the skill's `references/feedback-loop.md`.
 | `PERFORMANCE.md` | Generated: `python3 -I perf/tools/report.py > perf/PERFORMANCE.md` (run from the project root). |
 | `tools/studio_hub.js` | YouTube Studio extractor (paste into the browser console / a preview_evaluate call on a video's analytics page): key metrics plus each line chart sampled at fixed ages. Written for the French Studio UI ("Métriques clés", month names): adjust the two label tables for another language. |
 | `tools/retention.js` | Reads the retention curve off `hub_engagement` in screen coordinates (matches Studio's own "still watching at 0:30" within ~2 points). |
+| `tools/pubstats.py` | Public numbers when Studio is unavailable (signed out): views, likes, publish date, top comments, the channel's subscriber text. `python3 -I perf/tools/pubstats.py perf/snapshots/public/<date>.json --channel @yourhandle` (ids default to `reels.json`). No stayed %, % viewed, shares or curves: mark such a reading partial, and keep it in `snapshots/public/`. |
 | `tools/drops.py` | Retention curve → the steepest 2-s drops, with the words being spoken at each one: `python3 -I perf/tools/drops.py <slug> <retention.json>`. |
 
 ## When to read the numbers

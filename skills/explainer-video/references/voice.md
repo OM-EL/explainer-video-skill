@@ -23,8 +23,16 @@ caption line and sound cue is placed on the word times the voice produces.
   good match where the reference scored 0.97–0.98 against itself. **Never clone another creator's voice from their
   videos.** The user's own voice: they make the clone in their own account and pass its id, or record it
   (`--provider file`).
-- Paid voices bill per character (a 30-s Short ≈ 500–900 characters). Fix the script first, then voice; one
-  retake for a misread word is fine, five retakes for taste are not. Check the remaining quota before a batch.
+- Paid voices bill per character (a 30-s Short ≈ 500–900 characters; the dialogue endpoint billed about half the
+  script's characters once, 694 for 1,415, so measure your own). Fix the script first, then voice; one retake for a
+  misread word is fine, five retakes for taste are not. Check the remaining quota before a batch and write it in
+  the run report.
+- **Choosing the one voice:** pick the narrator of your best videos, not the one you like best in a test. One
+  channel kept the voice that had narrated 4 of its 5 biggest videos. Narrator and topic were confounded (one
+  voice ranged 47–69 % stayed across topics), so don't read a voice's quality from one video.
+- The direction "Energetic, friendly, curious explainer talking to a friend" with a fixed seed was used on every
+  video of one channel for ten days with no drift reported. Nobody listened for drift, though, so the warning
+  above stands: check a new direction by ear on two takes before locking it.
 
 ## Pace and silence
 - Target **195–220 words per minute** for explainers (posted reference reels: 187–225). Slower narration (≈ 170–190)
@@ -37,6 +45,9 @@ caption line and sound cue is placed on the word times the voice produces.
   whole word. Keep ~0.05–0.1 s of the pause's own silence on both sides of every cut, add a 4–6 ms fade, then
   remap every word time through the cut list. `voice.cuts.json` lists every splice; review fails if one lands on speech.
 - Keep the untouched take (`voice.source.mp3` + `.json`) so the cutting can be redone for free (`--recut`).
+- Cap pauses by punctuation rather than one global value if the delivery feels rushed: keep up to ~0.42 s after
+  `. ? !` and ~0.24 s after `, ; :`, and never touch a pause inside a phrase. A small speed-up (≤ 1.06×) can
+  fit a hard maximum length.
 - The same seed with the same text returns the identical take, so a lost source can be re-requested.
 - Add a ~0.15–0.2 s lead before the first word so frame 0 is already moving.
 - **Loudness:** gentle compression, then −14 LUFS integrated, true peak ≤ −1.5 dBTP (review checks it). No
@@ -47,6 +58,8 @@ caption line and sound cue is placed on the word times the voice produces.
   `> say: QR = Q R`, `> say: 4:28 = four twenty-eight`, `> say: 1, 1, 3, 1, 1 = one, one, three, one, one`.
 - After every voice run, **transcribe the take and compare it word for word with the script** (`npm run heard`:
   whisper.cpp small.en in 25-s windows). A real misread → another seed; a misheard proper name → leave it.
+  **A misheard common word → reword the line**: if the recogniser hears "teams" for "teens", "team pay" for "teen
+  pay" or "Call that gear" for "Even with all that gear", listeners will mishear it too ("teens" became "teenagers").
 - Check every number in words.json against the script.
 
 ## Alignment (words.json)

@@ -18,7 +18,7 @@ change one thing per video, treat anything under 300 views as a weak signal.
 where the payoff lands, the ending, frame-0 brightness, cadence of uploads>
 
 ## Rules (apply by default)
-Start with the priors from another channel (the skill's `references/feedback-loop.md`, P1–P18), marked
+Start with the priors from another channel (the skill's `references/feedback-loop.md`, P1–P20), marked
 "prior". Replace "prior" with this channel's evidence as it comes in, or move a prior to "Not supported here".
 
 | # | Rule | Evidence |

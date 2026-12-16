@@ -18,7 +18,8 @@
     "cover": "node tools/cover.mjs",
     "still": "node tools/still.mjs",
     "make": "node tools/make.mjs",
-    "typecheck": "tsc --noEmit -p ."
+    "typecheck": "tsc --noEmit -p .",
+    "hours": "node tools/hours.mjs"
   },
   "dependencies": {
     "@remotion/cli": "4.0.547",

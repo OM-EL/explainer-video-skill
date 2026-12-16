@@ -66,6 +66,11 @@ At the top of hooks.md, name **the one hypothesis this video tests** (from LEARN
   the very first frame already reads.
 - What failed: a wall of small text (7.9 %), a headline over an empty background (23.9 %), a frame 80 % black
   (40.1 %), an object caught mid-toss or mid-swing (49.5–53.4 %), the answer stamped on screen at frame 0 (7.8 %).
+- **The hero moves toward the lens and fills the middle third.** A school bus pulling up to the camera (9.9k views)
+  and a lunch tray sliding in (6.8k) beat a small glass under an empty wall (1.1k) and a static radiator (1.6k).
+  No topic words painted on props; the caption carries the words.
+- The frame-0 object doesn't have to *ask* the question by itself: an empty battery and a patch of soil both
+  held 49.2 %. Brightness and the belief in the first line did the work.
 
 ## No number before ~3.5 s
 Open the gap first. First number at 3.6–4.7 s → 58.7–63.5 % stayed; a number at 1.8 s → lowest of its batch;
@@ -87,6 +92,14 @@ This is where most viewers leave. Measured on 10+ retention curves:
 - Start explaining after ~8–10 s, and even then as a story or an action, never a lesson (see script.md).
 
 ## Hook anti-patterns (each cost us a video)
+- **A bare claim nobody disputes**, even in the winning grammar: "Your house has a heating bill" (1.6k), "…has a
+  price" (1.1k), against 6.8–13.7k for hooks that named a belief first. A contradiction without its belief is
+  weaker too: "Your snow day isn't free" got 1.9k, the best of its batch but no breakout.
+- **The channel's own unit as the opener.** A price in hours of work as the hook held 7.8–50.6 % stayed; the
+  same conversion as the payoff held 55–59 % (money-in-hours.md).
+- **The same grammar three times on the same audience.** The third "Your school ___ feels free. It isn't." in
+  five days held 73.9 % stayed but reached 60 % of the earlier one's audience at 22 h, with half its like rate.
+  Keep the mechanism (named belief + overturn), change the words.
 "Did you know…", "In this video…", "Let's…", "Imagine…" as the opener, "shocking", "mind-blowing", "Here's the
 thing", a question with no claim ("Why is the middle always cold?" scored 4/6), a hook that's false as worded,
 overpromising (clickbait buys clicks, not shares, and costs trust), outrage, sadness.

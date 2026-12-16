@@ -138,6 +138,7 @@ iOS: `Keyboard` (+`keyboardLayout` for real key rects), `Messages`, `Notificatio
 Sources & social: `ChatCard`, `ArticleCard`, `PaperCard`, `RepoCard`, `ProfileCard`/`ChannelCard` (from
 `src/account.ts`), `ShareSheet`, `Calendar`, `StatCard`.
 Charts: `Bars`, `Gauge`, `NumberGrid`, `Meter`. Maps: `Globe`, `GlobeView`, `globeProject`.
+Signature: `PriceTag` (a tag that swings in and stamps the payoff number), `SignOff` (the end pill).
 FX: `FieldLines`, `Glow`, `PointCloud`, `Burst`, `ScanLine`.
 Codes: `QR` (a real encoder: finders/timing/data highlight, tear, repair), `CodewordGrid`, `Codewords`.
 Faces: `FaceCloud` (a real 3D face surface on canvas: dots | depth | ir), `faceToScreen`, `DotBeam`, plus the
@@ -213,6 +214,34 @@ warm key light + cool rim + low fill, bloom and depth of field, a constant camer
 thousands of objects, 2D readouts pinned to 3D points with a `project()` helper, and cues looked up by word prefix
 (`at(words, 'prefix', nth)`). Same rules: the voice is the clock, values are computed, one readout at a time,
 frame 0 bright. WebGL renders need `--gl=angle` and lower concurrency (2–3) when they fail.
+
+Settings that held across one channel's ~30 lit-3D Shorts (three.js 0.187, R3F 9, `@remotion/three` 4):
+- Neutral tone mapping, exposure 0.82–0.9, environment 0.28; bloom intensity 0.3, threshold 0.97, smoothing 0.4
+  (higher exposure blew everything out). Clamp highlights at about 2.4 before the bloom.
+- **Depth of field: aperture ≈ 0.023 ÷ focus distance** at metre scale. The 0.0005 that looks right on paper did
+  nothing. Keep glass out of the depth pass (a `noDepth` flag) or it smears.
+- Lights: a warm key from the upper left (1.5–2.6), a cool rim from behind right (1.5–3.2), a low fill (0.12–0.25).
+- Camera: a constant creep of +0.8–1.8 % a second (macro 2.4–4.3 %, end card 0.4 %) with a little drift on top;
+  blend field of view in log space; set near/far clip planes per shot.
+- True scale for everything (a 1.75 m person, a 1 m floor grid, bills at 156 × 66 mm) so sizes can be compared.
+- Procedural textures only (canvas), no logos; wait for fonts (`delayRender`) before a canvas texture draws text.
+- Scene changes in voice gaps: start on the first silent frame, keep the fast part ≤ 15 frames, and end it ≥ 4
+  frames before the next word. A new shot every 2–4 s.
+
+## Choosing a renderer (one Short built three ways)
+The same 9-country work-time Short was built in Remotion (2D), three.js (a 131k-particle galaxy) and Blender (coin
+stacks). Remotion rendered in 51 s with the clearest data. The particle version rendered in 35 s but was the hardest
+to read ("areas are hard to compare"). Blender took about 67 minutes, plus about an hour of rework for every look
+change. Use Remotion as the backbone and lit 3D inside it for physical scale. Keep Blender for premium shots
+without text, and particles as an effect, never as the chart.
+
+## Music on the beat (voiceless films only)
+Narrated videos have no music (voice.md). A film without a voice can cut on the beat instead:
+- Measure the grid: beat tracking (e.g. librosa HPSS + `beat_track`, tight), then a least-squares fit of beat times
+  (a residual sd of ~5 ms is good). Test 0.5×, 1× and 2× tempo candidates.
+- Start the track on a bar line, `beatF(n) = round(beat0 + n·T·fps)`, and map the track's loud section onto the climax.
+- Place each SFX by its *measured* attack (frames from file start to the transient), not by its file start.
+- Check the render: low-band onsets within ±3 frames of each designed landing.
 
 ## Without this engine
 The method transfers to any renderer (After Effects, Motion Canvas, Manim, a game engine) if you keep three

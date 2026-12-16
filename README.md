@@ -5,6 +5,11 @@ same videos at 4:5, 1:1 or 16:9 for feeds, YouTube long-form and the web) that h
 the word that names it, check it, publish it, and learn from the numbers. It ships with a working starter
 project (Remotion + React) so the same structure can be rebuilt in any new workspace.
 
+It was measured on two channels: an everyday-mechanisms channel, and a data channel that priced everyday things
+in hours of work and ran as a daily scheduled job (learn from yesterday's numbers → make three → publish). The
+second one's craft is in `money-in-hours.md` (picking the wage, the arithmetic, the number audit, pictures for
+money and time) and `channel-operations.md` (the daily loop and what breaks when nobody is watching).
+
 ![Contact sheet of the example video](docs/example-sheet.jpg)
 *The bundled example (`microwave-inside`, 27.6 s): a belief overturned in the hook, a picture-first beat at 3–6 s,
 the mechanism as pictures, a practical payoff, and a one-word A-or-B question that loops back to frame 0.
@@ -14,10 +19,11 @@ Automated review: PASS, one visual event every 1.0 s.*
 ```
 .claude-plugin/              plugin + marketplace manifests
 skills/explainer-video/
-  SKILL.md                   the pipeline, its gates, and the 12 rules that matter most
+  SKILL.md                   the pipeline, its gates, and the 13 rules that matter most
   references/                subjects · research · hooks · script · voice · visual-system · animation-engine
                              review · publishing · feedback-loop · formats · evidence
-  templates/LEARNINGS.md     the learning ledger for a new channel
+                             money-in-hours (data Shorts priced in work time) · channel-operations (daily runs)
+  templates/                 LEARNINGS.md (the learning ledger) · IDEAS.md (the idea backlog)
   starter/                   the engine (word-cue timing, caption, camera, transitions, aspect ratios), 30+ kit components,
                              tools (script, voice, heard, align, still, render, review, cover, watch, cut…),
                              metrics tools, and one complete example video with its voice and word timings

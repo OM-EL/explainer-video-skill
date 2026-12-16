@@ -68,6 +68,11 @@ Stir it or wait: which are [you]?
   asking: a "send this to the friend who…" line produced 1 send in 1,332 views.
 - **Never "comment WORD"**: Instagram demotes it. Open questions are fine.
 - A **follow line** ("Follow for a new one every day.") is worth testing only as an alternate-video experiment.
+  If you test it: one spoken line with a reason, after the payoff and before the closing question, never on-screen
+  text (spoken asks went with more engagement, text asks with less; evidence.md Part 3).
+- **The closing question is where the last viewers leave** (−12 to −19 points in a second). That's fine once the
+  payoff has landed; it's not fine before it. And it can't rescue a weak hook: an own-status question got
+  1 comment in 9.3k views on a day when the hooks didn't hold.
 - **Loop**: write the last line so it leads back into the first frame. Loops alone didn't create rewatches (only a
   ranked countdown went over 100 % viewed), but they cost nothing.
 
@@ -91,6 +96,16 @@ Stir it or wait: which are [you]?
 - Turn a big number into something lived ("ask one every minute, day and night, for six months").
 - Numbers spelled as they should be said, rounded as a person says them; at most 3 spoken numbers besides a count.
 - No hedges, no "basically", no "in this video", no questions you don't answer, no recaps of earlier videos.
+- **Keep a list of stock lines and ban them.** In one batch of nine scripts the same connectors recurred in four to
+  six: "On its own, that's nothing. But…", "You never see the bill. Taxes cover it.", "That sounds small.",
+  "So… X or Y", "Here's how much", "every single day". Viewers feel the template before they can name it. Keep
+  the chain of reasoning; change the words. Add each new tic to the channel's banned list.
+- **A count that reveals beats a count that repeats.** "One drop. Two…" building to the answer held 74–76 % at
+  10 s; "One, two, three…" restating the hook didn't move anything.
+- **More than four numbers in a row before the payoff and viewers leave before it** (a gold video lost its
+  audience at 25 of 32 s, in the middle of a run of figures).
+- **Length costs completion:** going from 30 to 45 s cost about 9 points of % viewed and added about 5 s of
+  watch time. Cut until every line opens the next question.
 - The last line must make sense of the whole video.
 - Claims only from facts.md, at their strength.
 - If the user gave their own words, they are the script as written: check facts and add markup, never "improve"

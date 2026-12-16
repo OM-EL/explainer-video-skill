@@ -138,6 +138,11 @@ Every scene is one idea. A sentence that needs two is two scenes (or one scene w
 Pick one recurring visual beat and never restyle it: a stamp, a tag, a frame that lands the key number in the
 channel's own unit at the payoff, with the same sound. With one fixed voice it is what makes a channel
 recognisable when 99 % of viewers are new.
+- The kit's `PriceTag` is one: a flat tag swings in on its string and stamps the number ("13 h / OF A TEEN JOB"),
+  with a thunk at the settle. Once per video, at the payoff, from one shared component: builders may place it,
+  never restyle it. `SignOff` is the matching end pill for the last ~1.3 s.
+- Put the signature in the payoff, not the hook: the channel's own unit made a poor opener (money-in-hours.md).
+- Its effect on subscribers is untested (feedback-loop.md P17). Measure subscribers per 1k before and after.
 
 ## 9. Anti-generic checklist (run it on every stills sheet)
 - [ ] Frame 0 is full, bright and moving; no title card, no logo sting.

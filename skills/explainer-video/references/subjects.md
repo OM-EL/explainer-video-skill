@@ -37,6 +37,12 @@ believes anything about stops at the platform's first test pool (≈ 1–2k view
   engine we measured (48 shares on one video, more than every other video combined). Use official statistics,
   never end on a company's own reassuring number.
 
+## The aha test
+Before researching, say the one number or fact that will make a viewer say "wait, what?" out loud. If
+the idea is the last video with another item swapped in ("how many workdays for a Samsung… for a Xiaomi"), it
+fails: one channel owner rejected exactly that and asked for "numbers that bring aha moments". A new video needs a
+new surprise, its own metaphor and its own set, even when the format repeats.
+
 ## Angles that fail
 - **A complaint or a bill for the viewer's own habits** ("your commute is quietly eating your life", "your
   gifts cost you days of work"): median 45 % stayed vs 64 % for "gift" framings. People avoid information they
@@ -45,6 +51,10 @@ believes anything about stops at the platform's first test pool (≈ 1–2k view
   middle even when the answer is still ahead (−47 points between 10 s and 50 s on one curve).
 - **Mystery for its own sake.** Name the subject at once; withhold only the answer.
 - **Quizzes, recaps, "top numbers we covered"**: rejected as AI slop and never distributed.
+- **Shopping-calendar pegs** (Cyber Monday, Black Friday): a "your gifts cost days of work" video on the day got
+  50.6 % stayed and 220 views at 22 h. A date in the news is a peg; a date on a sales calendar is a bill.
+- **A well that has run dry.** The same promise in the same audience world wears out: three school hidden-bill
+  breakouts (6.8–13.7k) were followed by three more at 1.1–1.9k. Move to another world before the fourth.
 
 ## Audience fit
 - Find out who actually watches (age, country, follower share) at 48 h and tilt subjects toward their world.
@@ -59,6 +69,18 @@ believes anything about stops at the platform's first test pool (≈ 1–2k view
   news explainer, debate check, ranked countdown, "what's inside".
 - Don't reuse a hook grammar two days running, title wording within 7 days, or a hero prop within 3 days.
 - When something works, make the next video the same *shape* on a new subject, the next day.
+
+## The backlog (IDEAS.md)
+Template: `templates/IDEAS.md`. One row per idea: # · slug · status · draft hook · hero / visual · leads to verify
+(named primary sources) · voice fit. Statuses: `todo`, `claimed`, `done` (with the experiment and the link),
+`made, queued`, `failed: why`. Every number in it is a lead to verify on the day, never a fact.
+- Notes that make a backlog useful: conditions ("only if the lights-on video holds ≥ 2.6k or 5 comments"),
+  windows ("post 30 Dec–2 Jan"), what's missing ("needs a primary 1990s price"), ordered backups.
+- A **"don't do" list** that holds the central numbers already used ("$4.85 + 32¢ = $5.17"), so they never repeat.
+- **Pick by constraint, not by score:** fits today's brief and carries a planned experiment; a different family and
+  hero, no hero prop from the last 3 days; at most one series video and one video from the same audience world a
+  day; three different formats; fills a gap in what the queue doesn't already test. Add ≥ 3 new ideas every run,
+  slanted to what's winning.
 
 ## Write it down (research.md)
 The question · the belief and its contradiction · why it travels (crowd size, who sends it to whom, timing peg)

@@ -121,3 +121,50 @@ None is peer-reviewed. Flags: **SS** self-selected sample (vendor's own users), 
 3. **Length, completion, loops.** [Completion falls with length almost mechanically](https://arxiv.org/abs/1709.02541), so compare retention with same-length videos. Reels under 90 s sit [within ±3% of baseline](https://buffer.com/library/instagram-reels-length); Shorts studies [favour 16–30 s](https://www.overseeros.com/blog/best-youtube-shorts-length), but on [public views that count loops](https://techcrunch.com/2025/03/26/youtube-is-changing-how-youtube-shorts-views-are-counted). Apply: 40–90 s is defensible; judge Shorts on engaged views. [Replays signal strong interest](https://arxiv.org/pdf/2202.10842), but no study shows designed loops raise reach. Evidence: medium for Reels (within-account); weak for Shorts and loops.
 4. **The first 1–3 seconds.** [Skips cluster in the first five seconds](https://arxiv.org/abs/2504.03107) and [platforms score them](https://developers.facebook.com/blog/post/2025/12/03/instragram-api-updates/); [early surprise](http://www.economicsofattention.com/site/assets/files/1054/emotion-induced_engagement-_teixeira_et_al-_jmr.pdf) holds viewers, [naming the subject upfront beats mystery](https://journals.sagepub.com/doi/10.1509/jmr.13.0398), and [curiosity needs prior knowledge and a closable gap](https://www.cmu.edu/dietrich/sds/docs/loewenstein/PsychofCuriosity.pdf). No study compares visual, on-screen-text and spoken hooks head to head. Apply: open on the familiar object doing something surprising, name the subject at once, withhold only the answer. Evidence: medium on timing; weak on hook type.
 5. **Do series grow followers?** Unmeasured for short video. [Numbered long-form episodes](https://www.overseeros.com/blog/do-youtube-series-get-more-views) got 91.7% of standalone views; [consistent science presenters](https://journals.sagepub.com/doi/10.1177/0963662515572068) did better on YouTube; [follows](https://arxiv.org/abs/2201.12271) drive TikTok personalisation; [posting more](https://buffer.com/resources/how-often-to-post-on-instagram/) tracks slightly faster follower growth. Apply: keep presenter and format recognisable, make each part stand alone, track follows per non-follower reach. Evidence: weak — long-form, correlational or vendor data.
+
+---
+
+## Part 3. What turns Shorts viewers into subscribers (and why some Shorts spread)
+
+Compiled 1 and 5 Dec 2026 for a faceless Shorts channel stuck at ~0.3 subscribers per 1,000 views. Tags:
+**[O]** official, **[L]** large dataset (observational), **[A]** academic, **[S]** small study, **[An]** anecdote.
+
+### Ranked levers (strongest evidence first)
+| # | Lever | Evidence | Effect where known | What to do |
+|---|---|---|---|---|
+| 1 | A long-form layer | [O] + 5 datasets that split formats | long-form converts 1.3–9.9× more subscribers per view ([Galloway 2023](https://news.thepublishpress.com/p/are-shorts-worth-it): 22.7 vs 16.9 per 10k; [ICG 2026](https://ichelonconsulting.com/reports/youtube-shorts-vs-long-form-healthcare-india-study-2026): 27.3 vs 2.75 per 1k); Shorts that held back the answer drove 6–9 % of the linked video's views, those that resolved it < 1 % [S] | a weekly 6–10-min video on topics Shorts proved; Shorts that leave something open link to it |
+| 2 | A recognisable identity | surveys, experiments, a meta-analysis; no causal Shorts test | familiarity and trust predict intention to subscribe ([Chang, Lee & Lee 2021](https://doi.org/10.14329/apjis.2021.31.3.277), n = 1,125 [A]); repeated exposure raises liking, inverted-U ([Montoya et al. 2017](https://doi.org/10.1037/bul0000085), 268 curves [A]) | one permanent voice, one visual signature, a named series |
+| 3 | A "source" to follow, not one-off trivia | [L] 112k channels: faceless channels get similar views but fewer subscribers (51.8 % vs 60.3 % reach 10k subs) | feed viewers consume without following: only 10.3 % of TikTok views came from followed accounts ([Nemes-Nemeth et al. 2024](https://arxiv.org/html/2301.04945v2), 9.2M recommendations [A]) | a voice with personality, a promise that repeats ("one price in work time, every day") |
+| 4 | Cadence | [L] 10.2M channels | subscriber growth 0.00 → 0.91 % a month from < 1 to 12+ uploads a month | daily is already the top tier; don't add volume |
+| 5 | Replying to comments | quasi-causal | a creator heart in the first hour → +22 % comments at 12 h, +27.3 % at 24 h ([CHI 2025](https://dl.acm.org/doi/full/10.1145/3706598.3713521), 2M comments [A]); larger on small channels | the owner hearts and replies in the first hour |
+| 6 | Subscribe asks | one large null, one observational study | verbal "subscribe"/"comment" asks: no significant effect on 8,500 videos ([Anderson, Nguyen & Anderson 2025](https://www.emerald.com/jrim/article/20/1/49/1256035/Like-comment-and-subscribe-investigating-the) [A]); on Douyin a *spoken* ask went with +37 % likes and +45 % saves, an on-screen *text* ask with −48 % likes and −35 % comments ([Tong & Xu 2024](https://doi.org/10.24251/hicss.2024.459) [A]) | at most one spoken line with a reason, after the payoff; A/B it |
+| 7 | Series, "part 2", cliffhangers | no Shorts data; lab results mixed | the Zeigarnik memory effect failed a 2025 meta-analysis (ratio 0.99); people do resume interrupted tasks (67 %) | an experiment only, measured by part-2 ÷ part-1 views |
+
+Facts worth knowing: links in Shorts comments and descriptions aren't clickable (since 31 Aug 2023) [O]; the
+related-video link needs advanced features (ID or video verification) and moves about 1–2 % of viewers [O/An];
+YouTube says Shorts "doesn't negatively impact long form Video recommendations" ([Help](https://support.google.com/youtube/answer/11914225)) [O];
+YPP from 1 Feb 2027: 1,000 subscribers + 8,000 long-form hours in 365 days or 20 M Shorts views in 90 days
+([Help](https://support.google.com/youtube/answer/72851?hl=en)) [O].
+
+Folklore: "open loops work because of Zeigarnik"; "part 2 turns viewers into followers"; "put the long-video link in
+a pinned comment"; "subscribe CTAs kill retention" and "CTAs multiply subs 380 %" (no Shorts data either way);
+"upload consistency is a ranking factor" (never said by YouTube); "post N Shorts a day for growth".
+
+### Why some Shorts spread: three decisions, three engines
+A reading of one channel's first 25 Shorts against the research. It was coded after a first look at the
+results, so treat it as a lens, not a test.
+1. **The swipe is self-protection plus curiosity.** People avoid information they expect to feel bad about
+   (Sharot & Sunstein 2020, *Nature Human Behaviour*) and are drawn to a gap in a belief they hold (Loewenstein
+   1994). Gift-framed hooks: median 64 % stayed and 1.9k views; bill-framed: 45 % and 366 views. Later data
+   refined it: the gift belongs in the payoff, and the belief must be named.
+2. **Finishing rises when viewers want to check the claim.** On a contested subject the camp that dislikes the
+   claim watches to the end looking for the catch (motivated scepticism, Taber & Lodge 2006). Only one video
+   tested it (95 % viewed), and it was never isolated.
+3. **Reacting needs a social reason:** two camps to argue in, or a question about the viewer's own status
+   (disclosing about oneself is rewarding, Tamir & Mitchell 2012). The self-disclosure half held up (one-word
+   answers); the two-camp half is still one video.
+
+Luck is part of the shape: in a 9.9 M-Shorts sample the top 1 % took 63 % of views (Violot et al. 2024), and
+markets of identical songs pick different hits each time (Salganik, Dodds & Watts 2006, *Science*). Lore to
+ignore: STEPPS as a tested model, "the first 3 seconds" as a measured fact, "positive content goes viral".
+

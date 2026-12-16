@@ -11,7 +11,8 @@ real things redrawn in code, moving **on the word that names them**. The same re
 the viewer already owns or believes, answered on screen. Everything is code you keep: change a word, render again.
 
 This skill packages a method that was built and measured on real channels (≈ 60 Shorts across two channels,
-Nov–Dec 2026), plus a starter project. The numbers behind every rule are in `references/`.
+Nov–Dec 2026: an everyday-mechanisms channel and a data channel that priced things in hours of work), plus a
+starter project. The numbers behind every rule are in `references/`, with how strong each one is.
 
 ## Files in this skill
 | Path | What it holds |
@@ -25,10 +26,13 @@ Nov–Dec 2026), plus a starter project. The numbers behind every rule are in `r
 | `references/animation-engine.md` | how scenes are built as code: words.json, `useCue`, `Camera`, the kit, rendering, a 3D variant |
 | `references/review.md` | stills → draft → automated review → contact sheets; the quality gate; feedback memory |
 | `references/publishing.md` | captions, titles, covers, platform rules, cadence and upload limits, upload automation notes |
-| `references/feedback-loop.md` | the metrics (stayed %, % viewed, S×V), when to read them, retention curves, the hypothesis ledger, priors P1–P18 |
+| `references/feedback-loop.md` | the metrics (stayed %, % viewed, S×V), when to read them, retention curves, the hypothesis ledger, priors P1–P20 and how strong each is |
 | `references/formats.md` | rotating Short formats, deep explainer, long-form, lit 3D, product film, talking head, studying a reference |
-| `references/evidence.md` | platform statements and research on sharing, with quotes and links |
+| `references/evidence.md` | platform statements, research on sharing, and what turns Shorts viewers into subscribers, with links |
+| `references/money-in-hours.md` | data Shorts that price things in work time: picking the wage, the arithmetic, the number audit, pictures for money and time, format results |
+| `references/channel-operations.md` | running a channel day after day: the daily loop, preflight, parallel builders, the failure table, the queue, working with the owner |
 | `templates/LEARNINGS.md` | the learning ledger for a new channel |
+| `templates/IDEAS.md` | the idea backlog: columns, statuses, conditions, picking by constraint |
 | `starter/` | a working Remotion project: engine, 30+ kit components, tools (voice, align, stills, render, review, cover), an example video |
 
 ## Set up a new workspace (once)
@@ -37,7 +41,8 @@ Nov–Dec 2026), plus a starter project. The numbers behind every rule are in `r
    render browser). Follow `starter/SETUP.md`: one question about the audience, the voice key in `.env` (the user
    pastes it; never ask for it in chat or print it), a smoke test (`npm run render -- microwave-inside --draft` then
    `npm run review -- microwave-inside --video draft.mp4` should PASS).
-3. Copy `templates/LEARNINGS.md` to the project root as `LEARNINGS.md`; fill `context/audience.md`.
+3. Copy `templates/LEARNINGS.md` and `templates/IDEAS.md` to the project root; fill `context/audience.md`.
+   Running a channel every day (or on a schedule)? Read `references/channel-operations.md` first.
 `starter/CLAUDE.md` holds the standing rules and commands for every later session in that folder.
 
 ## The pipeline (each step has a gate)
@@ -62,7 +67,8 @@ Nov–Dec 2026), plus a starter project. The numbers behind every rule are in `r
    publishing.md has which aspect goes where), `npm run cover`, `caption.txt`, then publish per
    the user's standing instruction (publishing.md) and log it in `perf/reels.json`.
 9. **Read the numbers** at ~5 h, 24 h, 30 h (Instagram), 48 h (curves) and update LEARNINGS.md with a brief for
-   the next videos (feedback-loop.md).
+   the next videos (feedback-loop.md). On a daily schedule this step comes *first* in each run
+   (channel-operations.md).
 
 ## The rules that matter most
 1. **The voice is the clock.** Script → voice → word times → pictures. Never the other way round.
@@ -79,10 +85,15 @@ Nov–Dec 2026), plus a starter project. The numbers behind every rule are in `r
 10. **Every fact has a source; simplifications are labelled on screen.**
 11. **Reach follows stayed % × % viewed; ≥ 50 breaks out.** Every video tests one hypothesis with a numeric bar.
 12. **Publish daily, never re-upload a flop, never ship two videos that differ only in topic words.**
+13. **The channel's own unit is the payoff, not the hook.** Hours of work, a price, a size: land it at 60–75 %
+    with the signature device, after a belief has broken (money-in-hours.md).
 
 ## Boundaries
 - Ask before the first paid voice or image/video generation call in a session, and before publishing, unless the
-  user has given a standing instruction (record it in `context/preferences.md`).
+  user has given a standing instruction (record it in `context/preferences.md` the first time it's said; a user
+  who has to repeat "just publish" is a failure to record it).
+- A question the user leaves unanswered in a report is not a blocker: take the reversible default, log it as
+  assumed, and stop re-asking. Escalate only real blockers (sign-in, verification), once, with their cost.
 - AI disclosure labels, comment replies and pins, channel verification and anything needing a password or SMS
   code are the user's to decide or do.
 - Never reuse another creator's footage, audio, artwork or script; never clone a voice from someone's videos;

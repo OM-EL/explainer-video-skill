@@ -1,8 +1,10 @@
 # Publishing: captions, titles, covers, platform rules, uploading
 
 Posting publishes under the user's name. Confirm the user's standing instruction (post automatically, or ask
-first) and follow it. Decisions that belong to the user, not the agent: AI disclosure labels, replying to or
-pinning comments, phone/identity verification, anything that needs a password or an SMS code.
+first) and follow it. Decisions that belong to the user, not the agent: AI disclosure labels, the audience setting
+("made for kids": an explainer for a general audience is normally "No", which keeps comments and recommendations
+on), replying to or pinning comments, phone/identity verification, anything that needs a password or an SMS code.
+Record each answer in `context/preferences.md` the first time it's given, and apply it on every upload.
 
 ## The post caption (caption.txt)
 ```
@@ -29,6 +31,9 @@ Sources: US FDA, "Microwave Oven Radiation" · USDA FSIS, "Microwave Ovens and F
   on the shortest day"; "tetrachromats" in the title of a colour video). Search is the only long tail: titles
   with a searched noun plus a news or season pulse kept earning during a publishing gap; clever-phrase titles got
   0 views after day 3.
+- **The title can be the searched question while the hook stays the spoken line:** title "How many people share
+  your birthday?", hook "Your birthday isn't yours." (3.1 % of its views from search). Other shapes: "Does washing
+  dishes by hand save water? It's backwards", "Teen jobs ranked by pay".
 - Don't reuse title wording within 7 days.
 - Description: the hook line; blank line; the numbers; blank line; "Sources: …"; an optional disclaimer; 3–5
   topical hashtags + #shorts.
@@ -86,7 +91,18 @@ Sources: US FDA, "Microwave Oven Radiation" · USDA FSIS, "Microwave Ovens and F
   reopen the draft later rather than re-uploading. (It loosened on a later day: 7–10 uploads went through.)
 - Publish the strongest video first; confirm every one reads "Public" afterwards.
 
+## Channel art (avatar and banner)
+- Flat, typographic and specific to the format: the channel's signature device as the avatar (a price tag reading
+  "1h" for a work-time channel), the palette kept. An hourglass of glowing coins and a starfield banner were
+  called "sooo much like AI made": no glow, stars, planets, clip-art or stray charts.
+- Check the avatar at 48 px, and keep the banner's text inside the 1546 × 423 safe area of a 2560 × 1440 image
+  (the part every device shows). Render both from the same code as the videos, so the tokens match.
+
 ## Uploading through the web UIs (browser automation notes)
+Why a browser and not the YouTube Data API: uploads from an unverified API project are locked to private until
+the project passes a compliance audit, and an upload costs 1,600 of the default 10,000 daily quota units (about
+6 a day).
+
 Selectors change; verify each against the live page. Locale matters: Studio may be in another language, but
 radio-button `name` attributes are locale-independent.
 
@@ -119,5 +135,8 @@ radio-button `name` attributes are locale-independent.
    type → Done. (On the reel page "Edit" sits next to "Delete": never click Delete.)
 
 ## After posting
+Ask the owner to heart and reply to the first comments within the first hour: a creator heart in the first hour
+went with +22 % comments at 12 h and +27 % at 24 h in a 2M-comment study (evidence.md Part 3). Only they can do it.
+
 Add the video to `perf/reels.json` (hook, hook type, frame 0, ending, answer line, tests, platform IDs, post
 times), write `PUBLISHED.md` in its folder (links and times), and schedule the readings in feedback-loop.md.

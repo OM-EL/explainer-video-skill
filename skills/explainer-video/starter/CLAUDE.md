@@ -76,6 +76,8 @@ npm run render -- <slug> --aspect 16:9        other frames: 4:5, 1:1, 16:9, a li
 npm run still -- <slug> --aspect all --every 3 --sheet   check how the scenes fit each aspect first
 npm run cover -- <slug>        cover.jpg (--aspect 16:9 → cover.16x9.jpg, a YouTube thumbnail)
 npm run make -- <slug>         script → voice → align → render → review in one go
+npm run hours -- 98 --hourly 16.075 --wage-label "…"   a price in work time + the derived-math block for facts.md
+python3 -I perf/tools/pubstats.py perf/snapshots/public/<date>.json --channel @handle   public numbers when Studio is signed out
 npm run studio                 Remotion Studio (scrub the timeline, toggle safe zones)
 npm run typecheck              must pass before any render
 ```

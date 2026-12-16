@@ -30,10 +30,23 @@ in the comments.
 Mark anything not fully supported with ⚠ and either find a source or cut the line. Add, at the bottom, the
 lines the script **must not** say (tempting overstatements you checked and rejected).
 
+Worth adding under the table: **derived math** with a back-check · **safe numbers (exact → spoken)** · **newer
+data?** (the latest release and the next release date) · a **cross-source check** · **how each source was read**
+(statistics sites often refuse scripts: use their API or an archive capture and say so) · **caveats for the
+description** · a verdict GO / GO with changes / KILL. Money and time conversions: `money-in-hours.md`.
+
 ## 3. Rules for the script
 - The script may only say what facts.md supports, **at its strength**: "influenced by" is not "came from";
   "about 30 %" is not "a third"; "announced in 1994" is not "invented in 1994"; "in thick food" is not "always".
-- Numbers keep units and dates ("as of Nov 2026"). Round only in the voice, never on screen counters.
+- Numbers keep units and dates ("as of Nov 2026"). Counters and the description keep the exact value; a static
+  label shown *while the voice says the number* matches the voice's rounding at that moment ("about 270 m" said
+  over a label reading 273 m looked like an error). A number used in several videos has the same value and
+  precision in all of them: keep a shared-figures table.
+- Keep the publisher's qualifiers word for word ("over 230 hours", "3.2 gallons or less"); never mix comparison
+  bases; credit modelled figures to their author ("…says") and cross-check them against measured data.
+- **Choose conservative inputs**, even when that breaks the line you planned ("two minutes" became "under five").
+  A figure you found only second-hand stays off screen and out of the voice: drop it, don't hedge it.
+- Use "≈" for approximations, never "=". Calendar arithmetic has no year 0.
 - **Conflicts:** keep both in facts.md, use the primary source, and phrase the line so it is true under both
   ("the middle of a big portion", not "the middle").
 - **Health, legal, money:** say what the source says and add no advice of your own. Put a quiet disclaimer line

@@ -11,6 +11,7 @@ import {Codewords, QR} from './qr';
 import {DotBeam, FaceCloud} from './face';
 import {CrowdGrid, DotWall, EnclaveChip, FaceIDGlyph, Padlock, Polaroid, SettingsList, Spectrum, TouchIDButton, TrueDepthModule} from './faceid';
 import {Arrow, Chip, Counter, Label, Note, Ring, Steps} from './ui';
+import {PriceTag, SignOff} from './tag';
 
 /** A visual check of every kit piece. Render stills of it: node tools/still.mjs --kit --at 0.5,1.5,… */
 const ITEMS: {theme: 'dark' | 'light'; render: (f: number) => React.ReactNode}[] = [
@@ -272,6 +273,20 @@ const ITEMS: {theme: 'dark' | 'light'; render: (f: number) => React.ReactNode}[]
 				<DotWall w={900} h={700} p={1} />
 			</div>
 		),
+	},
+	{
+		theme: 'dark',
+		render: (f) => {
+			const t0 = Math.floor(f / 60) * 60;
+			return (
+				<>
+					<PriceTag from={t0} big="13 h" small="OF A FULL-TIME TEEN JOB" />
+					<SignOff from={t0 + 10} glyph="1h">
+						Your channel <span style={{opacity: 0.8, fontSize: 30}}>· new one every day</span>
+					</SignOff>
+				</>
+			);
+		},
 	},
 
 ];

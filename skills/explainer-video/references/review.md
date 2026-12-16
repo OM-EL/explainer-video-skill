@@ -17,6 +17,9 @@ mandatory before calling anything finished.
 | `cadence` | one visual event every ≤ 1.8 s (posted reels 0.9–2.2 s; the biggest 0.9–1.1) | camera drops onto the thing named are the fastest fix |
 | `size` | 90th-percentile frame change in the posted range (7.6–27.6) | make arrivals big: objects at size, swaps, fills; not thin outlines |
 | `frame 0` | full, contrasty, the hook's objects already on screen | start the hook scene on word 0 with its hero already drawn |
+| `brightness` | frame 0 mean luma ≥ 60 (target ≥ 75) | light the hero, or open on a light chapter |
+| `dark` (info) | lists stretches under luma 30 for ≥ 2 s | fine if it's a chosen night scene; in a bright house style it's usually an unlit set |
+| `hook` (info) | `review/hook-strip.png`: the first 3 s at 4 fps | is the hero big, bright and moving from frame 0? no number before ~3.5 s? |
 | `black` | no black frames | — |
 | `splices` | every voice cut lies in silence | `npm run voice -- <slug> --recut` with other gap settings |
 | `loudness` | −14 LUFS ±1.5, true peak under −1 dBTP | re-run voice (it normalises) |
@@ -29,16 +32,26 @@ mandatory before calling anything finished.
 5. Fix → stills → draft → review again. Then the final render and a review of the final file.
 
 ## Extra checks worth automating
-- **Frame-0 brightness:** mean luma ≥ 60/255 (target ≥ 75):
-  `ffmpeg -v error -i <slug>.mp4 -vf "select=eq(n\,0),signalstats,metadata=print:key=lavfi.signalstats.YAVG:file=-" -f null -`
-- **Hook strip:** 0–3 s at 4 fps as one tile, to judge the first seconds at a glance.
 - **Loop seam:** PSNR between the last and the first frame; a seamless loop scores about the same as a normal
   frame-to-frame step (≈ 28–30 dB).
 - **Silences** ≥ 1.2 s (`silencedetect`), except at the end.
 - **The voice says the script:** `npm run heard -- <slug>` after every voice run.
 - **File size** under the upload page's limit (~50 MB).
 
+## Defects that kept coming back in fix rounds
+Check the sheets for these by name. Across three weeks of daily builds, they were most of the second-round fixes:
+- **Materials that read wrong:** water that looked like honey or juice, a coin that read as a white disc, money
+  pallets as white boxes, pointe shoes as "pink fins", soil as clay. Ask of every hero: would a stranger name it?
+- **A frame-0 hero too small:** a 50-px coin, a tiny envelope on an empty counter. Fill the middle third.
+- **Dark frames in the middle of the video** in a bright house style (a night section at luma 39).
+- **Orphan readouts** (a number with nothing it points to), labels touching the caption plate, and counters that
+  flash wrong values for a frame while they spin up ("1954", "0.0").
+- A word ref that hit the wrong word: "present" also matches "presents" (use `'present#2'` or a phrase).
+
 ## A quality gate before publishing
+First, one question about the locked script, asked as a stranger: **will this hold me to the end?** A list of
+information without a question to chase fails it, however good the facts are.
+
 Score each video 1–10 on: hook (the six-question check), brief applied (the rules in LEARNINGS.md), look,
 motion, text, sound, facts, format. Publish only at 8+, with at most 2 fix rounds; otherwise don't publish it.
 When several videos are built in parallel, have a separate reviewer (a fresh agent that didn't build it) look at
