@@ -79,7 +79,10 @@ Compose progress values with `mix(a, b, t)`, `clamp01()`, `css(...styles)` (merg
 of overwriting), easing `E.out / E.back / E.inOut / E.in / E.outSoft`, deterministic `rand(seed)`, `fmt(n)` for
 numbers ("2,450,000,000").
 
-## A scene, end to end (from the example)
+## A scene, end to end (the example's `CutOpen`, simplified)
+The shipped scene (`reels/microwave-inside/scenes/a.tsx`) goes further: a reel-local camera that frames named regions
+(`useCam(FRONT, ON_BOWL, [{at: 'leftovers', ...ON_CUT}])`), a knife clipped by the bowl, a thermal-camera wipe on "hot",
+spot meters on "edges" and "cold". The skeleton is the same:
 ```tsx
 export const CutOpen: React.FC = () => {
   const c = useCue();

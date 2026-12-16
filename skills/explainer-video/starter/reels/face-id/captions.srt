@@ -1,0 +1,319 @@
+1
+00:00:00,231 --> 00:00:00,911
+Every time you look
+
+2
+00:00:00,911 --> 00:00:01,751
+at your iPhone,
+
+3
+00:00:01,751 --> 00:00:02,871
+it fires thousands
+
+4
+00:00:02,871 --> 00:00:03,791
+of invisible dots
+
+5
+00:00:03,791 --> 00:00:04,791
+at your face.
+
+6
+00:00:04,791 --> 00:00:05,631
+So why have you
+
+7
+00:00:05,631 --> 00:00:06,460
+never seen one?
+
+8
+00:00:06,460 --> 00:00:07,791
+Because they're infrared,
+
+9
+00:00:07,791 --> 00:00:09,391
+a light your eyes can't see.
+
+10
+00:00:09,391 --> 00:00:09,991
+And they're not
+
+11
+00:00:09,991 --> 00:00:11,284
+taking a photo of you.
+
+12
+00:00:11,284 --> 00:00:12,390
+They're measuring you.
+
+13
+00:00:12,390 --> 00:00:13,322
+Imagine you're in bed
+
+14
+00:00:13,322 --> 00:00:14,415
+with the lights off.
+
+15
+00:00:14,415 --> 00:00:15,162
+A normal camera
+
+16
+00:00:15,162 --> 00:00:16,142
+would see nothing.
+
+17
+00:00:16,142 --> 00:00:17,742
+Face ID doesn't care,
+
+18
+00:00:17,742 --> 00:00:18,342
+because it brings
+
+19
+00:00:18,342 --> 00:00:19,230
+its own light.
+
+20
+00:00:19,230 --> 00:00:20,463
+Next to the front camera
+
+21
+00:00:20,463 --> 00:00:22,050
+are three tiny parts.
+
+22
+00:00:22,050 --> 00:00:23,383
+A flood illuminator washes
+
+23
+00:00:23,383 --> 00:00:24,823
+your face in infrared.
+
+24
+00:00:24,823 --> 00:00:25,863
+A dot projector
+
+25
+00:00:25,863 --> 00:00:26,796
+fires the pattern.
+
+26
+00:00:26,796 --> 00:00:27,543
+And an infrared
+
+27
+00:00:27,543 --> 00:00:28,583
+camera reads where
+
+28
+00:00:28,583 --> 00:00:29,790
+every dot lands.
+
+29
+00:00:29,790 --> 00:00:30,744
+On a flat wall,
+
+30
+00:00:30,744 --> 00:00:32,134
+the pattern stays even.
+
+31
+00:00:32,134 --> 00:00:32,934
+On your face,
+
+32
+00:00:32,934 --> 00:00:34,374
+it bends around your nose,
+
+33
+00:00:34,374 --> 00:00:36,081
+your cheeks, your eyes.
+
+34
+00:00:36,081 --> 00:00:37,014
+And from that bend,
+
+35
+00:00:37,014 --> 00:00:37,974
+your iPhone builds
+
+36
+00:00:37,974 --> 00:00:39,014
+a depth map,
+
+37
+00:00:39,014 --> 00:00:40,850
+a 3D model of your face.
+
+38
+00:00:40,850 --> 00:00:41,785
+That's why a photo
+
+39
+00:00:41,785 --> 00:00:43,035
+of you can't unlock it.
+
+40
+00:00:43,035 --> 00:00:44,395
+A photo is flat.
+
+41
+00:00:44,395 --> 00:00:46,155
+No nose, no eye sockets,
+
+42
+00:00:46,155 --> 00:00:46,830
+no depth.
+
+43
+00:00:46,830 --> 00:00:48,546
+Then a neural network turns
+
+44
+00:00:48,546 --> 00:00:49,773
+that map into numbers,
+
+45
+00:00:49,773 --> 00:00:50,466
+and compares them
+
+46
+00:00:50,466 --> 00:00:51,346
+with the ones it saved
+
+47
+00:00:51,346 --> 00:00:52,196
+when you set it up.
+
+48
+00:00:52,196 --> 00:00:53,236
+That happens inside
+
+49
+00:00:53,236 --> 00:00:54,556
+a locked part of the chip,
+
+50
+00:00:54,556 --> 00:00:56,009
+the Secure Enclave,
+
+51
+00:00:56,009 --> 00:00:56,996
+and your face data
+
+52
+00:00:56,996 --> 00:00:58,120
+never leaves the phone.
+
+53
+00:00:58,120 --> 00:00:59,027
+It even checks that you're
+
+54
+00:00:59,027 --> 00:01:00,014
+paying attention.
+
+55
+00:01:00,014 --> 00:01:00,627
+By default,
+
+56
+00:01:00,627 --> 00:01:01,667
+it only unlocks if
+
+57
+00:01:01,667 --> 00:01:02,587
+your eyes are open
+
+58
+00:01:02,587 --> 00:01:03,760
+and looking at the screen.
+
+59
+00:01:03,760 --> 00:01:04,920
+The chance that a random
+
+60
+00:01:04,920 --> 00:01:05,720
+stranger unlocks
+
+61
+00:01:05,720 --> 00:01:06,760
+your iPhone is less
+
+62
+00:01:06,760 --> 00:01:08,430
+than 1 in 1,000,000.
+
+63
+00:01:08,430 --> 00:01:08,870
+With the old
+
+64
+00:01:08,870 --> 00:01:09,790
+fingerprint sensor,
+
+65
+00:01:09,790 --> 00:01:11,270
+it was 1 in 50,000.
+
+66
+00:01:11,270 --> 00:01:12,313
+The odds of a mix-up
+
+67
+00:01:12,313 --> 00:01:13,620
+are higher for twins,
+
+68
+00:01:13,620 --> 00:01:14,233
+for siblings who
+
+69
+00:01:14,233 --> 00:01:15,033
+look like you,
+
+70
+00:01:15,033 --> 00:01:16,673
+and for kids under 13.
+
+71
+00:01:16,673 --> 00:01:17,553
+And it keeps
+
+72
+00:01:17,553 --> 00:01:18,553
+learning your face,
+
+73
+00:01:18,553 --> 00:01:19,473
+so growing a beard
+
+74
+00:01:19,473 --> 00:01:20,360
+won't lock you out.
+
+75
+00:01:20,360 --> 00:01:21,636
+So in the dark,
+
+76
+00:01:21,636 --> 00:01:23,716
+Face ID never saw your face.
+
+77
+00:01:23,716 --> 00:01:24,570
+It measured it.
+
+78
+00:01:24,570 --> 00:01:25,909
+Follow me, and send
+
+79
+00:01:25,909 --> 00:01:26,509
+this to the friend
+
+80
+00:01:26,509 --> 00:01:27,669
+with a twin.

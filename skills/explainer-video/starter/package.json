@@ -19,7 +19,8 @@
     "still": "node tools/still.mjs",
     "make": "node tools/make.mjs",
     "typecheck": "tsc --noEmit -p .",
-    "hours": "node tools/hours.mjs"
+    "hours": "node tools/hours.mjs",
+    "film": "node tools/film.mjs"
   },
   "dependencies": {
     "@remotion/cli": "4.0.547",

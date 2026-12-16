@@ -20,7 +20,7 @@ export function parseAspects(flag) {
 	});
 }
 
-/** file-name suffix for an aspect: '' for the design aspect, '.16x9' otherwise */
+/** file-name suffix for an aspect: '' when none was asked for (the design aspect), '.9x16' / '.16x9'… when one was */
 export const suffix = (id) => (id ? `.${tagOf(id)}` : '');
 
 /** The preset closest to a width × height. */

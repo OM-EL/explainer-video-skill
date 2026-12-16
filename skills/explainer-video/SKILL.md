@@ -33,7 +33,7 @@ starter project. The numbers behind every rule are in `references/`, with how st
 | `references/channel-operations.md` | running a channel day after day: the daily loop, preflight, parallel builders, the failure table, the queue, working with the owner |
 | `templates/LEARNINGS.md` | the learning ledger for a new channel |
 | `templates/IDEAS.md` | the idea backlog: columns, statuses, conditions, picking by constraint |
-| `starter/` | a working Remotion project: engine, 30+ kit components, tools (voice, align, stills, render, review, cover), an example video |
+| `starter/` | a working Remotion project: engine, 30+ kit components, tools (voice, align, stills, render, review, cover, film), two example videos (27.6 s and 87.7 s) and a product film |
 
 ## Set up a new workspace (once)
 1. Copy `starter/` into the new project folder (everything in it; skip `node_modules` if present).

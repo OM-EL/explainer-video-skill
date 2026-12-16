@@ -78,9 +78,21 @@ npm run cover -- <slug>        cover.jpg (--aspect 16:9 → cover.16x9.jpg, a Yo
 npm run make -- <slug>         script → voice → align → render → review in one go
 npm run hours -- 98 --hourly 16.075 --wage-label "…"   a price in work time + the derived-math block for facts.md
 python3 -I perf/tools/pubstats.py perf/snapshots/public/<date>.json --channel @handle   public numbers when Studio is signed out
+npm run film -- --out ../../../docs/film.mp4 --gif --stills   the repo's product film (16:9, 60 fps) + README GIF + stills
 npm run studio                 Remotion Studio (scrub the timeline, toggle safe zones)
 npm run typecheck              must pass before any render
 ```
 
-Example to copy from: `reels/microwave-inside/` (27.6 s, belief-then-overturn hook, picture-first
-beat at 3–6 s, practical payoff, one-word A-or-B question that loops into frame 0; review PASS).
+Examples to copy from:
+- `reels/microwave-inside/` (27.6 s, one new picture every 0.8 s, review PASS at 9:16 and 16:9): belief-then-overturn
+  hook, a lit oven seen through its door, a thermal camera on the cut bowl, lit 3D water molecules, hot spots seen from
+  above, and a one-word A-or-B question that loops into frame 0.
+- `reels/face-id/` (87.7 s, one every 0.8 s): the long form. Clash hook, "Imagine…" scene, mechanism with real parts
+  (a 3D point-cloud face, the TrueDepth module, infrared dots), the numbers, a callback that flips the hook.
+
+The product film (`src/film/`, composition `film`) shows the pipeline with one reel's real files:
+facts.md, script.md, words.json, voice.mp3, reel.tsx and review/report.md, with the reel itself playing
+live inside it. Nothing in it is typed in: `npm run film` re-reads those files into
+`src/film/film.data.json` (and redoes the draft + review when they are older than the reel), so run it
+again after a reel changes. `--hero <slug>` picks the reel it follows, `--reels a,b` the reels on the
+"any subject" fan, `--fresh` forces the draft + review.

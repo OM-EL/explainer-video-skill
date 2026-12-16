@@ -21,7 +21,9 @@ const Measurer: React.FC<{texts: string[]; weights: number[]; family: string; si
 	const ref = useRef<HTMLDivElement>(null);
 	useLayoutEffect(() => {
 		const m = new Map<string, number>();
-		ref.current?.querySelectorAll<HTMLElement>('[data-k]').forEach((n) => m.set(n.dataset.k!, n.getBoundingClientRect().width));
+		// the layout width, not getBoundingClientRect: a reel drawn scaled or tilted inside another composition
+		// (the product film) must still measure its words in its own pixels
+		ref.current?.querySelectorAll<HTMLElement>('[data-k]').forEach((n) => m.set(n.dataset.k!, parseFloat(getComputedStyle(n).width) || n.offsetWidth));
 		onDone(m);
 	}, []); // eslint-disable-line react-hooks/exhaustive-deps
 	return (

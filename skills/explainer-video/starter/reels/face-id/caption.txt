@@ -1,0 +1,9 @@
+How does Face ID know it's you in the dark?
+
+It never takes a photo of you. It fires thousands of invisible infrared dots, reads how they bend around your face, builds a depth map and compares it — inside the Secure Enclave — with the one saved when you set it up. That's why a photo can't unlock it.
+
+Less than 1 in 1,000,000 strangers would get in (Touch ID: 1 in 50,000) — but the odds are higher for twins.
+
+Sources: Apple Platform Security · Apple Support "About Face ID advanced technology" · NASA (infrared) · Wikipedia (structured light)
+
+#faceid #iphone #howthingswork #tech

@@ -154,4 +154,9 @@ recognisable when 99 % of viewers are new.
 - [ ] Every number on screen is computed and lands on its spoken word.
 - [ ] Simplifications are labelled. Text ≥ 22 px (≥ 30 px if it matters).
 - [ ] Light/dark switches only at chapter boundaries.
+- [ ] Glow only on the invisible thing (heat, signal, light); never on text, never as decoration.
+- [ ] None of the defaults: teal/purple gradients, neon outlines, lens flares, bounce easing, typewriter text.
+- [ ] Freeze-frame test: pause on any frame with the caption hidden. The picture alone still says what the
+      sentence says.
+- [ ] The camera moves into one picture (push in, pan across, cut open) more often than it cuts to a new one.
 - [ ] The last seconds still move, and the last frame hands back to frame 0.
