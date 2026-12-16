@@ -9,7 +9,7 @@
 //   --elements <file>    building blocks to cut as loops (default <out>/elements.json)
 //   --gallery <file>     finished videos made elsewhere with the same method (default <out>/gallery.json)
 //   --gallery-src <dir>  where those videos are: <dir>/<id>.mp4. Without it, the copies already in <out>/media are kept
-//   --film <mp4>         the product film to show (its own file is played; only a poster is made)
+//   --film <mp4>         the product film (npm run film -- --fps 30): web-encoded, with its chapters from <mp4>.json
 //   --film-poster 9      the second the film's poster is taken from
 //   --force              re-encode every media file (otherwise only missing or older ones)
 //
@@ -162,9 +162,9 @@ for (const [i, slug] of list.entries()) {
 		lines: c.lines,
 		review: checks(slug),
 		files,
+		transcript: t.words,
 		...(slug === hero
 			? {
-					transcript: t.words,
 					question: question(read(path.join(REELS, slug, 'research.md'))),
 					script: script(read(path.join(REELS, slug, 'script.md'))).slice(0, 3),
 					sceneList: c.scenes.slice(0, 6),
@@ -195,8 +195,8 @@ for (const g of readJSON(galFile, {videos: []}).videos ?? []) {
 		warn(`gallery "${g.id}": not in --gallery-src and no encoded copy in ${path.relative(process.cwd(), media)}, skipped`);
 		continue;
 	}
-	const {id, subject, title, scenes, views = null, watched = null, views_on = null} = g;
-	gallery.push({id, subject, title, scenes, views, watched, views_on, seconds: +ffprobeDuration(dst).toFixed(1), video: rel(dst), poster: rel(pst), mb: mb(dst)});
+	const {id, subject, title, scenes, views = null, watched = null, views_on = null, posted = null} = g;
+	gallery.push({id, subject, title, scenes, views, watched, views_on, posted, seconds: +ffprobeDuration(dst).toFixed(1), video: rel(dst), poster: rel(pst), mb: mb(dst)});
 }
 if (gallery.length) ok(`gallery: ${gallery.length} videos, ${gallery.reduce((n, g) => n + g.mb, 0).toFixed(1)} MB`);
 
@@ -238,14 +238,25 @@ for (const e of readJSON(elFile, [])) {
 	elements.push({id: e.id, name: e.name, what: e.what, code: e.code ?? null, kind: e.video ? '3d' : 'starter', from, video: rel(dst), poster: rel(pst)});
 }
 
-// ---------------------------------------------------------------- the product film (npm run film), played as it is
+// ---------------------------------------------------------------- the product film (npm run film), with its chapters
+// --film <mp4>: encoded at 1920x1080 (the film's interface text stays sharp) into <out>/media/film.mp4; the beats come from the film's own <film>.json.
+// Without --film, a film already in media/ is kept.
 let film = null;
-if (flags.film) {
-	const f = path.resolve(String(flags.film));
-	if (!fs.existsSync(f)) die(`--film ${flags.film}: not found (npm run film -- --out ${flags.film})`);
-	const at = parseFloat(flags['film-poster'] ?? '9');
-	poster(f, path.join(media, 'film.jpg'), at, 1280, 720);
-	film = {video: rel(f), poster: rel(path.join(media, 'film.jpg')), seconds: +ffprobeDuration(f).toFixed(1), mb: +(fs.statSync(f).size / 1e6).toFixed(1)};
+{
+	const dst = path.join(media, 'film.mp4');
+	const pst = path.join(media, 'film.jpg');
+	const side = path.join(media, 'film.json');
+	if (flags.film) {
+		const f = path.resolve(String(flags.film));
+		if (!fs.existsSync(f)) die(`--film ${flags.film}: not found (npm run film -- --out ${flags.film})`);
+		encode(f, dst, 1920, 1080, {crf: 26});
+		poster(f, pst, parseFloat(flags['film-poster'] ?? '9'), 1920, 1080);
+		const beats = readJSON(f.replace(/\.mp4$/, '.json'), null)?.beats ?? null;
+		fs.writeFileSync(side, JSON.stringify({beats}) + '\n');
+	}
+	if (fs.existsSync(dst) && fs.existsSync(pst)) {
+		film = {video: rel(dst), poster: rel(pst), seconds: +ffprobeDuration(dst).toFixed(1), mb: mb(dst), beats: readJSON(side, {}).beats ?? null};
+	}
 }
 
 // ---------------------------------------------------------------- write

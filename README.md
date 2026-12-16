@@ -5,8 +5,9 @@ writes the script to be said, voices it, then draws every scene as code on the w
 own frames, and renders for Shorts, Reels and TikTok (9:16) or for feeds, YouTube and the web (4:5, 1:1, 16:9).
 Nothing is filmed. It ships with a working Remotion starter, so the whole studio can be rebuilt in any workspace.
 
-**[See it on the project page](https://om-el.github.io/explainer-video-skill/)**: eight 3D Shorts, the examples
-playing with their timed scripts, the building blocks and the install line.
+**[See it on the project page](https://om-el.github.io/explainer-video-skill/)**: a one-minute film of how a video
+is made, the views of the 3D Shorts below, one reel playing beside its timed script, the building blocks and the
+install line.
 
 [![How Face ID knows it's you in the dark: a point-cloud face, infrared dots, a depth map](docs/example-face-id.gif)](https://om-el.github.io/explainer-video-skill/)
 
@@ -19,12 +20,12 @@ The example ships in the starter as a complete project: research, sources, scrip
 scene as code. Render it, change a word, and render again.
 
 ## The same method in 3D
-[![Eight 3D data Shorts: a phone's circuit board, thirteen years of desks, cables on a globe, 500,000 school buses, a shower of gold light, ranked podiums, a snowy town, the Earth wrapped in water mains](site/media/wall.jpg)](https://om-el.github.io/explainer-video-skill/#gallery)
+[![Eight 3D data Shorts: a phone's circuit board, thirteen years of desks, cables on a globe, 500,000 school buses, a shower of gold light, ranked podiums, a snowy town, the Earth wrapped in water mains](site/media/wall.jpg)](https://om-el.github.io/explainer-video-skill/#shorts)
 
 A daily data-Shorts channel made its videos with the skill's lit-3D variant: the same script, voice and word
 timings, with every scene a lit 3D set (React Three Fiber through `@remotion/three`; the settings that held are in
 `references/animation-engine.md`). The four most watched had 9,153 to 13,700 views within a week of posting, and
-viewers watched 82–95 % of each on average. ▶ [Watch them with sound](https://om-el.github.io/explainer-video-skill/#gallery).
+viewers watched 82–95 % of each on average. ▶ [Watch them with sound](https://om-el.github.io/explainer-video-skill/#shorts).
 
 ## Every aspect from the same code
 ```
@@ -41,6 +42,8 @@ left and the words in a column on the right. A scene can name the region to keep
 layout for one aspect (`variants`, `useAspect()`).
 
 ## How it is made
+[![How a video is made: the subject, the sources read, the script, every word timed, the scenes as code, every frame shape, the review, any subject](docs/how-it-is-made.gif)](https://om-el.github.io/explainer-video-skill/#film)
+
 1. **Subject.** A question people have already felt. Hooks that name two clashing things the viewer has lived.
 2. **Research.** `facts.md`: every claim with its exact quote and link. The script may only use what is there.
 3. **Script.** Written to be said: five hooks scored, one idea per sentence, the key word last. One word per line

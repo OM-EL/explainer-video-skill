@@ -11,7 +11,11 @@
 //   --gif              also a README loop: <out>.gif, 960 px, 12 fps, the strongest beats
 //   --stills           also full-size JPGs of the best beats: <out>-<beat>.jpg
 //   --data             only refresh src/film/film.data.json (what Studio shows), no render
+//   --clips a.mp4,b.mp4 --clip-subjects "A,B"   finished videos made elsewhere that join the "Any subject" fan
+//                      (copied to public/film-clips/, which is not committed)
 //   --max-mb 25        re-encode in two passes if the MP4 is bigger
+//   --fps 30           frame rate (default 60; 30 for a web page)
+// Next to the MP4 it writes <out>.json: the beats' start and end seconds, for a player with chapters.
 //
 // What it reads (nothing is typed in): facts.md (sources, facts), research.md (the question), script.md, words.json
 // and voice.mp3 (through the reel itself), reel.tsx + scenes/ (the scene list, lines of code), review/report.md,
@@ -62,7 +66,23 @@ ok(`data: ${hero}: ${h.sources.length} sources, ${h.facts} facts, ${h.script.len
 if (flags.data) process.exit(0);
 
 // ---------------------------------------------------------------- render
-const props = {hero, reels: list.map((slug, i) => ({slug, ...(subjects[i] ? {subject: subjects[i]} : {})})), fps};
+const clips = [];
+if (flags.clips) {
+	const files = String(flags.clips).split(',').map((s) => s.trim()).filter(Boolean);
+	const names = flags['clip-subjects'] ? String(flags['clip-subjects']).split(',').map((s) => s.trim()) : [];
+	const dir = path.join(ROOT, 'public', 'film-clips');
+	fs.rmSync(dir, {recursive: true, force: true});
+	fs.mkdirSync(dir, {recursive: true});
+	files.forEach((f, i) => {
+		const src = path.resolve(f);
+		if (!fs.existsSync(src)) die(`--clips: ${f} not found`);
+		const [w, h] = run('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', src], {capture: true}).stdout.trim().split(',').map(Number);
+		fs.copyFileSync(src, path.join(dir, `clip-${i}.mp4`));
+		clips.push({slug: `clip-${i}`, subject: names[i] ?? path.basename(f, '.mp4'), video: `film-clips/clip-${i}.mp4`, w, h});
+	});
+	ok(`clips: ${clips.map((c) => c.subject).join(', ')}`);
+}
+const props = {hero, reels: [...list.map((slug, i) => ({slug, ...(subjects[i] ? {subject: subjects[i]} : {})})), ...clips], fps};
 fs.mkdirSync(path.dirname(out), {recursive: true});
 const {comp, seconds} = await render('film', out, props, {scale, crf: draft ? 23 : 18, concurrency: flags.concurrency ? parseInt(flags.concurrency, 10) : undefined});
 {
@@ -87,6 +107,8 @@ if (maxMB > 0 && fs.statSync(out).size / 1e6 > maxMB) {
 const probe = run('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height,r_frame_rate', '-of', 'csv=p=0', out], {capture: true}).stdout.trim();
 ok(`${rel(out)}  ${ffprobeDuration(out).toFixed(1)} s  ${probe}  ${(fs.statSync(out).size / 1e6).toFixed(1)} MB  rendered in ${(seconds / 60).toFixed(1)} min`);
 const plan = comp.props.plan;
+// the chapters beside the film (<out>.json), for a player that jumps between beats (tools/site.mjs reads it)
+fs.writeFileSync(out.replace(/\.mp4$/, '.json'), JSON.stringify({seconds: +ffprobeDuration(out).toFixed(2), hero, beats: plan.beats}, null, 1) + '\n');
 
 // ---------------------------------------------------------------- the README loop: the strongest beats, cut on dark frames
 if (flags.gif) {

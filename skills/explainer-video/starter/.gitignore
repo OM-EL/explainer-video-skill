@@ -17,3 +17,4 @@ reels/*/capture/page-*.html
 context/refs/
 src/reels.only-*.generated.ts
 reels/*/cover*.jpg
+public/film-clips/

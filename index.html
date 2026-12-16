@@ -15,115 +15,130 @@
 	<link rel="stylesheet" href="site/site.css">
 </head>
 <body>
-	<a class="skip" href="#gallery">Skip to the examples</a>
+	<a class="skip" href="#film">Skip to the film</a>
 	<header class="top">
 		<a class="mark" href="#">explainer-video</a>
 		<nav aria-label="Sections">
-			<a href="#gallery">3D Shorts</a>
-			<a href="#examples">Examples</a>
-			<a href="#film">The film</a>
-			<a href="#how">How it works</a>
+			<a href="#views">Results</a>
+			<a href="#shorts">3D Shorts</a>
+			<a href="#reel">One reel</a>
 			<a href="#blocks">Building blocks</a>
-			<a href="#install">Install</a>
+			<a href="#faq">Questions</a>
 			<a href="https://github.com/OM-EL/explainer-video-skill">GitHub</a>
 		</nav>
 	</header>
 
 	<main>
 		<section class="hero" aria-labelledby="hero-title">
-			<div>
-				<h1 id="hero-title">One sentence in, a finished explainer out.</h1>
-				<p class="lede">A skill for <strong>Claude Code</strong>. It researches the subject, checks every fact, writes and voices the script, then draws each scene in code so the picture changes on the word that names it.</p>
-				<div class="actions">
-					<button class="btn btn--main" id="hero-sound" type="button">
-						<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2.5v11l10-5.5z" fill="currentColor"/></svg>
-						<span>Play with sound</span>
-					</button>
-					<a class="btn" href="#install">Install the skill</a>
-				</div>
-				<div class="script" id="hero-script" aria-label="The script, timed to the voice. Select a line to jump there."></div>
-				<p class="script-meta" id="hero-meta" aria-live="off"></p>
+			<h1 id="hero-title">One sentence in.<br>A finished explainer out.</h1>
+			<p class="lede">A skill for Claude Code. It researches the subject, writes and voices the script, then draws every scene in code on the word that names it. Nothing filmed.</p>
+			<div class="actions">
+				<a class="btn btn--main" href="#install">Install the skill</a>
+				<a class="btn" href="https://github.com/OM-EL/explainer-video-skill">Source on GitHub</a>
 			</div>
-			<figure class="reel">
-				<video id="hero-video" muted playsinline loop preload="auto" aria-label="Example reel"></video>
-				<figcaption id="hero-caption"></figcaption>
-			</figure>
-		</section>
 
-		<section class="section" id="gallery" aria-labelledby="gallery-title">
-			<h2 id="gallery-title">Eight Shorts, built in 3D</h2>
-			<p class="intro">A daily Shorts channel about money made its videos with this skill's lit-3D variant. The script, the voice and the word times work the same way. Each scene is a lit 3D set, built with React Three Fiber through <code>@remotion/three</code>, that moves on the words. These eight were rendered again from their project files.<span id="gallery-top"></span></p>
-			<ol class="wall" id="wall"></ol>
-			<p class="wall-note" id="wall-note"></p>
-		</section>
-
-		<section class="section" id="examples" aria-labelledby="examples-title">
-			<h2 id="examples-title">Made with it</h2>
-			<p class="intro" id="examples-intro">Every video here was made with this skill: researched, voiced, drawn in code and passed by the review. Change the frame while one plays. The same scenes render at 9:16, 4:5, 1:1 and 16:9, and the voice keeps its place.</p>
-			<div class="viewer">
-				<ol class="picks" id="picks" role="tablist" aria-label="Examples"></ol>
-				<div class="stage">
-					<div class="screen" id="screen">
-						<div class="frame" id="frame"><video id="ex-video" controls playsinline preload="metadata"></video></div>
+			<div class="player" id="film">
+				<ol class="chapters" id="chapters" aria-label="Chapters of the film"></ol>
+				<figure class="screen">
+					<video id="film-video" muted playsinline preload="auto" aria-label="How a video is made, start to finish"></video>
+					<div class="screen-bar">
+						<button class="chip" id="film-sound" type="button" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h2.5L8 3v10L4.5 10H2z" fill="currentColor"/><path d="M10.5 5.5a3.5 3.5 0 0 1 0 5M12.3 3.6a6 6 0 0 1 0 8.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><span>Watch with sound</span></button>
+						<span class="clock" id="film-clock">0:00</span>
 					</div>
-					<div class="side">
-						<div>
-							<div class="shapes" id="shapes" role="group" aria-label="Frame shape"></div>
-							<p class="shapes-note" id="shapes-note"></p>
-						</div>
-						<dl class="stats" id="stats"></dl>
-						<details class="checks" id="checks"><summary>What the review checked</summary><ul></ul></details>
-					</div>
-				</div>
+				</figure>
+				<p class="agents">Runs in Claude Code. The starter project also opens in Codex and Cursor.</p>
 			</div>
 		</section>
 
-		<section class="section film" id="film" aria-labelledby="film-title">
-			<h2 id="film-title">How one is made</h2>
-			<p class="intro" id="film-intro">The film follows one reel through its own files: the sources, the script, the voice and its word times, the scene code and the review. None of it is typed in. It is read from the reel's folder, and the reel plays live inside it.</p>
-			<video id="film-video" controls playsinline preload="none"></video>
+		<section class="band" id="views" aria-labelledby="views-title">
+			<h2 class="statement" id="views-title"></h2>
+			<p class="sub" id="views-sub"></p>
+			<div class="results">
+				<div class="chart" id="chart">
+					<div class="chart-head"><span id="chart-title"></span><span>Views per Short</span></div>
+					<ol class="rows" id="rows"></ol>
+					<div class="axis" id="axis" aria-hidden="true"></div>
+				</div>
+				<figure class="phone" id="phone">
+					<div class="phone-media">
+						<video id="phone-video" muted playsinline loop preload="metadata"></video>
+						<button class="chip chip--float" id="phone-sound" type="button" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h2.5L8 3v10L4.5 10H2z" fill="currentColor"/><path d="M10.5 5.5a3.5 3.5 0 0 1 0 5M12.3 3.6a6 6 0 0 1 0 8.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><span>Sound</span></button>
+					</div>
+					<figcaption id="phone-caption"></figcaption>
+				</figure>
+			</div>
 		</section>
 
-		<section class="section" id="how" aria-labelledby="how-title">
-			<h2 id="how-title">From a sentence to a video</h2>
-			<p class="intro">Seven steps, each one leaving a file you can open and change. Change a word in the script, voice it again, and every picture moves with it.</p>
-			<ol class="steps" id="steps"></ol>
+		<section class="band" id="shorts" aria-labelledby="shorts-title">
+			<h2 class="statement" id="shorts-title"></h2>
+			<p class="sub">A daily data-Shorts channel made these with the skill's lit-3D variant: each scene a lit 3D set (React Three Fiber through <code>@remotion/three</code>) that moves on the words of the voice. Rendered again from their project files.</p>
+			<div class="strip" id="strip">
+				<ol class="strip-track" id="strip-track"></ol>
+			</div>
+			<button class="chip chip--center" id="strip-pause" type="button" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3h2v10H5zM9 3h2v10H9z" fill="currentColor"/></svg><span>Pause</span></button>
 		</section>
 
-		<section class="section" id="blocks" aria-labelledby="blocks-title">
-			<h2 id="blocks-title">Building blocks</h2>
-			<p class="intro">Cut straight from the examples. The flat ones are React components in the starter project, keyed to the words of the voice and yours to reuse. The 3D ones come from the Shorts above and follow the lit-3D method in <code>references/animation-engine.md</code>.</p>
+		<section class="band" id="reel" aria-labelledby="reel-title">
+			<h2 class="statement" id="reel-title">Every word on the voice's clock.</h2>
+			<p class="sub" id="reel-sub"></p>
+			<div class="desk">
+				<div class="desk-reel">
+					<div class="screen9" id="screen"><div class="frame" id="frame"><video id="ex-video" muted playsinline loop preload="metadata"></video></div></div>
+					<div class="shapes" id="shapes" role="group" aria-label="Frame shape"></div>
+				</div>
+				<div class="desk-side">
+					<dl class="counts" id="counts"></dl>
+					<div class="script" id="script" aria-label="The script, timed to the voice. Select a line to jump there."></div>
+					<p class="script-meta" id="script-meta"></p>
+					<div class="desk-actions">
+						<button class="chip" id="reel-sound" type="button" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h2.5L8 3v10L4.5 10H2z" fill="currentColor"/><path d="M10.5 5.5a3.5 3.5 0 0 1 0 5M12.3 3.6a6 6 0 0 1 0 8.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><span>Play with sound</span></button>
+					</div>
+					<details class="checks" id="checks"><summary>What the review checked</summary><ul></ul></details>
+				</div>
+			</div>
+		</section>
+
+		<section class="band" id="blocks" aria-labelledby="blocks-title">
+			<h2 class="statement" id="blocks-title">Building blocks.</h2>
+			<p class="sub">Cut from the videos above. The flat ones are React components in the starter, keyed to the words and yours to reuse. The 3D ones follow the lit-3D method in <code>references/animation-engine.md</code>.</p>
 			<div class="blocks" id="block-grid"></div>
 		</section>
 
-		<section class="section" id="install" aria-labelledby="install-title">
-			<h2 id="install-title">Install</h2>
-			<p class="intro">Add it to Claude Code, then ask for a video in plain words: "make a reel about how noise-cancelling headphones work".</p>
+		<section class="band" id="how" aria-labelledby="how-title">
+			<h2 class="statement" id="how-title">Seven steps. A file for each.</h2>
+			<p class="sub">Change a word in the script, voice it again, and every picture moves with it.</p>
+			<ol class="steps" id="steps"></ol>
+		</section>
+
+		<section class="band band--narrow" id="faq" aria-labelledby="faq-title">
+			<h2 class="statement" id="faq-title">Questions.</h2>
+			<div class="faq">
+				<details open><summary>What do I need?</summary><p>Claude Code, Node 18 or newer and ffmpeg. <code>npm run doctor -- --fix</code> checks the machine and installs the rest: whisper.cpp for the word times, a free local voice for drafts, and the render browser.</p></details>
+				<details><summary>Which voice does it use?</summary><p>The local voice (Kokoro) is free and good for drafts. For an acted voice, add an ElevenLabs, OpenAI or Fish key, or record the script yourself. Either way, every word is timed in <code>words.json</code>.</p></details>
+				<details><summary>Can it make 3D videos like the Shorts above?</summary><p>Yes. <code>references/animation-engine.md</code> describes the lit-3D variant: React Three Fiber through <code>@remotion/three</code>, with the lighting, camera and depth settings that held across about thirty Shorts. The starter ships the 2D kit; the 3D scenes are written for each video.</p></details>
+				<details><summary>Which sizes does it render?</summary><p>9:16 for Shorts, Reels and TikTok, plus 4:5, 1:1 and 16:9 from the same scenes. In 16:9 the picture sits on the left and the words in a column on the right.</p></details>
+				<details><summary>Does it post for me?</summary><p>No. Each video lands in its folder with the MP4, a cover and the post caption with its sources. The metrics tools then read how it did, so the next one can do better.</p></details>
+				<details><summary>What does it cost?</summary><p>Installing the skill costs nothing. Voice providers bill you for their voices. Remotion, which draws and renders the scenes, is free for individuals and companies of up to three people; larger teams need its company licence.</p></details>
+			</div>
+		</section>
+
+		<section class="band band--narrow" id="install" aria-labelledby="install-title">
+			<h2 class="statement" id="install-title">Install.</h2>
+			<p class="sub">Add it to Claude Code, then ask in plain words: "make a reel about how noise-cancelling headphones work".</p>
 			<div class="install">
-				<div>
-					<h3>As a Claude Code plugin</h3>
-					<div class="cmd">
-						<pre class="file" id="install-cmd">/plugin marketplace add OM-EL/explainer-video-skill
+				<div class="cmd">
+					<span class="cmd-name">As a Claude Code plugin</span>
+					<pre class="file" id="install-cmd">/plugin marketplace add OM-EL/explainer-video-skill
 /plugin install explainer-video@explainer-video-skill</pre>
-						<button class="copy" type="button" data-copy="install-cmd">Copy</button>
-					</div>
-					<p>Or copy <code>skills/explainer-video/</code> into a project's <code>.claude/skills/</code> folder.</p>
-					<h3 style="margin-top:28px">Start a video workspace</h3>
-					<div class="cmd">
-						<pre class="file" id="start-cmd">cp -r skills/explainer-video/starter my-videos
+					<button class="copy" type="button" data-copy="install-cmd">Copy</button>
+				</div>
+				<div class="cmd">
+					<span class="cmd-name">Start a video workspace</span>
+					<pre class="file" id="start-cmd">cp -r skills/explainer-video/starter my-videos
 cd my-videos &amp;&amp; npm install &amp;&amp; npm run doctor -- --fix</pre>
-						<button class="copy" type="button" data-copy="start-cmd">Copy</button>
-					</div>
+					<button class="copy" type="button" data-copy="start-cmd">Copy</button>
 				</div>
-				<div>
-					<h3>What it needs</h3>
-					<ul class="needs">
-						<li><b>Node 18+ and ffmpeg.</b> <code>npm run doctor -- --fix</code> checks the machine and installs what is missing, including the render browser.</li>
-						<li><b>whisper.cpp</b> times every word of the voice. The doctor sets it up.</li>
-						<li><b>A voice.</b> The bundled local voice (Kokoro) is for drafts. An acted voice needs an ElevenLabs, OpenAI or Fish key, or use your own recording.</li>
-						<li><b>Remotion</b> draws and renders the scenes. It is free for individuals and companies of up to three people; larger teams need its company licence.</li>
-					</ul>
-				</div>
+				<p class="install-note">Or copy <code>skills/explainer-video/</code> into a project's <code>.claude/skills/</code> folder.</p>
 			</div>
 		</section>
 	</main>

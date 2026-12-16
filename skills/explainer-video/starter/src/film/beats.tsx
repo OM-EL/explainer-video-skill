@@ -1,5 +1,5 @@
 import React, {useMemo} from 'react';
-import {useVideoConfig} from 'remotion';
+import {OffthreadVideo, staticFile, useVideoConfig} from 'remotion';
 import {getWaveformPortion, useAudioData} from '@remotion/media-utils';
 import {E, clamp01, mix, rand} from '../engine/motion';
 import type {ReelDef} from '../engine/Reel';
@@ -363,8 +363,8 @@ export const Review: React.FC<{hero: ReelDef; dur: number}> = ({hero, dur}) => {
 /* ================================================================== 9 "Any subject." → finished reels fan out; the end card */
 export const Subjects: React.FC<{reels: FilmReel[]; endAt: number}> = ({reels, endAt}) => {
 	const {t, p, fps} = useClock();
-	const real = reels.filter((r) => reelDef(r.slug));
-	// every real reel, plus one open slot for the next one (never a wall of empty cards)
+	const real = reels.filter((r) => r.video || reelDef(r.slug));
+	// every real reel (or finished clip), plus one open slot for the next one (never a wall of empty cards)
 	const n = Math.min(9, Math.max(3, real.length + 1));
 	// real reels from the centre outwards, open slots at the edges
 	const order = Array.from({length: n}, (_, i) => i).sort((a, b) => Math.abs(a - (n - 1) / 2) - Math.abs(b - (n - 1) / 2) || a - b);
@@ -387,8 +387,8 @@ export const Subjects: React.FC<{reels: FilmReel[]; endAt: number}> = ({reels, e
 					const y = 585 + R * (1 - Math.cos(th));
 					const q = p(1.5 + Math.abs(c) * 0.14, 0.8, E.out); // once the headline has risen
 					if (q <= 0) return null;
-					const def = r ? reelDef(r.slug) : undefined;
-					const h = def ? (W * reelSize(def).h) / reelSize(def).w : (W * 16) / 9;
+					const def = r && !r.video ? reelDef(r.slug) : undefined;
+					const h = def ? (W * reelSize(def).h) / reelSize(def).w : r?.video ? (W * (r.h ?? 16)) / (r.w ?? 9) : (W * 16) / 9;
 					const loop = def ? totalFrames(def.timeline, fps) : 1;
 					const frame = def ? (Math.round(1.2 * fps) + Math.max(0, Math.round((t - 1.5) * fps))) % loop : 0;
 					return (
@@ -405,6 +405,10 @@ export const Subjects: React.FC<{reels: FilmReel[]; endAt: number}> = ({reels, e
 							{def ? (
 								<div style={{borderRadius: 22, overflow: 'hidden', boxShadow: '0 40px 90px rgba(0,0,0,0.6)', border: `1px solid ${C.edge}`}}>
 									<ReelView slug={def.slug} frame={frame} width={W} />
+								</div>
+							) : r?.video ? (
+								<div style={{width: W, height: h, borderRadius: 22, overflow: 'hidden', boxShadow: '0 40px 90px rgba(0,0,0,0.6)', border: `1px solid ${C.edge}`, background: C.bg}}>
+									<OffthreadVideo src={staticFile(r.video)} muted startFrom={Math.round(1.2 * fps)} style={{width: W, height: h, objectFit: 'cover'}} />
 								</div>
 							) : (
 								<div style={{width: W, height: h, borderRadius: 22, border: '2px dashed rgba(242,241,238,0.16)', background: 'rgba(255,255,255,0.025)', display: 'flex', alignItems: 'center', justifyContent: 'center', boxSizing: 'border-box'}}>

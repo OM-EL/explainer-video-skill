@@ -1,5 +1,5 @@
 {
-  "note": "Finished Shorts from a daily data channel built with the lit-3D variant (references/animation-engine.md). Their projects live outside this repo; tools/site.mjs --gallery-src <dir> re-encodes <dir>/<id>.mp4, otherwise the media already in site/media is kept. views: public YouTube Shorts counts, read on the date in views_on.",
+  "note": "Finished Shorts from a daily data channel built with the lit-3D variant (references/animation-engine.md). Their projects live outside this repo; tools/site.mjs --gallery-src <dir> re-encodes <dir>/<id>.mp4, otherwise the media already in site/media is kept. views: public YouTube Shorts counts, read on the date in views_on; posted: the day it was published.",
   "videos": [
     {
       "id": "phone-gold",
@@ -9,7 +9,8 @@
       "views": 9153,
       "watched": 89.8,
       "views_on": "2026-12-05",
-      "poster": 10.8
+      "poster": 10.8,
+      "posted": "2026-12-03"
     },
     {
       "id": "school-cost",
@@ -19,7 +20,8 @@
       "views": 13700,
       "watched": 86.4,
       "views_on": "2026-12-05",
-      "poster": 17.2
+      "poster": 17.2,
+      "posted": "2026-11-30"
     },
     {
       "id": "undersea-cables",
@@ -36,7 +38,8 @@
       "views": 9865,
       "watched": 81.6,
       "views_on": "2026-12-05",
-      "poster": 26.4
+      "poster": 26.4,
+      "posted": "2026-12-03"
     },
     {
       "id": "ai-water",
@@ -46,7 +49,8 @@
       "views": 12074,
       "watched": 94.6,
       "views_on": "2026-12-05",
-      "poster": 14.6
+      "poster": 14.6,
+      "posted": "2026-11-29"
     },
     {
       "id": "sport-cost-ranked",
@@ -63,7 +67,8 @@
       "scenes": "A plow on a snowy street, then the whole town from above as the bill for a winter adds up.",
       "views": 1947,
       "views_on": "2026-12-10",
-      "poster": 12.6
+      "poster": 12.6,
+      "posted": "2026-12-05"
     },
     {
       "id": "tap-water-cost",
@@ -72,7 +77,8 @@
       "scenes": "A glass under the tap, a bottle that costs a hundred times more, then the pipes laid end to end round the Earth.",
       "views": 1101,
       "views_on": "2026-12-10",
-      "poster": 20.6
+      "poster": 20.6,
+      "posted": "2026-12-05"
     }
   ]
 }

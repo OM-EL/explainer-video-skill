@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16T13:30",
+ "generated": "2026-12-16T14:58",
  "skill": {
   "name": "explainer-video",
   "description": "Make short narrated explainer videos (YouTube Shorts, Instagram Reels, TikTok; 25–120 s, 9:16, also rendered at 4:5, 1:1 or 16:9 for feeds, YouTube long-form and the web) that hold attention, from subject to posted video to performance analysis. Covers choosing a subject and angle, fact-checked research, hooks and the first 8 seconds, scripts written to be said, an acted voice with word timings, a motion-design system where every picture lands on the word that names it, animating scenes as code (Remotion + React, starter project included), automated review, publishing rules, and the metrics loop that turns each video into an experiment. Use for \"make a reel/short/TikTok about X\", \"explain X in a video\", \"write hooks/a script for a short\", \"animate this explanation\", \"why did this short flop / how is it performing\", or to set up a faceless explainer channel.",
@@ -7,296 +7,6 @@
   "repo": "explainer-video-skill"
  },
  "reels": {
-  "microwave-inside": {
-   "question": "Why is the middle of my leftovers still cold when the edges are scalding?",
-   "sources": [
-    {
-     "domain": "fda.gov",
-     "title": "Microwave Ovens",
-     "org": "US FDA",
-     "fact": "F1",
-     "claim": "Microwaves don't cook food from the inside out. In thick food, microwaves cook the outer layers and the inside cooks from heat that moves in from those hot outer layers."
-    },
-    {
-     "domain": "fsis.usda.gov",
-     "title": "Cooking with Microwave Ovens",
-     "org": "USDA FSIS",
-     "fact": "F1",
-     "claim": "Microwaves don't cook food from the inside out. In thick food, microwaves cook the outer layers and the inside cooks from heat that moves in from those hot outer layers."
-    },
-    {
-     "domain": "canr.msu.edu",
-     "title": "Keep microwave cooking safe",
-     "org": "Michigan State University Extension",
-     "fact": "F2",
-     "claim": "Microwaves get about 1 to 1½ inches (2.5–3.8 cm) into food. In thicker food they never reach the middle, so the middle cooks from heat conducted in from the outside."
-    },
-    {
-     "domain": "pmc.ncbi.nlm.nih.gov",
-     "title": "Unlocking Potentials of Microwaves for Food Safety and Quality",
-     "org": "Juming Tang",
-     "fact": "F3",
-     "claim": "It isn't a wall at one inch. The power fades as it goes in: in typical foods it drops to about a third every centimetre or so, so after an inch only a few percent is left."
-    },
-    {
-     "domain": "sfu.ca",
-     "title": "Physics of the microwave oven",
-     "org": "M. Vollmer",
-     "fact": "F4",
-     "claim": "The heat is made inside that outer layer, not painted on the surface. Say \"the outer layer\" or \"the outer inch\", never \"the surface\" or \"the skin\"."
-    },
-    {
-     "domain": "doi.org",
-     "title": "Microwave and Radio-Frequency Technologies in Agriculture",
-     "org": "G. Brodie",
-     "fact": "F4",
-     "claim": "The heat is made inside that outer layer, not painted on the surface. Say \"the outer layer\" or \"the outer inch\", never \"the surface\" or \"the skin\"."
-    },
-    {
-     "domain": "spark.iop.org",
-     "title": "Microwave marathon",
-     "org": "Institute of Physics",
-     "fact": "F7",
-     "claim": "The oven's field swings back and forth 2.45 billion times a second, and the water molecules in food are twisted back and forth as they try to follow it. Their lag behind the field turns the energy into heat. Say \"twisted back and forth\", not \"flip\"."
-    },
-    {
-     "domain": "vtechworks.lib.vt.edu",
-     "title": "Lesson 2: Using Your Microwave Oven",
-     "org": "J. Woodard",
-     "fact": "F8",
-     "claim": "That's why packages tell you to let food stand. Cooking finishes during standing time, as heat moves (conducts) from the hot outer layer to the cooler middle."
-    },
-    {
-     "domain": "doi.org",
-     "title": "Factors Affecting Microwave Heating of Foods and Microwave Induced Destruction of Foodborne Pathogens – A Review",
-     "org": "R. Heddleson & S. Doores",
-     "fact": "F8",
-     "claim": "That's why packages tell you to let food stand. Cooking finishes during standing time, as heat moves (conducts) from the hot outer layer to the cooler middle."
-    },
-    {
-     "domain": "sciencedirect.com",
-     "title": "Microwave food processing—A review",
-     "org": "S. Chandrasekaran",
-     "fact": "F9",
-     "claim": "Edges and corners of the food overheat while the middle stays coolest, because energy comes into an edge or corner from more than one side."
-    },
-    {
-     "domain": "doi.org",
-     "title": "The Influence of Load Geometry on Temperature Distribution During Microwave Heating",
-     "org": "G. Brodie",
-     "fact": "F9",
-     "claim": "Edges and corners of the food overheat while the middle stays coolest, because energy comes into an edge or corner from more than one side."
-    },
-    {
-     "domain": "trinitycounty.org",
-     "title": "Microwave Cooking",
-     "org": "University of Hawai'i at Mānoa",
-     "fact": "F10",
-     "claim": "The fix: arrange food in a ring with the centre empty and the thick parts towards the outside. This is university extension advice, not USDA FSIS. FSIS only says to arrange food evenly."
-    },
-    {
-     "domain": "wonders.physics.wisc.edu",
-     "title": "Measure the Speed of Light Using Your Microwave",
-     "org": "The Wonders of Physics",
-     "fact": "F12",
-     "claim": "Neighbouring hot spots are roughly 6 cm apart, half the 12 cm wavelength. Say \"roughly\" or \"about 6 cm\"."
-    },
-    {
-     "domain": "physics.umd.edu",
-     "title": "Finding the Speed of Light with Marshmallows – A Take-Home Lab",
-     "org": "R. H. Stauffer Jr.",
-     "fact": "F12",
-     "claim": "Neighbouring hot spots are roughly 6 cm apart, half the 12 cm wavelength. Say \"roughly\" or \"about 6 cm\"."
-    },
-    {
-     "domain": "ilg.physics.ucsb.edu",
-     "title": "Measuring the Speed of Light in a Microwave",
-     "org": "UC Santa Barbara Physics",
-     "fact": "F13",
-     "claim": "That's what the turntable is for: it carries the food in and out of the hot spots. It doesn't remove them, and food at the very centre of the turntable barely moves."
-    },
-    {
-     "domain": "physics.sydney.edu.au",
-     "title": "Speed of Light",
-     "org": "University of Sydney School of Physics",
-     "fact": "F14",
-     "claim": "Try it: take the turntable out, put a plate of chocolate, marshmallows or cheese on toast in for about 10–20 seconds, and the melted spots are about 6 cm apart. Double it and multiply by 2.45 GHz and you get roughly the speed of light."
-    },
-    {
-     "domain": "fsis.usda.gov",
-     "title": "Safe Minimum Internal Temperature Chart",
-     "org": "USDA FSIS",
-     "fact": "F17",
-     "claim": "USDA: reheat leftovers to 165 °F (74 °C), checked with a food thermometer after standing time."
-    },
-    {
-     "domain": "fsis.usda.gov",
-     "title": "Leftovers and Food Safety",
-     "org": "USDA FSIS",
-     "fact": "F17",
-     "claim": "USDA: reheat leftovers to 165 °F (74 °C), checked with a food thermometer after standing time."
-    },
-    {
-     "domain": "foodsafety.gov",
-     "title": "FoodSafety.gov",
-     "org": "",
-     "fact": "F17",
-     "claim": "USDA: reheat leftovers to 165 °F (74 °C), checked with a food thermometer after standing time."
-    },
-    {
-     "domain": "doi.org",
-     "title": "Mechanistic and Machine Learning Modeling of Microwave Heating Process in Domestic Ovens: A Review",
-     "org": "R. Yang & J. Chen",
-     "fact": "F19",
-     "claim": "So in a frozen meal, the parts that thaw first soak up more and more of the energy and get hot, while the frozen middle hardly heats. That gives hot edges and an icy centre. Its cause isn't the 1-inch limit: microwaves go deep into ice but barely heat it."
-    },
-    {
-     "domain": "doi.org",
-     "title": "Temperature Distribution of Microwave Heating – Spheres and Cylinders",
-     "org": "T. Ohlsson & P. O. Risman",
-     "fact": "F20",
-     "claim": "The exception (why the hook can't say \"never\"): small round foods, about 2–6 cm across, can heat most in the middle, because the waves bend towards the centre. It's why eggs explode."
-    }
-   ],
-   "facts": 22,
-   "script": [
-    "Your microwave cooks food from the inside out. It [doesn't].",
-    "Cut your leftovers [open]: hot [edges], cold [middle].",
-    "The waves only reach an inch or so [in].",
-    "There, they twist the water in your food back and forth, about two and a half billion times a [second]. That's the [heat].",
-    "The middle only warms when that heat seeps [inward].",
-    "That's what \"let it stand\" on the box is [for].",
-    "And your plate spins because the waves leave hot spots about six centimetres [apart].",
-    "Stir it or wait: which are [you]?"
-   ],
-   "review": {
-    "file": "microwave-inside.mp4",
-    "lines": [
-     {
-      "level": "info",
-      "check": "video",
-      "msg": "1080x1920 @ 60/1 fps, 27.56 s, audio: aac"
-     },
-     {
-      "level": "pass",
-      "check": "length",
-      "msg": "ends with the voice (+0.52 s)"
-     },
-     {
-      "level": "info",
-      "check": "aspect",
-      "msg": "9:16: stage x 0–1080, y 470–1490 of 1080x1920 (captions outside it are not counted as motion)"
-     },
-     {
-      "level": "pass",
-      "check": "held",
-      "msg": "no picture holds for more than 1.2 s while the voice talks"
-     },
-     {
-      "level": "pass",
-      "check": "empty",
-      "msg": "the stage is never empty"
-     },
-     {
-      "level": "pass",
-      "check": "cadence",
-      "msg": "33 visual events in 27 s — one every 0.8 s (posted reels: 0.9–2.2 s; the biggest 0.9–1.1 s)"
-     },
-     {
-      "level": "pass",
-      "check": "size",
-      "msg": "change median 8.6, p90 34.4 (posted reels: p90 7.6–27.6 — arrivals should be big, not thin outlines)"
-     },
-     {
-      "level": "pass",
-      "check": "frame 0",
-      "msg": "the first frame is full (contrast 74)"
-     },
-     {
-      "level": "pass",
-      "check": "brightness",
-      "msg": "frame 0 mean luma 107 (≥ 60; target ≥ 75)"
-     },
-     {
-      "level": "info",
-      "check": "hook",
-      "msg": "the first 3 s at 4 fps: review/hook-strip.png (is the hero big, bright and moving from frame 0? no number before ~3.5 s?)"
-     },
-     {
-      "level": "pass",
-      "check": "black",
-      "msg": "no black frames"
-     },
-     {
-      "level": "pass",
-      "check": "splices",
-      "msg": "10 voice cuts, every one in silence (no word is cut)"
-     },
-     {
-      "level": "pass",
-      "check": "loudness",
-      "msg": "-14.4 LUFS, true peak -1.6 dBTP"
-     },
-     {
-      "level": "pass",
-      "check": "captions",
-      "msg": "24 lines, 11 with a boxed word, none too long or too slow"
-     },
-     {
-      "level": "info",
-      "check": "sheets",
-      "msg": "2 contact sheet(s): review/sheet-1.png, review/sheet-2.png (index: review/sheets.md)"
-     }
-    ],
-    "verdict": "PASS"
-   },
-   "code": {
-    "files": 3,
-    "lines": 2525,
-    "scenes": [
-     {
-      "from": "0",
-      "component": "Hook",
-      "transition": null
-     },
-     {
-      "from": "'Cut'",
-      "component": "CutOpen",
-      "transition": "cut"
-     },
-     {
-      "from": "'The waves'",
-      "component": "Reach",
-      "transition": "cut"
-     },
-     {
-      "from": "'There'",
-      "component": "Twist",
-      "transition": "cut"
-     },
-     {
-      "from": "'The middle'",
-      "component": "Seep",
-      "transition": "blur"
-     },
-     {
-      "from": "\"That's what\"",
-      "component": "BoxScene",
-      "transition": "blur"
-     },
-     {
-      "from": "'And your plate'",
-      "component": "PlateScene",
-      "transition": "blur"
-     },
-     {
-      "from": "'Stir'",
-      "component": "Choice",
-      "transition": "blur"
-     }
-    ]
-   }
-  },
   "face-id": {
    "question": null,
    "sources": [
@@ -369,21 +79,20 @@
     "It even checks that you're paying attention. By default, it only unlocks if your eyes are [open] and looking at the screen.",
     "The chance that a random stranger unlocks your iPhone is less than 1 in [1,000,000]. With the old fingerprint sensor, it was 1 in [50,000].",
     "The odds of a mix-up are higher for [twins], for siblings who look like you, and for kids under [13]. And it keeps [learning] your face, so growing a beard won't lock you out.",
-    "So in the dark, Face ID never saw your face. It [measured] it.",
-    "Follow me, and send this to the friend with a [twin]."
+    "So in the dark, Face ID never saw your face. It [measured] it."
    ],
    "review": {
-    "file": "draft.mp4",
+    "file": "face-id.mp4",
     "lines": [
      {
       "level": "info",
       "check": "video",
-      "msg": "540x960 @ 30/1 fps, 87.70 s, audio: aac"
+      "msg": "1080x1920 @ 60/1 fps, 85.12 s, audio: aac"
      },
      {
       "level": "pass",
       "check": "length",
-      "msg": "ends with the voice (+0.53 s)"
+      "msg": "ends with the voice (+0.63 s)"
      },
      {
       "level": "info",
@@ -403,12 +112,12 @@
      {
       "level": "pass",
       "check": "cadence",
-      "msg": "106 visual events in 87 s — one every 0.8 s (posted reels: 0.9–2.2 s; the biggest 0.9–1.1 s)"
+      "msg": "99 visual events in 84 s — one every 0.9 s (posted reels: 0.9–2.2 s; the biggest 0.9–1.1 s)"
      },
      {
       "level": "pass",
       "check": "size",
-      "msg": "change median 1.6, p90 30.0 (posted reels: p90 7.6–27.6 — arrivals should be big, not thin outlines)"
+      "msg": "change median 1.7, p90 30.4 (posted reels: p90 7.6–27.6 — arrivals should be big, not thin outlines)"
      },
      {
       "level": "pass",
@@ -443,12 +152,12 @@
      {
       "level": "pass",
       "check": "loudness",
-      "msg": "-14.3 LUFS, true peak -1.7 dBTP"
+      "msg": "-14.6 LUFS, true peak -1.8 dBTP"
      },
      {
       "level": "pass",
       "check": "captions",
-      "msg": "80 lines, 25 with a boxed word, none too long or too slow"
+      "msg": "77 lines, 24 with a boxed word, none too long or too slow"
      },
      {
       "level": "info",
@@ -460,7 +169,7 @@
    },
    "code": {
     "files": 3,
-    "lines": 896,
+    "lines": 867,
     "scenes": [
      {
       "from": "'Every'",
@@ -545,11 +254,6 @@
      {
       "from": "'So in the dark'",
       "component": "Callback",
-      "transition": null
-     },
-     {
-      "from": "'Follow'",
-      "component": "CTA",
       "transition": null
      }
     ]

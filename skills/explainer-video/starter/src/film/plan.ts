@@ -21,7 +21,9 @@ export type Plan = {
 	stills: {name: string; at: number}[];
 };
 
-export type FilmReel = {slug: string; subject?: string};
+/** a registered reel, or a finished video file (made elsewhere) that joins the "Any subject" fan: `video` is a
+ * path under public/ (tools/film.mjs --clips copies the files there), w × h its frame size */
+export type FilmReel = {slug: string; subject?: string; video?: string; w?: number; h?: number};
 export type FilmProps = {reels: FilmReel[]; hero?: string; fps?: number; plan?: Plan};
 
 export type Source = {domain: string; title: string; org: string; fact: string; claim: string};
