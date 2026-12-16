@@ -7,6 +7,8 @@
 //   --hero <slug>        the reel at the top of the page, with its live transcript (default: the first)
 //   --subjects "A,B"     a short subject name per reel, in --reels order (default: the reel's title)
 //   --elements <file>    building blocks to cut as loops (default <out>/elements.json)
+//   --gallery <file>     finished videos made elsewhere with the same method (default <out>/gallery.json)
+//   --gallery-src <dir>  where those videos are: <dir>/<id>.mp4. Without it, the copies already in <out>/media are kept
 //   --film <mp4>         the product film to show (its own file is played; only a poster is made)
 //   --film-poster 9      the second the film's poster is taken from
 //   --force              re-encode every media file (otherwise only missing or older ones)
@@ -62,12 +64,14 @@ function renderFor(slug, id) {
 /** [x, y, w, h] → ffmpeg's crop=w:h:x:y */
 const cropF = ([x, y, w, h]) => `crop=${w}:${h}:${x}:${y}`;
 
-function encode(src, dst, w, h, {from, dur, crop, audio = true, crf = 28} = {}) {
+function encode(src, dst, w, h, {from, dur, crop, audio = true, fade = false, crf = 28} = {}) {
 	if (fresh(dst, src)) return;
 	const vf = [crop ? cropF(crop) : null, `scale=${w}:${h}:flags=lanczos`, 'fps=30'].filter(Boolean).join(',');
 	const pre = from != null ? ['-ss', from.toFixed(3)] : [];
 	const len = dur != null ? ['-t', dur.toFixed(3)] : [];
-	const a = audio ? ['-c:a', 'aac', '-b:a', '96k'] : ['-an'];
+	// a cut end gets a 40 ms audio fade, so a sound cut mid-way doesn't click
+	const af = audio && fade && dur != null ? ['-af', `afade=t=out:st=${(dur - 0.04).toFixed(3)}:d=0.04`] : [];
+	const a = audio ? [...af, '-c:a', 'aac', '-b:a', '96k'] : ['-an'];
 	run('ffmpeg', ['-v', 'error', '-y', ...pre, '-i', src, ...len, '-vf', vf, '-c:v', 'libx264', '-preset', 'slow', '-crf', String(crf), '-pix_fmt', 'yuv420p', ...a, '-movflags', '+faststart', dst]);
 }
 
@@ -170,22 +174,68 @@ for (const [i, slug] of list.entries()) {
 	ok(`${slug}: ${Object.keys(files).join(' ') || 'no renders'}  ${f.facts} facts, ${f.sources.length} sources, ${c.scenes.length} scenes`);
 }
 
+// ---------------------------------------------------------------- gallery: finished videos made elsewhere with the same method
+const galFile = path.resolve(String(flags.gallery ?? path.join(out, 'gallery.json')));
+const galDir = flags['gallery-src'] ? path.resolve(String(flags['gallery-src'])) : null;
+const gallerySource = (id) => {
+	const f = galDir ? path.join(galDir, `${id}.mp4`) : null;
+	return f && fs.existsSync(f) ? f : null;
+};
+const mb = (f) => +(fs.statSync(f).size / 1e6).toFixed(1);
+const gallery = [];
+for (const g of readJSON(galFile, {videos: []}).videos ?? []) {
+	const dst = path.join(media, `g-${g.id}.mp4`);
+	const pst = path.join(media, `g-${g.id}.jpg`);
+	const src = gallerySource(g.id);
+	if (src) {
+		const end = g.to ?? ffprobeDuration(src);
+		encode(src, dst, ...WEB['9:16'], {dur: g.to ?? null, fade: g.to != null});
+		poster(src, pst, Math.min(g.poster ?? 1, end - 0.1), ...WEB['9:16']);
+	} else if (!fs.existsSync(dst) || !fs.existsSync(pst)) {
+		warn(`gallery "${g.id}": not in --gallery-src and no encoded copy in ${path.relative(process.cwd(), media)}, skipped`);
+		continue;
+	}
+	const {id, subject, title, scenes, views = null, watched = null, views_on = null} = g;
+	gallery.push({id, subject, title, scenes, views, watched, views_on, seconds: +ffprobeDuration(dst).toFixed(1), video: rel(dst), poster: rel(pst), mb: mb(dst)});
+}
+if (gallery.length) ok(`gallery: ${gallery.length} videos, ${gallery.reduce((n, g) => n + g.mb, 0).toFixed(1)} MB`);
+
+// the link preview (og.jpg, 1200×630: four posters side by side) and the README's poster wall (wall.jpg, 4 across)
+function posterGrid(files, dst, {cols, w, h, gap}) {
+	const rows = Math.ceil(files.length / cols);
+	const ins = files.flatMap((f) => ['-i', f]);
+	const cells = files.map((_, i) => `[${i}:v]scale=${w}:${h}:force_original_aspect_ratio=increase:flags=lanczos,crop=${w}:${h}[c${i}]`);
+	const layout = files.map((_, i) => `${(i % cols) * (w + gap)}_${Math.floor(i / cols) * (h + gap)}`).join('|');
+	const fc = `${cells.join(';')};${files.map((_, i) => `[c${i}]`).join('')}xstack=inputs=${files.length}:layout=${layout}:fill=0x0a0c0e[o]`;
+	run('ffmpeg', ['-v', 'error', '-y', ...ins, '-filter_complex', fc, '-map', '[o]', '-frames:v', '1', '-q:v', '3', dst]);
+	return {w: cols * w + (cols - 1) * gap, h: rows * h + (rows - 1) * gap};
+}
+const posters = gallery.map((g) => path.join(pageDir, g.poster));
+if (posters.length >= 4) posterGrid(posters.slice(0, 4), path.join(media, 'og.jpg'), {cols: 4, w: 300, h: 630, gap: 0});
+if (posters.length >= 4) posterGrid(posters.slice(0, posters.length - (posters.length % 4)), path.join(media, 'wall.jpg'), {cols: 4, w: 270, h: 480, gap: 10});
+
 // ---------------------------------------------------------------- elements: silent square loops cut from the renders
+// "reel": a reel of this starter; "video": a gallery video. Without a source the encoded copy is kept.
 const elFile = path.resolve(String(flags.elements ?? path.join(out, 'elements.json')));
 const elements = [];
 for (const e of readJSON(elFile, [])) {
-	const src = renderFor(e.reel, e.aspect ?? '9:16');
-	if (!src) {
-		warn(`element "${e.name}": no render of ${e.reel} yet, skipped`);
+	const id = `el-${e.id}`;
+	const dst = path.join(media, `${id}.mp4`);
+	const pst = path.join(media, `${id}.jpg`);
+	const src = e.video ? gallerySource(e.video) : renderFor(e.reel, e.aspect ?? '9:16');
+	if (src) {
+		const {w} = size(src);
+		const s = w / 1080; // crops are written on the 1080-wide design canvas
+		const crop = (e.crop ?? [0, 420, 1080, 1080]).map((v) => Math.round(v * s));
+		const h = Math.round((480 * crop[3]) / crop[2]);
+		encode(src, dst, 480, h, {from: e.from, dur: e.to - e.from, crop, audio: false, crf: 30});
+		poster(src, pst, e.poster ?? e.from + (e.to - e.from) * 0.5, 480, h, crop);
+	} else if (!fs.existsSync(dst) || !fs.existsSync(pst)) {
+		warn(`element "${e.name}": no render of ${e.video ?? e.reel} yet, skipped`);
 		continue;
 	}
-	const {w} = size(src);
-	const s = w / 1080; // crops are written on the 1080-wide design canvas
-	const crop = (e.crop ?? [0, 420, 1080, 1080]).map((v) => Math.round(v * s));
-	const id = `el-${e.id}`;
-	encode(src, path.join(media, `${id}.mp4`), 480, Math.round((480 * crop[3]) / crop[2]), {from: e.from, dur: e.to - e.from, crop, audio: false, crf: 30});
-	poster(src, path.join(media, `${id}.jpg`), e.poster ?? e.from + (e.to - e.from) * 0.5, 480, Math.round((480 * crop[3]) / crop[2]), crop);
-	elements.push({id: e.id, name: e.name, what: e.what, code: e.code ?? null, reel: e.reel, from: e.from, video: rel(path.join(media, `${id}.mp4`)), poster: rel(path.join(media, `${id}.jpg`))});
+	const from = e.video ? gallery.find((g) => g.id === e.video)?.subject ?? e.video : e.reel;
+	elements.push({id: e.id, name: e.name, what: e.what, code: e.code ?? null, kind: e.video ? '3d' : 'starter', from, video: rel(dst), poster: rel(pst)});
 }
 
 // ---------------------------------------------------------------- the product film (npm run film), played as it is
@@ -200,9 +250,9 @@ if (flags.film) {
 
 // ---------------------------------------------------------------- write
 const skill = skillMeta();
-const data = {generated: new Date().toISOString().slice(0, 10), skill, hero, reels, elements, film};
+const data = {generated: new Date().toISOString().slice(0, 10), skill, hero, reels, gallery, elements, film};
 const js = `// generated by skills/explainer-video/starter/tools/site.mjs — do not edit by hand\nwindow.SITE = ${JSON.stringify(data)};\n`;
 fs.writeFileSync(path.join(out, 'data.js'), js);
 const total = fs.readdirSync(media).reduce((n, f) => n + fs.statSync(path.join(media, f)).size, 0);
-ok(`${path.relative(process.cwd(), path.join(out, 'data.js'))}  ${reels.length} reels, ${elements.length} elements, media ${(total / 1e6).toFixed(1)} MB`);
+ok(`${path.relative(process.cwd(), path.join(out, 'data.js'))}  ${reels.length} reels, ${gallery.length} gallery videos, ${elements.length} elements, media ${(total / 1e6).toFixed(1)} MB`);
 info('Open index.html at the repo root to check it (GitHub Pages serves the repo root).');

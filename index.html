@@ -7,7 +7,7 @@
 	<meta name="description" content="A Claude Code skill that researches a subject, writes and voices the script, and draws every scene in code so the picture changes on the word that names it. Renders 9:16, 4:5, 1:1 and 16:9.">
 	<meta property="og:title" content="explainer-video">
 	<meta property="og:description" content="One sentence in, a finished explainer out. A Claude Code skill.">
-	<meta property="og:image" content="https://om-el.github.io/explainer-video-skill/site/media/film.jpg">
+	<meta property="og:image" content="https://om-el.github.io/explainer-video-skill/site/media/og.jpg">
 	<meta name="twitter:card" content="summary_large_image">
 	<meta name="theme-color" content="#0a0c0e">
 	<link rel="icon" href="site/favicon.svg" type="image/svg+xml">
@@ -15,10 +15,11 @@
 	<link rel="stylesheet" href="site/site.css">
 </head>
 <body>
-	<a class="skip" href="#examples">Skip to the examples</a>
+	<a class="skip" href="#gallery">Skip to the examples</a>
 	<header class="top">
 		<a class="mark" href="#">explainer-video</a>
 		<nav aria-label="Sections">
+			<a href="#gallery">3D Shorts</a>
 			<a href="#examples">Examples</a>
 			<a href="#film">The film</a>
 			<a href="#how">How it works</a>
@@ -47,6 +48,13 @@
 				<video id="hero-video" muted playsinline loop preload="auto" aria-label="Example reel"></video>
 				<figcaption id="hero-caption"></figcaption>
 			</figure>
+		</section>
+
+		<section class="section" id="gallery" aria-labelledby="gallery-title">
+			<h2 id="gallery-title">Eight Shorts, built in 3D</h2>
+			<p class="intro">A daily Shorts channel about money made its videos with this skill's lit-3D variant. The script, the voice and the word times work the same way. Each scene is a lit 3D set, built with React Three Fiber through <code>@remotion/three</code>, that moves on the words. These eight were rendered again from their project files.<span id="gallery-top"></span></p>
+			<ol class="wall" id="wall"></ol>
+			<p class="wall-note" id="wall-note"></p>
 		</section>
 
 		<section class="section" id="examples" aria-labelledby="examples-title">
@@ -84,7 +92,7 @@
 
 		<section class="section" id="blocks" aria-labelledby="blocks-title">
 			<h2 id="blocks-title">Building blocks</h2>
-			<p class="intro">Cut straight from the examples. Each one is a React component in the starter project, keyed to the words of the voice, and yours to reuse in the next video.</p>
+			<p class="intro">Cut straight from the examples. The flat ones are React components in the starter project, keyed to the words of the voice and yours to reuse. The 3D ones come from the Shorts above and follow the lit-3D method in <code>references/animation-engine.md</code>.</p>
 			<div class="blocks" id="block-grid"></div>
 		</section>
 
@@ -121,7 +129,7 @@ cd my-videos &amp;&amp; npm install &amp;&amp; npm run doctor -- --fix</pre>
 	</main>
 
 	<footer class="foot">
-		<span>Every video and number on this page comes from the examples' own files.</span>
+		<span>Every video and number on this page comes from the videos' own files, except the view counts, which are public YouTube counts.</span>
 		<a href="https://github.com/OM-EL/explainer-video-skill">Source on GitHub</a>
 	</footer>
 

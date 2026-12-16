@@ -20,6 +20,22 @@
 		return w / h;
 	};
 	const hero = S.reels.find((r) => r.slug === S.hero) || S.reels[0];
+	const WORDS = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'];
+	const num = (n) => n.toLocaleString('en');
+	const day = (d) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC'});
+
+	// one voice at a time: a video that starts making sound quiets the others (players with controls pause)
+	const quietOthers = (e) => {
+		const v = e.target;
+		if (!(v instanceof HTMLVideoElement) || v.muted || v.paused) return;
+		document.querySelectorAll('video').forEach((o) => {
+			if (o === v || o.muted || o.paused) return;
+			if (o.controls) o.pause();
+			else o.muted = true;
+		});
+	};
+	document.addEventListener('play', quietOthers, true);
+	document.addEventListener('volumechange', quietOthers, true);
 
 	// ------------------------------------------------------------ hero: the reel and its script, on one clock
 	{
@@ -124,6 +140,99 @@
 		});
 	}
 
+	// ------------------------------------------------------------ gallery: finished Shorts made the same way, in 3D
+	{
+		const G = S.gallery || [];
+		if (!G.length) {
+			$('#gallery').remove();
+			document.querySelector('.top a[href="#gallery"]')?.remove();
+		} else {
+			const wall = $('#wall');
+			$('#gallery-title').textContent = `${WORDS[G.length] || G.length} Shorts, built in 3D`;
+			const sound = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h2.5L8 3v10L4.5 10H2z" fill="currentColor"/><path d="M10.5 5.5a3.5 3.5 0 0 1 0 5M12.3 3.6a6 6 0 0 1 0 8.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>';
+			wall.innerHTML = G.map(
+				(g, i) => `<li class="tile">
+					<div class="tile-media">
+						<video muted loop playsinline preload="none" poster="${g.poster}" src="${g.video}" aria-label="${esc(g.subject)}: ${esc(plain(g.title))}"></video>
+						<button class="tile-sound" type="button" aria-pressed="false" data-i="${i}" aria-label="Play ${esc(g.subject)} with sound">${sound}<span>Sound</span></button>
+						<span class="tile-len">${mmss(g.seconds)}</span>
+					</div>
+					<h3>${esc(g.subject)}</h3>
+					<p class="tile-hook">${boxed(g.title)}</p>
+					<p class="tile-scenes">${esc(g.scenes)}</p>
+					${g.views ? `<p class="tile-views"><b>${num(g.views)}</b> views${g.watched ? `, <b>${Math.round(g.watched)}%</b> watched on average` : ''}</p>` : ''}
+				</li>`,
+			).join('');
+
+			// the intro's last sentence and the note under the wall, from the counts themselves
+			const seen = G.filter((g) => g.views).sort((a, b) => b.views - a.views);
+			const top = seen.filter((g) => g.views >= 5000);
+			if (top.length >= 2)
+				$('#gallery-top').textContent = ` The ${WORDS[top.length].toLowerCase()} most watched have between ${num(top[top.length - 1].views)} and ${num(top[0].views)} views each.`;
+			if (seen.length) {
+				const dates = [...new Set(seen.map((g) => g.views_on))];
+				const main = dates.sort((a, b) => seen.filter((g) => g.views_on === b).length - seen.filter((g) => g.views_on === a).length)[0];
+				const rest = seen.filter((g) => g.views_on !== main);
+				$('#wall-note').textContent = `Views are public YouTube Shorts counts on ${day(main)}${rest.length ? ` (${rest.map((g) => g.subject).join(' and ')}: ${day(rest[0].views_on)})` : ''}.`;
+			} else $('#wall-note').remove();
+
+			const vids = [...wall.querySelectorAll('video')];
+			const btns = [...wall.querySelectorAll('.tile-sound')];
+			// the tile's look follows the video, so a video quieted by another one updates too
+			vids.forEach((v, i) => {
+				const b = btns[i];
+				const sync = () => {
+					const on = !v.muted && !v.paused;
+					v.closest('.tile').classList.toggle('loud', on);
+					b.setAttribute('aria-pressed', String(on));
+					b.setAttribute('aria-label', `${on ? 'Mute' : 'Play'} ${G[i].subject}${on ? '' : ' with sound'}`);
+					$('span', b).textContent = on ? 'Mute' : 'Sound';
+					if (!on) v.loop = true;
+				};
+				v.addEventListener('volumechange', sync);
+				v.addEventListener('pause', sync);
+				v.addEventListener('play', sync);
+				v.addEventListener('ended', () => {
+					v.muted = true;
+					v.loop = true;
+					v.play().catch(() => {});
+				});
+			});
+			const toggle = (i) => {
+				const v = vids[i];
+				if (v.muted || v.paused) {
+					v.currentTime = 0;
+					v.loop = false;
+					v.muted = false;
+					v.play().catch(() => {});
+				} else v.muted = true;
+			};
+			wall.addEventListener('click', (e) => {
+				const b = e.target.closest('.tile-sound');
+				const v = e.target.closest('video');
+				if (b) toggle(+b.dataset.i);
+				else if (v) toggle(vids.indexOf(v));
+			});
+			// silent loops play while they are on screen; one leaving the screen stops, sound and all
+			if ('IntersectionObserver' in window) {
+				const io = new IntersectionObserver(
+					(es) =>
+						es.forEach((x) => {
+							const v = x.target;
+							if (x.isIntersecting) {
+								if (!reduce) v.play().catch(() => {});
+							} else {
+								v.muted = true;
+								v.pause();
+							}
+						}),
+					{threshold: 0.5},
+				);
+				vids.forEach((v) => io.observe(v));
+			}
+		}
+	}
+
 	// ------------------------------------------------------------ examples: pick a reel, pick a frame
 	{
 		const video = $('#ex-video');
@@ -136,9 +245,8 @@
 		let reel = S.reels[0];
 		let shape = '9:16';
 
-		const words = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight'];
 		const n = S.reels.length;
-		const nw = words[n] || String(n);
+		const nw = WORDS[n] || String(n);
 		$('#examples-title').textContent = n === 1 ? 'One video, start to finish' : `${nw} videos, ${nw.toLowerCase()} subjects`;
 
 		picks.innerHTML = S.reels
@@ -311,7 +419,9 @@
 		grid.innerHTML = S.elements
 			.map(
 				(e) =>
-					`<figure class="block"><video muted loop playsinline preload="none" poster="${e.poster}" src="${e.video}" aria-label="${esc(e.name)}"></video><figcaption><b>${esc(e.name)}</b><span>${esc(e.what)}</span>${e.code ? `<code>${esc(e.code)}</code>` : ''}</figcaption></figure>`,
+					`<figure class="block"><video muted loop playsinline preload="none" poster="${e.poster}" src="${e.video}" aria-label="${esc(e.name)}"></video><figcaption><b>${esc(e.name)}</b><span>${esc(e.what)}</span>${
+						e.kind === '3d' ? `<small class="made">Lit 3D, from ${esc(e.from)}</small>` : e.code ? `<code>${esc(e.code)}</code>` : ''
+					}</figcaption></figure>`,
 			)
 			.join('');
 		if (!reduce && 'IntersectionObserver' in window) {

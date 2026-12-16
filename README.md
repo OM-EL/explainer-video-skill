@@ -5,8 +5,8 @@ writes the script to be said, voices it, then draws every scene as code on the w
 own frames, and renders for Shorts, Reels and TikTok (9:16) or for feeds, YouTube and the web (4:5, 1:1, 16:9).
 Nothing is filmed. It ships with a working Remotion starter, so the whole studio can be rebuilt in any workspace.
 
-**[See it on the project page](https://om-el.github.io/explainer-video-skill/)**: the examples playing with
-their timed scripts, the building blocks and the install line.
+**[See it on the project page](https://om-el.github.io/explainer-video-skill/)**: eight 3D Shorts, the examples
+playing with their timed scripts, the building blocks and the install line.
 
 [![How Face ID knows it's you in the dark: a point-cloud face, infrared dots, a depth map](docs/example-face-id.gif)](https://om-el.github.io/explainer-video-skill/)
 
@@ -17,6 +17,14 @@ Enclave, one-in-a-million odds drawn as a crowd. Illustrative values are labelle
 
 The example ships in the starter as a complete project: research, sources, script, voice, word timings and every
 scene as code. Render it, change a word, and render again.
+
+## The same method in 3D
+[![Eight 3D data Shorts: a phone's circuit board, thirteen years of desks, cables on a globe, 500,000 school buses, a shower of gold light, ranked podiums, a snowy town, the Earth wrapped in water mains](site/media/wall.jpg)](https://om-el.github.io/explainer-video-skill/#gallery)
+
+A daily data-Shorts channel made its videos with the skill's lit-3D variant: the same script, voice and word
+timings, with every scene a lit 3D set (React Three Fiber through `@remotion/three`; the settings that held are in
+`references/animation-engine.md`). The four most watched had 9,153 to 13,700 views within a week of posting, and
+viewers watched 82–95 % of each on average. ▶ [Watch them with sound](https://om-el.github.io/explainer-video-skill/#gallery).
 
 ## Every aspect from the same code
 ```

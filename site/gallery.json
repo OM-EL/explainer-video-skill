@@ -1,0 +1,78 @@
+{
+  "note": "Finished Shorts from a daily data channel built with the lit-3D variant (references/animation-engine.md). Their projects live outside this repo; tools/site.mjs --gallery-src <dir> re-encodes <dir>/<id>.mp4, otherwise the media already in site/media is kept. views: public YouTube Shorts counts, read on the date in views_on.",
+  "videos": [
+    {
+      "id": "phone-gold",
+      "subject": "Gold in a phone",
+      "title": "Your phone has real [gold] inside it.",
+      "scenes": "The phone opens on the desk, a speck of gold lifts off the circuit board, then 5,000 Olympic medals.",
+      "views": 9153,
+      "watched": 89.8,
+      "views_on": "2026-12-05",
+      "poster": 10.8
+    },
+    {
+      "id": "school-cost",
+      "subject": "What school costs",
+      "title": "Your school feels [free]. It isn't.",
+      "scenes": "A quarter spins on a desk, grows into a tower of quarters, then thirteen years of desks stretch to the horizon.",
+      "views": 13700,
+      "watched": 86.4,
+      "views_on": "2026-12-05",
+      "poster": 17.2
+    },
+    {
+      "id": "undersea-cables",
+      "subject": "Undersea cables",
+      "title": "Your messages to other countries don't go through [space].",
+      "scenes": "Under the sea, a cable as thick as a garden hose, then the globe wrapped in the routes it takes.",
+      "poster": 11.4
+    },
+    {
+      "id": "school-bus-cost",
+      "subject": "The school bus",
+      "title": "Your school [bus] ride feels free. It isn't.",
+      "scenes": "One green seat, a year of rides, then rows of yellow buses to the horizon: almost three times every public transit vehicle in the US.",
+      "views": 9865,
+      "watched": 81.6,
+      "views_on": "2026-12-05",
+      "poster": 26.4
+    },
+    {
+      "id": "ai-water",
+      "subject": "AI and water",
+      "title": "Every question you ask AI uses [water].",
+      "scenes": "One drop per question, a shower in gold light, then a tank that takes six months of questions to fill.",
+      "views": 12074,
+      "watched": 94.6,
+      "views_on": "2026-12-05",
+      "poster": 14.6
+    },
+    {
+      "id": "sport-cost-ranked",
+      "subject": "Youth sports, ranked",
+      "title": "Your family pays the most for one [sport].",
+      "scenes": "Five sports on podiums in a school gym, each year of fees turned into hours of a teen's pay, counted down to number one.",
+      "poster": 34.8,
+      "to": 35.03
+    },
+    {
+      "id": "snow-day-cost",
+      "subject": "Snow days",
+      "title": "Your snow day isn't [free].",
+      "scenes": "A plow on a snowy street, then the whole town from above as the bill for a winter adds up.",
+      "views": 1947,
+      "views_on": "2026-12-10",
+      "poster": 12.6
+    },
+    {
+      "id": "tap-water-cost",
+      "subject": "Tap water",
+      "title": "Every glass of your tap water has a [price].",
+      "scenes": "A glass under the tap, a bottle that costs a hundred times more, then the pipes laid end to end round the Earth.",
+      "views": 1101,
+      "views_on": "2026-12-10",
+      "poster": 20.6
+    }
+  ]
+}
