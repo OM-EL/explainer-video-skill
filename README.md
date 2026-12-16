@@ -50,9 +50,3 @@ npm run studio                               # scrub any video in Remotion Studi
 ## Requirements and licences
 Node 18+, ffmpeg, whisper.cpp (word timing), Chrome headless (installed by Remotion). An acted voice needs an
 ElevenLabs (or OpenAI / Fish) key in the project's `.env`; the bundled local voice (Kokoro) is for drafts.
-Remotion is free for individuals and companies of up to 3 people (a company licence above that). Kokoro-82M:
-Apache-2.0. whisper.cpp: MIT. Google Fonts: OFL. ElevenLabs' free plan is not for commercial use.
-
-The evidence behind the rules (platform statements, research on sharing, and our own measurements) is cited
-with links in `references/evidence.md` and `references/feedback-loop.md`. The measurements come from two small
-channels over a few weeks: treat them as strong starting priors, and let your own numbers overrule them.
