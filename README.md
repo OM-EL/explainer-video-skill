@@ -1,3 +1,5 @@
+<p align="center"><a href="https://om-el.github.io/explainer-video-skill/"><img src="docs/banner.jpg" width="100%" alt="explainer-video: one sentence in, a finished explainer out. A Claude Code skill, with frames from three example reels"></a></p>
+
 # explainer-video: a Claude Code skill for short explainer videos
 
 **One sentence in, a finished explainer out.** Your agent researches the subject with a source for every fact,
@@ -26,6 +28,23 @@ and the 1977 test satellite ran with its correction switched off for 20 days. �
 Each example ships in the starter as a complete project: research, sources, script, voice, word timings and every
 scene as code. Render one, change a word, and render again.
 
+## Three example reels, frame by frame
+
+<table>
+<tr>
+<td align="center" width="33%"><a href="site/media/face-id.9x16.mp4"><img src="docs/example-face-id.gif" width="260" alt="Face ID: a point-cloud face and the phone in the dark"></a><br><b>Face ID</b><br>invisible dots become a depth map</td>
+<td align="center" width="33%"><a href="site/media/shazam.9x16.mp4"><img src="docs/example-shazam.gif" width="260" alt="Shazam: scattered stars resolving into one diagonal line"></a><br><b>Shazam</b><br>stars in the song and the clip line up on one diagonal</td>
+<td align="center" width="33%"><a href="site/media/gps-clocks.9x16.mp4"><img src="docs/example-gps-clocks.gif" width="260" alt="GPS clocks: spheres around satellites crossing at two points"></a><br><b>GPS clocks</b><br>spheres around satellites cross at two points</td>
+</tr>
+</table>
+
+Under each frame is the sentence being said at that moment, read from the reel's `words.json`. The caption's highlighted
+word and the picture that lands with it come from the same timing. Click a strip to watch the reel with sound.
+
+[![Face ID, six frames with the spoken line under each](docs/strip-face-id.jpg)](site/media/face-id.9x16.mp4)
+[![Shazam, six frames with the spoken line under each](docs/strip-shazam.jpg)](site/media/shazam.9x16.mp4)
+[![GPS clocks, six frames with the spoken line under each](docs/strip-gps-clocks.jpg)](site/media/gps-clocks.9x16.mp4)
+
 ## The same method in 3D
 [![Eight 3D data Shorts: a phone's circuit board, thirteen years of desks, cables on a globe, 500,000 school buses, a shower of gold light, ranked podiums, a snowy town, the Earth wrapped in water mains](site/media/wall.jpg)](https://om-el.github.io/explainer-video-skill/#shorts)
 
@@ -35,6 +54,8 @@ timings, with every scene a lit 3D set (React Three Fiber through `@remotion/thr
 viewers watched 82–95 % of each on average. ▶ [Watch them with sound](https://om-el.github.io/explainer-video-skill/#shorts).
 
 ## Every aspect from the same code
+[![One reel rendered at 9:16, 4:5, 1:1 and 16:9](docs/aspects.jpg)](site/media/face-id.16x9.mp4)
+
 ```
 npm run render -- face-id --aspect 16:9     # or 4:5, 1:1, a list (9:16,16:9) or all
 npm run still  -- face-id --aspect all --every 3 --sheet
@@ -118,6 +139,8 @@ Remotion is free for individuals and companies of up to three people; larger tea
 ---
 
 <div align="center">
+
+<img src="docs/logo.png" width="72" alt="explainer-video logo"><br>
 
 Made by **[Omar El Hachimi](https://omarelhachimi.com/)**, freelance software and AI engineer in Paris.<br>
 [More of my work](https://omarelhachimi.com/projects/) · [Claude Code consulting](https://omarelhachimi.com/claude-code-consultant/) · Also by me: [mckinsey-style-interactive-slides](https://github.com/OM-EL/mckinsey-style-interactive-slides), a skill that turns an idea into an interactive deck.
