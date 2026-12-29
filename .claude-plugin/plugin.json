@@ -8,6 +8,12 @@
   },
   "homepage": "https://github.com/OM-EL/explainer-video-skill",
   "repository": "https://github.com/OM-EL/explainer-video-skill",
+  "screenshots": [
+    "https://raw.githubusercontent.com/OM-EL/explainer-video-skill/main/docs/strip-face-id.jpg",
+    "https://raw.githubusercontent.com/OM-EL/explainer-video-skill/main/docs/strip-shazam.jpg",
+    "https://raw.githubusercontent.com/OM-EL/explainer-video-skill/main/docs/strip-gps-clocks.jpg",
+    "https://raw.githubusercontent.com/OM-EL/explainer-video-skill/main/docs/aspects.jpg"
+  ],
   "keywords": ["video", "shorts", "reels", "explainer", "remotion", "animation", "scriptwriting"],
   "skills": ["./skills/explainer-video"]
 }
