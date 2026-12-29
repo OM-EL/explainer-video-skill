@@ -11,6 +11,8 @@
       "name": "explainer-video",
       "source": "./",
       "description": "Make short narrated explainer videos (Shorts/Reels): subjects, hooks, scripts, voice, word-timed animation as code, review, publishing, metrics.",
+      "category": "Designs & media",
+      "tags": ["video", "shorts", "reels", "tiktok", "explainer", "voiceover", "remotion", "animation"],
       "keywords": ["video", "shorts", "reels", "explainer", "remotion", "animation"]
     }
   ]

@@ -136,6 +136,9 @@ Node 18+, ffmpeg, whisper.cpp (word timing), Chrome headless (installed by Remot
 ElevenLabs (or OpenAI / Fish) key in the project's `.env`; the bundled local voice (Kokoro) is for drafts.
 Remotion is free for individuals and companies of up to three people; larger teams need its company licence.
 
+The skill, the starter and the examples in this repository are released under the [MIT licence](LICENSE). Remotion, ElevenLabs and the other
+services the starter calls have their own terms.
+
 ---
 
 <div align="center">
