@@ -114,3 +114,12 @@ npm run site -- --reels face-id --out ../site # a web page of your reels (GitHub
 Node 18+, ffmpeg, whisper.cpp (word timing), Chrome headless (installed by Remotion). An acted voice needs an
 ElevenLabs (or OpenAI / Fish) key in the project's `.env`; the bundled local voice (Kokoro) is for drafts.
 Remotion is free for individuals and companies of up to three people; larger teams need its company licence.
+
+---
+
+<div align="center">
+
+Made by **[Omar El Hachimi](https://omarelhachimi.com/)**, freelance software and AI engineer in Paris.<br>
+[More of my work](https://omarelhachimi.com/projects/) · [Claude Code consulting](https://omarelhachimi.com/claude-code-consultant/) · Also by me: [mckinsey-style-interactive-slides](https://github.com/OM-EL/mckinsey-style-interactive-slides), a skill that turns an idea into an interactive deck.
+
+</div>

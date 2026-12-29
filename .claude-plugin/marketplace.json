@@ -2,8 +2,8 @@
   "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
   "name": "explainer-video-skill",
   "owner": {
-    "name": "OM-EL",
-    "url": "https://github.com/OM-EL"
+    "name": "Omar El Hachimi",
+    "url": "https://omarelhachimi.com"
   },
   "description": "Install the explainer-video skill as a Claude Code plugin.",
   "plugins": [
